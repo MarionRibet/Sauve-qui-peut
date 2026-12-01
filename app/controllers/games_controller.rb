@@ -9,9 +9,14 @@ class GamesController < ApplicationController
   end
 
   def play
-    
+    @game = Game.find(params[:id])
+    @game.scenario
+    @questions = @scenario.questions
+    @answers = @question.answers
   end
 
   def answer
+
+
   end
 end
