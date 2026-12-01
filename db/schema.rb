@@ -10,9 +10,57 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_141450) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_161407) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "answers", force: :cascade do |t|
+    t.text "label"
+    t.boolean "kind"
+    t.bigint "question_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_answers_on_question_id"
+  end
+
+  create_table "games", force: :cascade do |t|
+    t.integer "score"
+    t.bigint "user_id", null: false
+    t.bigint "scenario_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["scenario_id"], name: "index_games_on_scenario_id"
+    t.index ["user_id"], name: "index_games_on_user_id"
+  end
+
+  create_table "questions", force: :cascade do |t|
+    t.text "label"
+    t.bigint "scenario_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["scenario_id"], name: "index_questions_on_scenario_id"
+  end
+
+  create_table "scenarios", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "level"
+    t.text "advice"
+    t.string "image"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "useranswers", force: :cascade do |t|
+    t.bigint "game_id", null: false
+    t.bigint "question_id", null: false
+    t.bigint "answer_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["answer_id"], name: "index_useranswers_on_answer_id"
+    t.index ["game_id"], name: "index_useranswers_on_game_id"
+    t.index ["question_id"], name: "index_useranswers_on_question_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -25,4 +73,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_141450) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "answers", "questions"
+  add_foreign_key "games", "scenarios"
+  add_foreign_key "games", "users"
+  add_foreign_key "questions", "scenarios"
+  add_foreign_key "useranswers", "answers"
+  add_foreign_key "useranswers", "games"
+  add_foreign_key "useranswers", "questions"
 end
