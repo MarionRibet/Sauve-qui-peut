@@ -24,7 +24,9 @@
   </head>
 
   <body>
-    <%= render "shared/flashes" %>
-    <%= yield %>
+    <div class="app-wrapper">
+      <%= render "shared/flashes" %>
+      <%= yield %>
+    </div>
   </body>
 </html>

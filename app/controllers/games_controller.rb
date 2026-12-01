@@ -9,14 +9,22 @@ class GamesController < ApplicationController
   end
 
   def play
-    @game = Game.find(params[:id])
-    @game.scenario
+    @game = current_user.games.find(params[:id])
+    @scenario = @game.scenario
     @questions = @scenario.questions
-    @answers = @question.answers
+    @useranswers = @game.useranswers.pluck(:id)
+    @nextquestion = @questions.where.not(id: @useranswers).order(:id).first
   end
 
   def answer
+    @game = current_user.games.find(params[:id])
+    @answer = Answer.find(params[:answer_id])
 
-
+    useranswer = Useranswer.new
+    useranswer.game = @game
+    useranswer.question = @answer.question
+    useranswer.answer = @answer
+    useranswer.save!
+    redirect_to play_game_path(@game)
   end
 end
