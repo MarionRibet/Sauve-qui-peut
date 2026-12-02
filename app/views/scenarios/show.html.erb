@@ -1,8 +1,4 @@
 <div class="container">
-  <%= button_to "J'interviens!", scenario_games_path(@scenario), class: "button" %>
-</div>
-
-<div class="container">
 
   <h1><%= @scenario.name %></h1>
 
@@ -11,19 +7,6 @@
   <p>
     <%= @scenario.description %>
   </p>
-
-  <div class="game-modes">
-
-    <%= button_to "🃏 Mode cartes",
-      scenario_games_path(@scenario),
-      method: :post,
-      params: { mode: "classic" } %>
-
-    <%= button_to "🎤 Mode vocal",
-      scenario_games_path(@scenario),
-      method: :post,
-      params: { mode: "voice" } %>
-
-  </div>
+  <%= button_to "J'interviens!", scenario_games_path(@scenario), class: "button" %>
 
 </div>
