@@ -1,3 +1,30 @@
 <%= @scenario.name %>
 <br>
-<%= @score %> / 10
+<%= @score %> / 20
+<br>
+<%= @useranswers.joins(:answer).where(answers: { kind: true }).count %> bonnes réponses sur 10
+<% if @score >= 15 %>
+  <p>Bravo, belle intervention !</p>
+<% elsif @score >= 10 %>
+  <p>Bien joué, tu commences à avoir les bons réflexes !</p>
+<% elsif @score >= 5 %>
+  <p>Encore un peu d'entraînement !</p>
+<% else %>
+  <p>Chaque essai compte, on recommence ?</p>
+<% end %>
+
+<p>Mauvaises réponses :</p>
+<% @useranswers.each do |useranswer| %>
+  <% if useranswer.answer.kind == false %>
+    <ul>
+      <li>
+        <%= useranswer.question.label %>
+        <br>
+        <%= useranswer.answer.label %>
+      </li>
+    </ul>
+  <% end %>
+<% end %>
+
+<%= button_to "Rejouer ce scénario", scenario_games_path(@scenario), method: :post %>
+<%= button_to "Jouer à un autre scénario", root_path, method: :get %>
