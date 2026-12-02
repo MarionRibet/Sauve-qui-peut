@@ -40,23 +40,14 @@
 
           <div class="scenario-image">
 
-            <%= image_tag scenario.image %>
+            <%= image_tag scenario.image,
+              alt: scenario.name %>
 
           </div>
 
-          <h3><%= scenario.name %></h3>
-
-          <p>
-            <%= scenario.questions.count %> questions
-          </p>
-
-          <div class="difficulty">
-
-            <% scenario.level.to_i.times do %>
-              ⭐
-            <% end %>
-
-          </div>
+          <h3>
+            <%= scenario.name %>
+          </h3>
 
         <% end %>
 
