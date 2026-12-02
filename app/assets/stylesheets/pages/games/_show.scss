@@ -1,0 +1,209 @@
+.result-page {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 20px;
+}
+
+// --- En-tête : croix + nom du scénario ---
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-close {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  display: flex;
+  text-decoration: none;
+  color: $gris-texte;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-scenario-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: $gris-texte;
+}
+
+.result-header-spacer {
+  width: 40px;                 // équilibre la croix pour centrer le titre
+}
+
+// --- Anneau de score ---
+.result-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.result-ring {
+  position: relative;
+  width: 170px;
+  height: 170px;
+}
+
+.result-ring-track {
+  fill: none;
+  stroke: $gris-piste;
+  stroke-width: 14;
+}
+
+.result-ring-progress {
+  fill: none;
+  stroke: $vertsauge;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 439.82;                 // circonférence = 2 × π × 70
+  stroke-dashoffset: var(--ring-offset);    // valeur calculée dans la vue
+  // animation: result-ring-fill 1.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+// Part d'un anneau vide et se remplit jusqu'à --ring-offset
+// @keyframes result-ring-fill {
+//   from { stroke-dashoffset: 439.82; }
+// }
+
+.result-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-ring-score {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.result-ring-total {
+  font-size: 15px;
+  font-weight: 800;
+  color: $gris-texte;
+}
+
+.result-title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.result-subtitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: $gris-doux;
+}
+
+// --- Points à revoir (mauvaises réponses) ---
+.result-review {
+  flex: 1;                     // remplit l'espace restant entre le ring et les boutons
+  min-height: 0;                // sinon le flex:1 ne fonctionne pas dans un flex column
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-review-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.result-review-list {
+  flex: 1;                     // prend la place sous le titre "Tes points à revoir"
+  min-height: 0;
+  overflow-y: auto;            // ← le scroll est ici
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-tip {
+  flex-shrink: 0;               // sinon le scroll fait disparaître les encarts
+  background: $peche;
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  color: $brun-texte;
+  font-size: 14px;
+  line-height: 1.4;
+
+  i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 18px;
+    color: $rouge-fonce;
+  }
+
+  p { margin: 0; }
+}
+
+.result-tip-question {
+  font-weight: 800;
+}
+
+.result-tip-answer {
+  font-weight: 600;
+}
+
+// --- Boutons du bas ---
+.result-actions {
+  margin-top: auto;            // pousse les boutons en bas de l'écran
+  display: flex;
+  gap: 12px;
+  padding: 2px 0px;
+}
+
+.result-action-form {
+  flex: 1;
+  display: flex;               // button_to crée un <form> : il doit prendre la moitié
+}
+
+.result-btn {
+  flex: 1;
+  width: 100%;
+  height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .12s ease;
+
+  &:active { transform: translateY(3px); }   // effet "bouton enfoncé"
+}
+
+.result-btn-secondary {
+  background: white;
+  border: 2px solid $gris-bordure;
+  box-shadow: 0 5px 0 $gris-bordure;
+  color: $bleu-petrole;
+}
+
+.result-btn-primary {
+  background: $rouge-doux;
+  border: none;
+  box-shadow: 0 5px 0 $rouge-ombre;
+  color: white;
+  font-weight: 900;
+
+  &:hover { color: white; }    // sinon Bootstrap change la couleur des liens au survol
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-ring-progress { animation: none; }
+}

@@ -1,30 +1,71 @@
-<%= @scenario.name %>
-<br>
-<%= @score %> / 20
-<br>
-<%= @useranswers.joins(:answer).where(answers: { kind: true }).count %> bonnes réponses sur 10
-<% if @score >= 15 %>
-  <p>Bravo, belle intervention !</p>
-<% elsif @score >= 10 %>
-  <p>Bien joué, tu commences à avoir les bons réflexes !</p>
-<% elsif @score >= 5 %>
-  <p>Encore un peu d'entraînement !</p>
-<% else %>
-  <p>Chaque essai compte, on recommence ?</p>
-<% end %>
+<%
+  good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
+  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }
+  ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
+%>
 
-<p>Mauvaises réponses :</p>
-<% @useranswers.each do |useranswer| %>
-  <% if useranswer.answer.kind == false %>
-    <ul>
-      <li>
-        <%= useranswer.question.label %>
-        <br>
-        <%= useranswer.answer.label %>
-      </li>
-    </ul>
+<div class="result-page">
+  <header class="result-header">
+    <%= link_to root_path, class: "result-close", aria: { label: "Fermer" } do %>
+      <i class="fa-solid fa-xmark"></i>
+    <% end %>
+    <span class="result-scenario-name"><%= @scenario.name %></span>
+    <span class="result-header-spacer"></span>
+  </header>
+
+  <section class="result-score">
+    <div class="result-ring">
+      <svg width="170" height="170" viewBox="0 0 160 160" aria-hidden="true">
+        <circle class="result-ring-track" cx="80" cy="80" r="70"></circle>
+        <circle class="result-ring-progress" cx="80" cy="80" r="70"
+                transform="rotate(-90 80 80)"
+                style="--ring-offset: <%= ring_offset %>"></circle>
+      </svg>
+      <div class="result-ring-label">
+        <span class="result-ring-score"><%= @score %></span>
+        <span class="result-ring-total">/ 20</span>
+      </div>
+    </div>
+
+    <h1 class="result-title">
+      <% if @score >= 15 %>
+        Bravo, belle intervention !
+      <% elsif @score >= 10 %>
+        Bien joué, tu commences à avoir les bons réflexes !
+      <% elsif @score >= 5 %>
+        Encore un peu d'entraînement !
+      <% else %>
+        Chaque essai compte, on recommence ?
+      <% end %>
+    </h1>
+    <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+  </section>
+
+  <% if wrong_answers.any? %>
+    <section class="result-review">
+      <h2 class="result-review-title">Tes points à revoir</h2>
+
+      <div class="result-review-list">
+        <% wrong_answers.each do |useranswer| %>
+          <div class="result-tip">
+            <i class="fa-solid fa-pen"></i>
+            <div>
+              <p class="result-tip-question"><%= useranswer.question.label %></p>
+              <p class="result-tip-answer">Ta réponse : <%= useranswer.answer.label %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </section>
   <% end %>
-<% end %>
 
-<%= button_to "Rejouer ce scénario", scenario_games_path(@scenario), method: :post %>
-<%= button_to "Jouer à un autre scénario", root_path, method: :get %>
+  <div class="result-actions">
+    <%= button_to scenario_games_path(@scenario), method: :post,
+      class: "result-btn result-btn-secondary",
+      form_class: "result-action-form" do %>
+        <i class="fa-solid fa-rotate-right"></i>
+        Rejouer
+      <% end %>
+    <%= link_to "Mes scénarios", root_path, class: "result-btn result-btn-primary" %>
+  </div>
+</div>
