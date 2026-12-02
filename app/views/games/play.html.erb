@@ -1,14 +1,27 @@
+
+<div class="quiz-progress"
+     role="progressbar"
+     aria-label="Progression"
+     aria-valuemin="0"
+     aria-valuemax="<%= @questions.count %>"
+     aria-valuenow="<%= @answered_questions.uniq.count %>">
+  <% @questions.order(:id).each do |question| %>
+    <%= tag.span class: class_names("quiz-progress-seg",
+                                    "is-done": @answered_questions.include?(question.id),
+                                    "is-current": question == @nextquestion) %>
+  <% end %>
+</div>
+
 <div>
   <div class="card-trip">
     <img src="https://raw.githubusercontent.com/lewagon/fullstack-images/master/uikit/greece.jpg" />
     <div class="card-trip-infos">
       <div>
-        <h2>Title here</h2>
-        <p>Short description here!</p>
+        <h2><%= @scenario.name %></h2>
       </div>
     </div>
   </div>
-
+  QUESTION <%= @answered_questions.uniq.count + 1 %> / <%= @questions.count %>
   <%= simple_form_for :game,
     url: answer_game_path(@game),
     method: :post,

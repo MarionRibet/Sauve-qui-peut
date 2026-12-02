@@ -1,0 +1,21 @@
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 4px;                    // espace entre les segments
+  padding: 24px 20px 10px;
+}
+
+.quiz-progress-seg {
+  flex: 1;                     // les segments se partagent la largeur à parts égales
+  height: 12px;
+  border-radius: 999px;        // bouts complètement arrondis (forme "pilule")
+  background: $gris-bordure;   // à venir : gris clair
+
+  &.is-done {
+    background: $vertsauge;    // déjà répondue : vert
+  }
+
+  &.is-current {
+    background: $bleu-petrole; // question en cours : bleu pétrole
+  }
+}
