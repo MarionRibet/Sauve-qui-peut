@@ -1,4 +1,19 @@
 class GamesController < ApplicationController
+  def show
+    @game = current_user.games.find(params[:id])
+    @scenario = @game.scenario
+    useranswers = @game.useranswers
+    @score = 0
+    useranswers.each do |useranswer|
+      answer = useranswer.answer
+      if answer.kind == true
+        @score += 1
+      else
+        @score
+      end
+    end
+  end
+
   def create
     @scenario = Scenario.find(params[:scenario_id])
     @game = Game.new
@@ -12,19 +27,18 @@ class GamesController < ApplicationController
     @game = current_user.games.find(params[:id])
     @scenario = @game.scenario
     @questions = @scenario.questions
-    @useranswers = @game.useranswers.pluck(:id)
-    @nextquestion = @questions.where.not(id: @useranswers).order(:id).first
+    @answered_questions = @game.useranswers.pluck(:question_id)
+    @nextquestion = @questions.where.not(id: @answered_questions).order(:id).first
+    redirect_to game_path(@game) if @nextquestion.nil?
   end
 
   def answer
     @game = current_user.games.find(params[:id])
-    @answer = Answer.find(params[:answer_id])
-
-    useranswer = Useranswer.new
-    useranswer.game = @game
-    useranswer.question = @answer.question
-    useranswer.answer = @answer
-    useranswer.save!
+    answer_ids = Array(params[:game][:answer_ids]).compact_blank
+    answers = Answer.where(id: answer_ids)
+    answers.each do |answer|
+      Useranswer.create!(game: @game, question: answer.question, answer: answer)
+    end
     redirect_to play_game_path(@game)
   end
 end

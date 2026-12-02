@@ -8,4 +8,23 @@
       </div>
     </div>
   </div>
+
+  <%= simple_form_for :game,
+    url: answer_game_path(@game),
+    method: :post,
+    data: { controller: "answers" } do |f| %>
+    <%= f.input :answer_ids,
+                as: :check_boxes,
+                collection: @nextquestion.answers,
+                label_method: :label,
+                value_method: :id,
+                label: @nextquestion.label,
+                input_html: { data: { answers_target: "checkbox",
+                                      action: "change->answers#toggle" } } %>
+
+    <%= f.button :submit, "Valider",
+                 class: "btn btn-primary",
+                 disabled: true,
+                 data: { answers_target: "submit" } %>
+  <% end %>
 </div>
