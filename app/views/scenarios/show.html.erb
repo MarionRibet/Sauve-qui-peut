@@ -1,3 +1,12 @@
 <div class="container">
-  <%= button_to "Commencer le jeu", scenario_games_path(@scenario), class: "button" %>
+
+  <h1><%= @scenario.name %></h1>
+
+  <%= image_tag @scenario.image, class: "scenario-banner" %>
+
+  <p>
+    <%= @scenario.description %>
+  </p>
+  <%= button_to "J'interviens!", scenario_games_path(@scenario), class: "button" %>
+
 </div>

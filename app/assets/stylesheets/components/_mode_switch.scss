@@ -1,0 +1,45 @@
+.mode-title {
+  text-align: center;
+  margin-top: 40px;
+  color: #264653;
+  font-weight: 600;
+}
+
+.game-mode-switch {
+
+  width: calc(100% - 40px);
+
+  margin: 20px auto;
+
+  background: white;
+
+  border-radius: 28px;
+
+  padding: 8px;
+
+  display: flex;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.game-mode-switch button {
+
+  flex: 1;
+
+  border: none;
+
+  background: transparent;
+
+  padding: 15px;
+
+  border-radius: 20px;
+
+  font-weight: 700;
+}
+
+.game-mode-switch button.active {
+
+  background: #264653;
+
+  color: white;
+}

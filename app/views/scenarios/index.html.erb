@@ -1,0 +1,85 @@
+<div class="home-page">
+
+  <section class="hero-section">
+
+    <div class="hero-mascot">
+      <%= image_tag "logo_mascot.png" %>
+    </div>
+
+    <h1>
+      Sauve <span>qui</span> Peut
+    </h1>
+
+    <div class="hero-slogan">
+      ❤️ Apprendre aujourd'hui, sauver demain.
+    </div>
+
+  </section>
+
+
+  <section class="scenario-title-card">
+
+    <div class="icon">
+      <%= image_tag "icon.png" %>
+    </div>
+
+    <h2>
+      Choisis un scénario pour t'entraîner !
+    </h2>
+
+  </section>
+
+
+  <section class="scenarios-carousel">
+
+    <div class="cards-container">
+
+      <% @scenarios.each do |scenario| %>
+
+        <%= link_to scenario_path(scenario), class: "scenario-card" do %>
+
+          <div class="scenario-image">
+
+            <%= image_tag scenario.image %>
+
+          </div>
+
+          <h3><%= scenario.name %></h3>
+
+          <p>
+            <%= scenario.questions.count %> questions
+          </p>
+
+          <div class="difficulty">
+
+            <% scenario.level.to_i.times do %>
+              ⭐
+            <% end %>
+
+          </div>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+  </section>
+
+  <p class="mode-title">
+    Puis choisis ton mode de jeu
+  </p>
+
+  <div class="game-mode-switch">
+
+    <button class="active">
+      📇 Cartes
+    </button>
+
+    <button>
+      🎤 Vocal
+    </button>
+
+  </div>
+
+</div>
