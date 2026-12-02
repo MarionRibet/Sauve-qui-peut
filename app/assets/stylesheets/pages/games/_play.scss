@@ -1,8 +1,58 @@
+// .quiz-progress {
+//   display: flex;
+//   align-items: center;
+//   gap: 4px;                    // espace entre les segments
+//   padding: 24px 20px 10px;
+// }
+
+// .quiz-progress-seg {
+//   flex: 1;                     // les segments se partagent la largeur à parts égales
+//   height: 12px;
+//   border-radius: 999px;        // bouts complètement arrondis (forme "pilule")
+//   background: $gris-bordure;   // à venir : gris clair
+
+//   &.is-done {
+//     background: $vertsauge;    // déjà répondue : vert
+//   }
+
+//   &.is-current {
+//     background: $bleu-petrole; // question en cours : bleu pétrole
+//   }
+// }
+
+
+.quiz-page {
+  flex: 1;                     // remplit le .app-wrapper
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px 26px;
+}
+
+// --- En-tête : croix + progress bar ---
+.quiz-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-close {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;              // la croix garde sa taille, la barre prend le reste
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: $gris-texte;
+  text-decoration: none;
+}
+
 .quiz-progress {
+  flex: 1;                     // prend toute la largeur à côté de la croix
   display: flex;
   align-items: center;
   gap: 4px;                    // espace entre les segments
-  padding: 24px 20px 10px;
 }
 
 .quiz-progress-seg {
@@ -17,5 +67,173 @@
 
   &.is-current {
     background: $bleu-petrole; // question en cours : bleu pétrole
+    transform: scaleY(1.35);   // un peu plus épais que les autres
   }
+}
+
+// --- Formulaire : la carte + le bouton en bas ---
+.quiz-form {
+  flex: 1;                     // prend toute la hauteur restante
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// --- Carte question ---
+.quiz-card {
+  flex: 1;                     // prend toute la hauteur restante
+  background: white;
+  border: 2px solid $gris-bordure;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 $gris-bordure;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: quiz-card-in .45s cubic-bezier(.2, .9, .25, 1) both;
+}
+
+// La carte arrive depuis la droite à chaque nouvelle question
+// @keyframes quiz-card-in {
+//   from { transform: translateX(70px) rotate(2deg); opacity: 0; }
+// }
+
+.quiz-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-thumb {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;            // l'image suit les coins arrondis
+  background: $menthe-clair;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: $vertsauge;           // couleur de l'icône quand il n'y a pas d'image
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         // l'image remplit le carré sans être déformée
+  }
+}
+
+.quiz-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quiz-count {
+  font-size: 12px;
+  font-weight: 900;
+  color: $rouge-fonce;
+  letter-spacing: .05em;
+  text-transform: uppercase;   // "Question 3 / 10" en majuscules
+}
+
+.quiz-scenario-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: $gris-texte;
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+// --- Réponses : grille 2 × 2 ---
+// .quiz-answers = le <fieldset> généré par simple_form (via wrapper_html)
+.quiz-answers {
+  flex: 1 1 0;                     // prend toute la hauteur restante
+  display: grid;
+  grid-template-columns: 1fr 1fr;   // 2 colonnes de même largeur
+  grid-auto-rows: 1fr;              // toutes les cartes ont la même hauteur
+  gap: 10px;
+  margin: 0;                        // annule le mb-3 de Bootstrap
+
+  // Une carte réponse
+  .form-check {
+    margin: 0;
+    padding: 0;                     // annule le padding-left de Bootstrap
+    background: white;
+    border: 2px solid $gris-bordure;
+    border-radius: 18px;
+    box-shadow: 0 4px 0 $gris-bordure;
+    transition: transform .15s ease, background-color .35s ease,
+                border-color .35s ease, box-shadow .15s ease;
+
+    &:active { transform: scale(.97); }
+
+    // Réponse cochée (classe ajoutée par le contrôleur Stimulus)
+    &.selected {
+      border-color: $bleu-petrole;
+      background: $menthe-pale;
+      box-shadow: 0 4px 0 $bleu-petrole;
+      transform: translateY(-2px);
+    }
+
+    // Contour visible quand on navigue au clavier (touche Tab)
+    &:has(.form-check-input:focus-visible) {
+      outline: 3px solid $vertsauge;
+      outline-offset: 2px;
+    }
+  }
+
+  // La case à cocher : invisible, mais toujours utilisable au clavier
+  .form-check-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  // Le texte remplit toute la carte : toute la carte est cliquable
+  .form-check-label {
+    display: block;
+    height: 100%;
+    padding: 12px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $bleu-petrole;
+    cursor: pointer;
+  }
+}
+
+// --- Bouton Valider ---
+.quiz-submit {
+  margin-top: auto;            // reste en bas de l'écran
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 18px;
+  background: $bleu-petrole;
+  color: white;
+  box-shadow: 0 5px 0 $bleu-ombre;
+  font-size: 19px;
+  font-weight: 900;
+  transition: opacity .25s ease, transform .12s ease;
+
+  &:active:not(:disabled) { transform: translateY(3px); }
+
+  &:disabled {
+    opacity: .4;               // grisé tant qu'aucune réponse n'est cochée
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-card { animation: none; }
 }
