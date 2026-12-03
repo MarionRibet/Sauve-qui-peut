@@ -1,12 +1,40 @@
-<div class="container">
+<div class="app-wrapper">
 
-  <h1><%= @scenario.name %></h1>
+  <div class="scenario-show">
 
-  <%= image_tag @scenario.image, class: "scenario-banner" %>
+    <div class="scenario-image-container">
 
-  <p>
-    <%= @scenario.description %>
-  </p>
-  <%= button_to "J'interviens!", scenario_games_path(@scenario), class: "button" %>
+      <%= link_to root_path, class: "back-button" do %>
+        <i class="fa-solid fa-chevron-left"></i>
+      <% end %>
+
+      <%= image_tag @scenario.image,
+        class: "scenario-image" %>
+
+    </div>
+
+    <div class="scenario-content">
+
+      <h1 class="scenario-title">
+        <%= @scenario.name %>
+      </h1>
+
+      <p class="scenario-description">
+        <%= @scenario.description %>
+      </p>
+
+    </div>
+
+    <%= button_to scenario_games_path(@scenario),
+      method: :post,
+      class: "intervene-btn" do %>
+
+      J'interviens !
+
+      <i class="fa-solid fa-arrow-right"></i>
+
+    <% end %>
+
+  </div>
 
 </div>
