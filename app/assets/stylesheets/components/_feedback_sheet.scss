@@ -1,0 +1,108 @@
+// --- Blocs de correction (vert / rouge) ---
+.quiz-sheet {
+  position: fixed;                // sort du flux : ne pousse plus rien
+  left: 0;
+  right: 0;
+  bottom: 0;                      // collé en bas de l'écran
+  max-width: 390px;               // même largeur que .app-wrapper…
+  margin: 0 auto;                 // …et centré comme lui
+  z-index: 10;                    // passe au-dessus des cartes réponses
+
+  padding: 20px 20px 26px;
+  border-radius: 28px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 -8px 24px rgba($bleu-petrole, .10);
+  animation: quiz-sheet-up .5s cubic-bezier(.2, .9, .25, 1) both;
+
+  p { margin: 0; }
+}
+
+// Le bloc monte depuis le bas de l'écran quand il apparaît
+@keyframes quiz-sheet-up {
+  from { transform: translateY(105%); }
+}
+
+.quiz-sheet-success { background: $menthe-clair; color: $vert-nuit; }
+.quiz-sheet-failure { background: $peche;        color: $rouge-nuit; }
+
+.quiz-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-sheet-badge {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;             // rond
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: white;
+
+  .quiz-sheet-success & { background: $vert-fonce; }
+  .quiz-sheet-failure & { background: $rouge-fonce; }
+}
+
+.quiz-sheet-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.quiz-sheet-subtitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+// Encadré blanc avec la bonne réponse (bloc rouge uniquement)
+.quiz-sheet-good {
+  background: white;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: $vert-nuit;
+
+  i { color: $vert-fonce; margin-top: 2px; }
+}
+
+.quiz-sheet-why {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: $bleu-petrole;
+
+  strong { font-weight: 900; }
+}
+
+.quiz-continue {
+  margin-top: 4px;
+  height: 56px;
+  border: none;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 900;
+  color: white;
+  transition: transform .12s ease;
+
+  &:active { transform: translateY(3px); }
+
+  .quiz-sheet-success & { background: $vert-fonce;  box-shadow: 0 5px 0 $vert-nuit; }
+  .quiz-sheet-failure & { background: $rouge-fonce; box-shadow: 0 5px 0 $rouge-nuit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-sheet { animation: none; }
+}
