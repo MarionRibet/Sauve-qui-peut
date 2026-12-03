@@ -81,5 +81,23 @@
     </button>
 
   </div>
+  <div>
+   <nav class="bottom-navbar">
+     <%= link_to root_path, class: "nav-item active" do %>
+       <i class="fa-solid fa-house"></i>
+       <span>Accueil</span>
+     <% end %>
+
+     <%= link_to "#", class: "nav-item" do %>
+       <i class="fa-solid fa-book-open"></i>
+       <span>Fiches</span>
+     <% end %>
+
+     <%= link_to "#", class: "nav-item" do %>
+       <i class="fa-regular fa-user"></i>
+       <span>Profil</span>
+     <% end %>
+   </nav>
+  </div>
 
 </div>
