@@ -350,7 +350,7 @@
           "answers": [
             { "label": "Pendant 30 secondes, main posée sur sa poitrine", "kind": false },
             { "label": "En cherchant son pouls au poignet pendant 10 secondes", "kind": false },
-            { "label": "Pendant 10 secondes au plus, joue au-dessus de sa bouche, en regardant, écoutant et sentant", "kind": true },
+            { "label": "Pendant 10 secondes au plus, joue au-dessus de sa bouche, en regardant, écoutant et sentant un éventuel souffle", "kind": true },
             { "label": "En lui pinçant le nez pour voir s'il réagit", "kind": false }
           ]
         },
