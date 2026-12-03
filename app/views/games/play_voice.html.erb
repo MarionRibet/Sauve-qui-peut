@@ -1,0 +1,82 @@
+<%
+  answered = @answered_questions.uniq.count
+  total    = @questions.count
+%>
+
+<div class="quiz-page" data-controller="voice">
+
+  <header class="quiz-header">
+    <%= link_to scenario_path(@scenario), class: "quiz-close", aria: { label: "Quitter le quiz" } do %>
+      <i class="fa-solid fa-xmark"></i>
+    <% end %>
+
+    <div class="quiz-progress"
+         role="progressbar"
+         aria-label="Progression"
+         aria-valuemin="0"
+         aria-valuemax="<%= total %>"
+         aria-valuenow="<%= answered %>">
+      <% @questions.order(:id).each do |question| %>
+        <%= tag.span class: class_names("quiz-progress-seg",
+                                        "is-done": @answered_questions.include?(question.id),
+                                        "is-current": question == @nextquestion) %>
+      <% end %>
+    </div>
+  </header>
+
+  <div class="quiz-card voice-card">
+    <div class="quiz-card-top">
+      <div class="quiz-thumb">
+        <% if @scenario.image.present? %>
+          <%= image_tag @scenario.image, alt: "" %>
+        <% else %>
+          <i class="fa-solid fa-kit-medical"></i>
+        <% end %>
+      </div>
+      <div class="quiz-card-meta">
+        <span class="quiz-count">Question <%= answered + 1 %> / <%= total %></span>
+        <span class="quiz-scenario-name"><%= @scenario.name %></span>
+      </div>
+    </div>
+
+    <h1 class="quiz-question"><%= @nextquestion.label %></h1>
+
+    <audio preload="auto"
+           src="<%= question_audio_path(@nextquestion) %>"
+           data-voice-target="questionAudio"></audio>
+
+    <button type="button"
+            class="voice-speak-btn"
+            data-voice-target="speak"
+            data-action="click->voice#toggleQuestionAudio">
+      <i class="fa-solid fa-volume-high" data-voice-target="speakIcon"></i>
+      <span data-voice-target="speakLabel">Écouter la question</span>
+    </button>
+
+    <%= form_with url: voice_answer_game_path(@game),
+                  method: :post,
+                  multipart: true,
+                  html: { class: "voice-form" } do %>
+
+      <input type="file" name="audio" accept="audio/*" required
+             class="d-none" data-voice-target="fileInput">
+
+      <div class="voice-recorder">
+        <button type="button"
+                class="voice-record-btn"
+                data-voice-target="record"
+                data-action="click->voice#toggleRecord">
+          <i class="fa-solid fa-microphone"></i>
+          <span data-voice-target="recordLabel">Enregistrer ma réponse</span>
+        </button>
+        <p class="voice-status" data-voice-target="status"></p>
+        <audio controls class="voice-playback d-none" data-voice-target="playback"></audio>
+      </div>
+
+      <%= submit_tag "Valider",
+                     class: "quiz-submit",
+                     disabled: true,
+                     data: { voice_target: "submit" } %>
+    <% end %>
+  </div>
+</div>

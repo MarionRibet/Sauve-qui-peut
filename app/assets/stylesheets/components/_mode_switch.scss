@@ -22,7 +22,7 @@
   box-shadow: 0 4px 15px rgba(0,0,0,.05);
 }
 
-.game-mode-switch button {
+.game-mode-switch .mode-switch-btn {
 
   flex: 1;
 
@@ -35,9 +35,15 @@
   border-radius: 20px;
 
   font-weight: 700;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  color: $bleu-petrole;
 }
 
-.game-mode-switch button.active {
+.game-mode-switch .mode-switch-btn.active {
 
   background: #264653;
 

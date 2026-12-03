@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_180158) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
     t.bigint "scenario_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "mode", default: "cards", null: false
     t.index ["scenario_id"], name: "index_games_on_scenario_id"
     t.index ["user_id"], name: "index_games_on_user_id"
   end
@@ -39,6 +40,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "explanation"
+    t.binary "tts_audio"
     t.index ["scenario_id"], name: "index_questions_on_scenario_id"
   end
 
@@ -55,9 +57,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
   create_table "useranswers", force: :cascade do |t|
     t.bigint "game_id", null: false
     t.bigint "question_id", null: false
-    t.bigint "answer_id", null: false
+    t.bigint "answer_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "transcription"
+    t.integer "ai_score"
+    t.text "ai_feedback"
+    t.binary "audio"
+    t.string "audio_content_type"
     t.index ["answer_id"], name: "index_useranswers_on_answer_id"
     t.index ["game_id"], name: "index_useranswers_on_game_id"
     t.index ["question_id"], name: "index_useranswers_on_question_id"

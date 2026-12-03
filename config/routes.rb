@@ -14,8 +14,14 @@ Rails.application.routes.draw do
     member do
       get :play
       post :answer
+      post :voice_answer
     end
   end
+
+  # mp3 de la question lu par Mistral TTS (généré à la volée, mis en cache en BD)
+  get "questions/:id/audio" => "questions#audio", as: :question_audio
+  # enregistrement vocal de l'utilisateur, stocké en BD
+  get "useranswers/:id/audio" => "useranswers#audio", as: :useranswer_audio
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

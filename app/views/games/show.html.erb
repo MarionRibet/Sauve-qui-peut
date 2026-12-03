@@ -1,6 +1,6 @@
 <%
-  good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
-  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }
+  good_answers  = @useranswers.count { |useranswer| useranswer.points == 2 }
+  wrong_answers = @useranswers.reject { |useranswer| useranswer.points == 2 }
   ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
 %>
 
@@ -51,7 +51,17 @@
             <i class="fa-solid fa-pen"></i>
             <div>
               <p class="result-tip-question"><%= useranswer.question.label %></p>
-              <p class="result-tip-answer">Ta réponse : <%= useranswer.answer.label %></p>
+              <% if useranswer.answer %>
+                <p class="result-tip-answer">Ta réponse : <%= useranswer.answer.label %></p>
+              <% else %>
+                <p class="result-tip-answer">Ta réponse orale : « <%= useranswer.transcription %> »</p>
+                <p class="result-tip-answer">Note : <%= useranswer.ai_score %>/2 — <%= useranswer.ai_feedback %></p>
+                <% if useranswer.audio.present? %>
+                  <audio controls preload="none"
+                         src="<%= useranswer_audio_path(useranswer) %>"
+                         class="result-tip-audio"></audio>
+                <% end %>
+              <% end %>
             </div>
           </div>
         <% end %>

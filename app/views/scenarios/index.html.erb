@@ -63,13 +63,17 @@
 
   <div class="game-mode-switch">
 
-    <button class="active">
-      📇 Cartes
-    </button>
+    <%= link_to root_path(mode: "cards"),
+          class: class_names("mode-switch-btn", active: @game_mode == "cards") do %>
+      <i class="fa-regular fa-clone"></i>
+      Cartes
+    <% end %>
 
-    <button>
-      🎤 Vocal
-    </button>
+    <%= link_to root_path(mode: "voice"),
+          class: class_names("mode-switch-btn", active: @game_mode == "voice") do %>
+      <i class="fa-solid fa-microphone"></i>
+      Vocal
+    <% end %>
 
   </div>
   <div>
