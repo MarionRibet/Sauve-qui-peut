@@ -13,8 +13,11 @@
 @import "pages/games/show";
 @import "pages/games/play";
 
-@import "components/hero";
+/*@import "components/hero";
 @import "components/scenario_card";
 @import "components/mode_switch";
 @import "components/bottom_nav";
-@import "components/scenario_show";
+@import "components/scenario_show";*/
+
+@import "scenarios/scenarios_index";
+@import "scenarios/scenario_show";
