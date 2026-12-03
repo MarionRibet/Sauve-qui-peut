@@ -139,14 +139,14 @@
   display: grid;
   grid-template-columns: 1fr 1fr;   // 2 colonnes de même largeur
   grid-auto-rows: 1fr;              // toutes les cartes ont la même hauteur
-  gap: 10px;
+  gap: 16px;
   margin: 0;                        // annule le mb-3 de Bootstrap
 
   // Une carte réponse
   .form-check {
     margin: 0;
     padding: 0;                     // annule le padding-left de Bootstrap
-    background: white;
+    background: $menthe-pale;;
     border: 2px solid $gris-bordure;
     border-radius: 18px;
     box-shadow: 0 4px 0 $gris-bordure;
@@ -182,10 +182,13 @@
 
   // Le texte remplit toute la carte : toute la carte est cliquable
   .form-check-label {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     height: 100%;
-    padding: 12px 14px;
-    font-size: 18px;
+    padding: 6px 8px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.3;
     color: $bleu-petrole;
