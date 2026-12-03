@@ -1,0 +1,17 @@
+<div class="quiz-sheet quiz-sheet-success" data-answers-target="success" hidden>
+  <div class="quiz-sheet-head">
+    <span class="quiz-sheet-badge"><i class="fa-solid fa-check"></i></span>
+    <div>
+      <p class="quiz-sheet-title">Excellent !</p>
+      <p class="quiz-sheet-subtitle">Tu as eu le bon réflexe.</p>
+    </div>
+  </div>
+
+  <% if question.explanation.present? %>
+    <p class="quiz-sheet-why"><strong>Pourquoi ?</strong> <%= question.explanation %></p>
+  <% end %>
+
+  <button type="submit" class="quiz-continue">
+    <%= continue_label %> <i class="fa-solid fa-arrow-right"></i>
+  </button>
+</div>
