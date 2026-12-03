@@ -1,29 +1,66 @@
-<div>
-  <div class="card-trip">
-    <img src="https://raw.githubusercontent.com/lewagon/fullstack-images/master/uikit/greece.jpg" />
-    <div class="card-trip-infos">
-      <div>
-        <h2>Title here</h2>
-        <p>Short description here!</p>
-      </div>
+
+<%
+  answered = @answered_questions.uniq.count
+  total    = @questions.count
+%>
+
+<div class="quiz-page">
+  <header class="quiz-header">
+    <%= link_to scenario_path(@scenario), class: "quiz-close", aria: { label: "Quitter le quiz" } do %>
+      <i class="fa-solid fa-xmark"></i>
+    <% end %>
+
+    <div class="quiz-progress"
+         role="progressbar"
+         aria-label="Progression"
+         aria-valuemin="0"
+         aria-valuemax="<%= total %>"
+         aria-valuenow="<%= answered %>">
+      <% @questions.order(:id).each do |question| %>
+        <%= tag.span class: class_names("quiz-progress-seg",
+                                        "is-done": @answered_questions.include?(question.id),
+                                        "is-current": question == @nextquestion) %>
+      <% end %>
     </div>
-  </div>
+  </header>
 
   <%= simple_form_for :game,
     url: answer_game_path(@game),
     method: :post,
+    html: { class: "quiz-form" },
     data: { controller: "answers" } do |f| %>
-    <%= f.input :answer_ids,
-                as: :check_boxes,
-                collection: @nextquestion.answers,
-                label_method: :label,
-                value_method: :id,
-                label: @nextquestion.label,
-                input_html: { data: { answers_target: "checkbox",
-                                      action: "change->answers#toggle" } } %>
 
-    <%= f.button :submit, "Valider",
-                 class: "btn btn-primary",
+    <div class="quiz-card">
+      <div class="quiz-card-top">
+        <div class="quiz-thumb">
+          <% if @scenario.image.present? %>
+            <%= image_tag @scenario.image, alt: "" %>
+          <% else %>
+            <i class="fa-solid fa-kit-medical"></i>
+          <% end %>
+        </div>
+        <div class="quiz-card-meta">
+          <span class="quiz-count">Question <%= answered + 1 %> / <%= total %></span>
+          <span class="quiz-scenario-name"><%= @scenario.name %></span>
+        </div>
+      </div>
+
+      <h1 class="quiz-question"><%= @nextquestion.label %></h1>
+
+      <%= f.input :answer_ids,
+                  as: :check_boxes,
+                  collection: @nextquestion.answers.order(:id),
+                  label_method: :label,
+                  value_method: :id,
+                  label: false,
+                  legend_tag: false,
+                  wrapper_html: { class: "quiz-answers" },
+                  input_html: { data: { answers_target: "checkbox",
+                                        action: "change->answers#toggle" } } %>
+    </div>
+
+    <%= f.submit "Valider",
+                 class: "quiz-submit",
                  disabled: true,
                  data: { answers_target: "submit" } %>
   <% end %>
