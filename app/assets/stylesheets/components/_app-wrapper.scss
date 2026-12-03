@@ -1,7 +1,16 @@
 .app-wrapper {
 
-max-width: 480px;
-margin: 0 auto;
-min-height: 100dvh; // dvh plutôt que vh : ça gère la barre d’adresse mobile
-position: relative;
+  // max-width: 480px;
+  // margin: 0 auto;
+  min-height: 100dvh; // dvh plutôt que vh : ça gère la barre d’adresse mobile
+
+  width: 390px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: $creme;
+  color: $bleu-petrole;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  position: relative;
 }

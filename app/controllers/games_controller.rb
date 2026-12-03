@@ -2,12 +2,12 @@ class GamesController < ApplicationController
   def show
     @game = current_user.games.find(params[:id])
     @scenario = @game.scenario
-    useranswers = @game.useranswers
+    @useranswers = @game.useranswers
     @score = 0
-    useranswers.each do |useranswer|
+    @useranswers.each do |useranswer|
       answer = useranswer.answer
       if answer.kind == true
-        @score += 1
+        @score += 2
       else
         @score
       end
