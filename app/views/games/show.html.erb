@@ -1,6 +1,6 @@
 <%
   good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
-  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }
+  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }
   ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
 %>
 
@@ -51,7 +51,7 @@
             <i class="fa-solid fa-pen"></i>
             <div>
               <p class="result-tip-question"><%= useranswer.question.label %></p>
-              <p class="result-tip-answer">Ta réponse : <%= useranswer.answer.label %></p>
+              <p class="result-tip-answer">Bonne réponse : <%= useranswer.question.answers.where(kind: true).pluck(:label).join(", ") %></p>
             </div>
           </div>
         <% end %>
