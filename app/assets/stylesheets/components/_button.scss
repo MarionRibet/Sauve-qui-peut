@@ -4,3 +4,57 @@
   border: none;
   color: white;
 }
+
+/*EXIT BUTTON SHOW SCENARIO*/
+
+.exit-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  color: #264653;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+.exit-button:hover {
+  color: $vertsauge;
+}
+
+.exit-button:active {
+  transform: scale(0.95);
+}
+
+// CLOSE BUTTON PLAY GAME AND RESULT
+
+.close-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;                            // ← au lieu de $creme : se détache du fond crème
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);   // ← l'ombre qui dessine le rond
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 24px;
+  color: $gris-texte;
+}
+
+.close-button:hover {
+  color: $vertsauge;
+}
+
+.close-button:active {
+  transform: scale(0.95);
+}

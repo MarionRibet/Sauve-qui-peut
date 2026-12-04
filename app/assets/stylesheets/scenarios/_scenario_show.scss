@@ -33,46 +33,6 @@
   display: block;
 }
 
-/*BACK BUTTON*/
-
-.back-button {
-  position: absolute;
-
-  top: 16px;
-  left: 16px;
-
-  width: 42px;
-  height: 42px;
-
-  border-radius: 50%;
-
-  background: $creme;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  text-decoration: none;
-
-  color: #264653;
-
-  z-index: 10;
-
-  backdrop-filter: blur(8px);
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-
-  transition: all 0.2s ease;
-}
-
-.back-button:hover {
-  color: #7FB683;
-}
-
-.back-button:active {
-  transform: scale(0.95);
-}
-
 /*SCENARIO CONTENT*/
 
 .scenario-content {
