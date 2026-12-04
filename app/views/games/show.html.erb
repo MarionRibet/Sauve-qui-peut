@@ -49,7 +49,11 @@
         Chaque essai compte, on recommence ?
       <% end %>
     </h1>
-    <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+    <% if good_answers == 1 %>
+      <p class="result-subtitle"><%= good_answers %> bonne réponse sur 10</p>
+    <% else %>
+      <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+    <% end %>
   </section>
 
   <% if wrong_answers.any? %>
