@@ -13,17 +13,6 @@
   align-items: center;
 }
 
-.result-close {
-  width: 40px;
-  height: 40px;
-  font-size: 24px;
-  display: flex;
-  text-decoration: none;
-  color: $gris-texte;
-  align-items: center;
-  justify-content: center;
-}
-
 .result-scenario-name {
   font-size: 14px;
   font-weight: 800;
@@ -95,11 +84,11 @@
 
 .result-gif {
   position: absolute;          // se place par rapport à .result-ring (déjà en position: relative)
-  left: 100%;                  // commence juste après le bord droit du cercle
+  left: 80%;                  // commence juste après le bord droit du cercle
   top: 50%;                    // centré verticalement par rapport au cercle…
   margin-left: 8px;            // petit espace entre le cercle et le GIF
-  width: 72px;
-  height: 72px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;         // le GIF garde ses proportions sans être coupé
 }
 

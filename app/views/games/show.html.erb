@@ -4,16 +4,16 @@
   ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
 
   score_gif = case @score
-              when 0..5   then "https://res.cloudinary.com/wz2grslf/image/upload/v1796224840/scenario_1_-_gemini.png"   # à remplacer par l'URL Cloudinary du GIF 0-5
-              when 6..10  then nil   # à remplacer par l'URL du GIF 6-10
-              when 11..15 then nil   # à remplacer par l'URL du GIF 11-15
-              when 16..20 then nil   # à remplacer par l'URL du GIF 16-20
+              when 0..5   then "mascotte 0-5.gif"   # à remplacer par l'URL Cloudinary du GIF 0-5
+              when 6..10  then "mascotte 5-1.gif"   # à remplacer par l'URL du GIF 6-10
+              when 11..15 then "mascotte 10-15.gif"   # à remplacer par l'URL du GIF 11-15
+              when 16..20 then "mascotte 15-20.gif"   # à remplacer par l'URL du GIF 16-20
               end
 %>
 
 <div class="result-page">
   <header class="result-header">
-    <%= link_to root_path, class: "result-close", aria: { label: "Fermer" } do %>
+    <%= link_to root_path, class: "close-button", aria: { label: "Fermer" } do %>
       <i class="fa-solid fa-xmark"></i>
     <% end %>
     <span class="result-scenario-name"><%= @scenario.name %></span>
@@ -34,7 +34,7 @@
       </div>
 
       <% if score_gif.present? %>
-        <%= image_tag score_gif, class: "result-gif", alt: "" %>
+        <%= image_tag score_gif, class: "result-gif", alt: "animation de la mascotte selon le score" %>
       <% end %>
     </div>
 
