@@ -1,0 +1,26 @@
+.quiz-progress {
+  flex: 1;                     // prend toute la largeur à côté de la croix
+  display: flex;
+  align-items: center;
+  gap: 4px;                    // espace entre les segments
+}
+
+.quiz-progress-seg {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: $gris-bordure;      // pas encore posée : gris
+
+  &.is-correct {
+    background: $vertsauge;       // juste : vert
+  }
+
+  &.is-wrong {
+    background: $rouge-doux;      // fausse : rouge (après is-correct, donc il gagne)
+  }
+
+  &.is-current {
+    background: $bleu-petrole;    // en cours : bleu
+    transform: scaleY(1.35);
+  }
+}
