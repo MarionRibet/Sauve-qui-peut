@@ -1,4 +1,6 @@
-<div class="home-page">
+<div
+  class="home-page"
+  data-controller="scenario-selector">
 
   <section class="hero-section">
 
@@ -20,16 +22,16 @@
     </h1>
 
     <div class="hero-tagline">
-      ❤️ Apprendre aujourd'hui, sauver demain.
+      Apprendre aujourd'hui, sauver demain.
     </div>
 
   </section>
 
   <section class="scenario-header">
 
-    <%= image_tag "logo_mascot.png",
-    class: "scenario-header-icon",
-    alt: "Scénarios" %>
+    <%= image_tag "mascot_icon.gif",
+      class: "scenario-header-icon",
+      alt: "Scénarios" %>
 
     <h2>
       Choisis un scénario pour t'entraîner !
@@ -39,18 +41,18 @@
 
   <section class="scenario-carousel">
 
-    <div class="carousel-arrow">
-      <i class="fa-solid fa-chevron-left"></i>
-    </div>
-
     <div class="cards-container">
 
       <% @scenarios.each do |scenario| %>
 
-        <%= link_to scenario_path(scenario), class: "scenario-card" do %>
+        <div
+          class="scenario-card"
+          data-scenario-selector-target="card"
+          data-scenario-id="<%= scenario.id %>"
+          data-action="click->scenario-selector#select">
 
           <div class="scenario-illustration">
-            <%= image_tag scenario.image %>
+            <%= image_tag scenario.image, alt: scenario.name %>
           </div>
 
           <div class="scenario-content">
@@ -67,7 +69,7 @@
 
           </div>
 
-        <% end %>
+        </div>
 
       <% end %>
 
@@ -83,15 +85,25 @@
 
     <div class="game-mode-switch">
 
-      <button class="active">
+      <a
+        href="#"
+        class="mode-link disabled"
+        data-scenario-selector-target="cardsLink">
+
         <i class="fa-regular fa-clone"></i>
         Cartes
-      </button>
 
-      <button>
+      </a>
+
+      <a
+        href="#"
+        class="mode-link disabled"
+        data-scenario-selector-target="voiceLink">
+
         <i class="fa-solid fa-microphone"></i>
         Vocal
-      </button>
+
+      </a>
 
     </div>
 

@@ -19,6 +19,7 @@
   text-align: center;
   overflow: hidden;
   flex-shrink: 0;
+  height: 260px;
 }
 
 .hero-decoration {
@@ -77,8 +78,8 @@
 }
 
 .hero-logo {
-  width: 76px;
-  height: 76px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   background: white;
   margin: 0 auto 10px;
@@ -88,8 +89,8 @@
 }
 
 .hero-logo img {
-  width: 48px;
-  height: 48px;
+  width: 85px;
+  height: 85px;
   object-fit: contain;
 }
 
@@ -129,8 +130,8 @@
 }
 
 .scenario-header-icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
 }
 
 .scenario-header h2 {
@@ -156,7 +157,7 @@
 
 .cards-container {
   display: flex;
-  gap: 10px;
+  gap: 0px;
 }
 
 .carousel-arrow {
@@ -178,28 +179,28 @@
 /* CARTES */
 
 .scenario-card {
-  min-width: 116px;
+  min-width: 155px;
   background: white;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
   box-shadow: 0 2px 6px rgba(38,70,83,.06);
-  margin: 5px 5px 5px 5px ;
+  margin: 7px  ;
+  height: 220px;
 }
 
 .scenario-illustration {
-
   margin: 8px;
-  border-radius: 14px;
   display: flex;
   justify-content: center;
   align-items: center;
+  height: 100px;
 }
 
 .scenario-illustration img {
   width: 100%;
   height: 100%;
-  border-radius: 10%;
+  border-radius: 20px;
   object-fit: contain;
 
 }
@@ -243,10 +244,8 @@
 }
 
 .game-mode-switch {
-  background: white;
-  border-radius: 18px;
-  padding: 4px;
   display: flex;
+  gap: 8px;
 }
 
 .game-mode-switch button {
@@ -272,13 +271,20 @@
 
 /* NAVBAR */
 
+
 .bottom-navbar {
   margin-top: auto;
   background: white;
+
   height: 74px;
+
   display: flex;
   justify-content: space-around;
   align-items: center;
+
+  border-top: 1px solid rgba(38,70,83,.06);
+
+  box-shadow: 0 -2px 6px rgba(38,70,83,.03);
 }
 
 .nav-item {
@@ -306,4 +312,77 @@
   height: 52px;
   border-radius: 14px;
   justify-content: center;
+}
+
+
+.scenario-card {
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.scenario-card.selected {
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px $vertsauge;
+}
+
+.mode-link {
+  flex: 1;
+
+  background: #7d8b99;
+
+  color: white;
+
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  height: 50px;
+
+  border-radius: 16px;
+
+  font-size: 1.1rem;
+  font-weight: 800;
+
+  transition: all 0.2s ease;
+}
+
+.mode-link.disabled {
+  opacity: 0.9;
+
+  pointer-events: none;
+}
+
+.mode-link:not(.disabled):active {
+  transform: scale(.95);
+}
+
+.mode-link:hover:not(.disabled) {
+  background: $bleu-petrole;
+}
+
+
+/*border: 2px solid $vertsauge;*/
+
+
+.hero-section {
+  margin-bottom: 14px;
+}
+
+.scenario-header {
+  margin: 0 12px 14px;
+}
+
+.scenario-carousel {
+  margin-bottom: 35px;
+}
+
+.game-mode {
+  margin: 0 12px 15px;
 }
