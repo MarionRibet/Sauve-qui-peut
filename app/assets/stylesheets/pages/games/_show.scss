@@ -34,8 +34,8 @@
 
 .result-ring {
   position: relative;
-  width: 170px;
-  height: 170px;
+  width: 130px;
+  height: 130px;
 
 
 }
@@ -71,13 +71,13 @@
 }
 
 .result-ring-score {
-  font-size: 52px;
+  font-size: 40px;
   font-weight: 900;
   line-height: 1;
 }
 
 .result-ring-total {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
   color: $gris-texte;
 }
@@ -85,7 +85,7 @@
 .result-gif {
   position: absolute;          // se place par rapport à .result-ring (déjà en position: relative)
   left: 80%;                  // commence juste après le bord droit du cercle
-  top: 50%;                    // centré verticalement par rapport au cercle…
+  top: 30%;                    // centré verticalement par rapport au cercle…
   margin-left: 8px;            // petit espace entre le cercle et le GIF
   width: 120px;
   height: 120px;
@@ -94,7 +94,7 @@
 
 .result-title {
   margin: 0;
-  font-size: 25px;
+  font-size: 22px;
   font-weight: 900;
 }
 
@@ -163,7 +163,7 @@
   margin-top: auto;            // pousse les boutons en bas de l'écran
   display: flex;
   gap: 12px;
-  padding: 2px 0px;
+  padding: 0px 0px;
 }
 
 .result-action-form {
@@ -171,39 +171,6 @@
   display: flex;               // button_to crée un <form> : il doit prendre la moitié
 }
 
-.result-btn {
-  flex: 1;
-  width: 100%;
-  height: 58px;
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 17px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform .12s ease;
-
-  &:active { transform: translateY(3px); }   // effet "bouton enfoncé"
-}
-
-.result-btn-secondary {
-  background: white;
-  border: 2px solid $gris-bordure;
-  box-shadow: 0 5px 0 $gris-bordure;
-  color: $bleu-petrole;
-}
-
-.result-btn-primary {
-  background: $rouge-doux;
-  border: none;
-  box-shadow: 0 5px 0 $rouge-ombre;
-  color: white;
-  font-weight: 900;
-
-  &:hover { color: white; }    // sinon Bootstrap change la couleur des liens au survol
-}
 
 @media (prefers-reduced-motion: reduce) {
   .result-ring-progress { animation: none; }

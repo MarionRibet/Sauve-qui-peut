@@ -119,10 +119,10 @@
   .form-check {
     margin: 0;
     padding: 0;                     // annule le padding-left de Bootstrap
-    background: $menthe-pale;
-    border: 2px solid $gris-bordure;
+    background: $creme;
+    border: 2px solid $sable;
     border-radius: 18px;
-    box-shadow: 0 4px 0 $gris-bordure;
+    box-shadow: 0 4px 0 $sable;
     transition: transform .15s ease, background-color .35s ease,
                 border-color .35s ease, box-shadow .15s ease;
 
