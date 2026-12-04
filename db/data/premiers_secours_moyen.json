@@ -4,7 +4,7 @@
       "level": "moyen",
       "name": "Varice qui saigne",
       "description": "Vous rendez visite à votre grand-mère d'environ 80 ans. En sortant de la douche, elle remarque que du sang coule de son mollet, à l'endroit d'une grosse varice. Le sang coule en continu le long de sa jambe et forme une petite flaque sur le carrelage. Elle est debout dans la salle de bain, surprise mais consciente, et se tient au lavabo.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796224840/scenario_1_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380724/scene1.gif",
       "advice": "Comprimer sans attendre, allonger la victime, alerter le 18, le 15 ou le 112, poser un pansement compressif pour se libérer et reprendre la compression par-dessus si le sang le traverse.",
       "questions": [
         {
@@ -113,7 +113,7 @@
       "level": "moyen",
       "name": "Bonbon avalé de travers",
       "description": "Lors d'un goûter d'anniversaire, un petit garçon d'environ 3 ans, assez petit pour tenir sur votre cuisse, mange des bonbons en jouant. Il s'arrête brusquement, porte les mains à sa bouche et ne pleure pas. Son père, qui discutait plus loin, accourt vers vous.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226381/scenario_2_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796312566/scenario_2.jpg",
       "advice": "Chez l'enfant : claques dans le dos sur la cuisse, puis compressions abdominales, à répéter. Arrêter dès qu'il tousse, crie ou pleure, puis alerter.",
       "questions": [
         {
@@ -222,7 +222,7 @@
       "level": "moyen",
       "name": "Seul face à un arrêt cardiaque",
       "description": "Vous passez voir votre oncle d'environ 60 ans, qui arrosait son jardin. Vous le trouvez allongé dans l'herbe mouillée, près du tuyau d'arrosage. Il ne bouge pas. Il n'y a personne d'autre aux alentours. Vous avez votre téléphone portable sur vous, et un défibrillateur se trouve à la mairie, à cinq minutes à pied.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226496/scenario_3_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380853/scenario_3g.gif",
       "advice": "Seul avec un portable : alerter en haut-parleur tout en massant. Ne pas quitter la victime plus de 10 secondes pour chercher un défibrillateur.",
       "questions": [
         {
@@ -331,7 +331,7 @@
       "level": "moyen",
       "name": "Personne inconsciente au parking",
       "description": "En sortant du supermarché, vous trouvez un homme d'environ 40 ans allongé sur le dos entre deux voitures, sur le parking. Personne ne l'a vu tomber et vous ne savez pas ce qui s'est passé. Il ne répond pas quand vous l'appelez. Des voitures circulent lentement dans l'allée.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226242/scenario_4_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380913/scene4.gif",
       "advice": "Si l'origine est inconnue, laisser la victime sur le dos et maintenir ses voies aériennes libres. La mettre sur le côté si elle vomit, en gardant l'axe tête-cou-tronc.",
       "questions": [
         {
@@ -440,7 +440,7 @@
       "level": "moyen",
       "name": "Éclat de verre dans le bras",
       "description": "En faisant la vaisselle, votre colocataire d'environ 28 ans serre trop fort un verre qui éclate dans sa main. Un éclat de verre d'environ deux centimètres reste planté dans son avant-bras. La plaie saigne un peu autour de l'éclat, sans couler abondamment. Il est debout devant l'évier et veut retirer le morceau de verre.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226250/scenario_5_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380961/scene5.gif",
       "advice": "Ne jamais retirer un corps étranger planté. Adapter la position à la plaie, alerter, et poser un garrot si la compression d'un membre est impossible.",
       "questions": [
         {
@@ -549,7 +549,7 @@
       "level": "moyen",
       "name": "Malaise dans la file d'attente",
       "description": "Dans la file d'attente d'un laboratoire d'analyses, un jeune homme d'environ 20 ans devient pâle, transpire et vous dit qu'il a la nausée et voit des points noirs. Il ajoute qu'il fait souvent des malaises vagaux, surtout avant une prise de sang. Il est debout et se tient au mur.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226263/scenario_6_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796381008/scene6.gif",
       "advice": "En cas de malaise vagal, faire réaliser des manœuvres physiques, puis allonger la victime. Demander un avis médical en présence d'un signe d'alerte.",
       "questions": [
         {
@@ -658,7 +658,7 @@
       "level": "moyen",
       "name": "Projection de produit ménager",
       "description": "En nettoyant la salle de bains avec un produit détartrant, une amie d'environ 35 ans reçoit une projection sur l'avant-bras et dans l'œil droit. Elle porte des lentilles de contact. Elle crie, se frotte l'œil et dit que ça la brûle. Le flacon de produit est posé sur le bord de la baignoire.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226271/scenario_7_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796381052/scene7.gif",
       "advice": "Une brûlure chimique est toujours grave : se protéger, rincer abondamment, retirer lentilles et vêtements imbibés sous l'eau, garder l'emballage et alerter.",
       "questions": [
         {
@@ -767,7 +767,7 @@
       "level": "moyen",
       "name": "Chute au match de football",
       "description": "Lors d'un match de football entre amis, un joueur d'environ 30 ans retombe mal après un duel aérien. Il reste au sol, sur le terrain, et se tient le bras droit contre le corps. Son épaule paraît déformée et il dit avoir très mal. Le match continue un peu plus loin.",
-      "image": "https://res.cloudinary.com/wz2grslf/image/upload/v1796226279/scenario_8_-_gemini.png",
+      "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796381089/scene8.gifg",
       "advice": "Ne pas déplacer la victime, ne pas réaligner, demander de ne pas bouger la tête en cas de douleur au cou, protéger, alerter et surveiller.",
       "questions": [
         {
