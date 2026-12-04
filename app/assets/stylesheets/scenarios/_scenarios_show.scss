@@ -6,7 +6,7 @@
 
   padding: 16px;
 
-  background-color: #FAF9F6;
+  background-color: $creme;
 }
 
 /*IMAGE*/
@@ -35,14 +35,14 @@
 
 /*SCENARIO CONTENT*/
 
-.scenario-content {
+.scenario-content-show {
   flex-grow: 1;
 }
 
 .scenario-title {
-  color: #264653;
+  color: $bleu-petrole;
 
-  font-size: 2rem;
+  font-size: 32px;
   font-weight: 800;
 
   line-height: 1.1;
@@ -51,9 +51,8 @@
 }
 
 .scenario-description {
-  color: #5B7078;
-
-  font-size: 1rem;
+  color: $bleu-petrole;
+  font-size: 18px;
 
   line-height: 1.7;
 
