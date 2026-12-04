@@ -9,9 +9,7 @@
 
 // Your CSS partials
 @import "components/index";
-@import "pages/index";
-@import "pages/games/show";
-@import "pages/games/play";
+
 
 /*@import "components/hero";
 @import "components/scenario_card";
@@ -20,4 +18,6 @@
 @import "components/scenario_show";*/
 
 @import "scenarios/scenarios_index";
-@import "scenarios/scenario_show";
+@import "scenarios/scenarios_show";
+@import "games/games_play";
+@import "games/games_show";
