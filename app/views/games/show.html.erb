@@ -1,7 +1,14 @@
 <%
   good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
-  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }
+  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }
   ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
+
+  score_gif = case @score
+              when 0..5   then "https://res.cloudinary.com/wz2grslf/image/upload/v1796224840/scenario_1_-_gemini.png"   # à remplacer par l'URL Cloudinary du GIF 0-5
+              when 6..10  then nil   # à remplacer par l'URL du GIF 6-10
+              when 11..15 then nil   # à remplacer par l'URL du GIF 11-15
+              when 16..20 then nil   # à remplacer par l'URL du GIF 16-20
+              end
 %>
 
 <div class="result-page">
@@ -25,6 +32,10 @@
         <span class="result-ring-score"><%= @score %></span>
         <span class="result-ring-total">/ 20</span>
       </div>
+
+      <% if score_gif.present? %>
+        <%= image_tag score_gif, class: "result-gif", alt: "" %>
+      <% end %>
     </div>
 
     <h1 class="result-title">
@@ -38,7 +49,11 @@
         Chaque essai compte, on recommence ?
       <% end %>
     </h1>
-    <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+    <% if good_answers == 1 %>
+      <p class="result-subtitle"><%= good_answers %> bonne réponse sur 10</p>
+    <% else %>
+      <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+    <% end %>
   </section>
 
   <% if wrong_answers.any? %>
@@ -51,7 +66,7 @@
             <i class="fa-solid fa-pen"></i>
             <div>
               <p class="result-tip-question"><%= useranswer.question.label %></p>
-              <p class="result-tip-answer">Ta réponse : <%= useranswer.answer.label %></p>
+              <p class="result-tip-answer">Bonne réponse : <%= useranswer.question.answers.where(kind: true).pluck(:label).join(", ") %></p>
             </div>
           </div>
         <% end %>

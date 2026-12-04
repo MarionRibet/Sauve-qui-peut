@@ -47,6 +47,8 @@
   position: relative;
   width: 170px;
   height: 170px;
+
+
 }
 
 .result-ring-track {
@@ -62,13 +64,13 @@
   stroke-linecap: round;
   stroke-dasharray: 439.82;                 // circonférence = 2 × π × 70
   stroke-dashoffset: var(--ring-offset);    // valeur calculée dans la vue
-  // animation: result-ring-fill 1.2s cubic-bezier(.2, .8, .2, 1) both;
+  animation: result-ring-fill 1.2s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 // Part d'un anneau vide et se remplit jusqu'à --ring-offset
-// @keyframes result-ring-fill {
-//   from { stroke-dashoffset: 439.82; }
-// }
+@keyframes result-ring-fill {
+  from { stroke-dashoffset: 439.82; }
+}
 
 .result-ring-label {
   position: absolute;
@@ -89,6 +91,16 @@
   font-size: 15px;
   font-weight: 800;
   color: $gris-texte;
+}
+
+.result-gif {
+  position: absolute;          // se place par rapport à .result-ring (déjà en position: relative)
+  left: 100%;                  // commence juste après le bord droit du cercle
+  top: 50%;                    // centré verticalement par rapport au cercle…
+  margin-left: 8px;            // petit espace entre le cercle et le GIF
+  width: 72px;
+  height: 72px;
+  object-fit: contain;         // le GIF garde ses proportions sans être coupé
 }
 
 .result-title {
