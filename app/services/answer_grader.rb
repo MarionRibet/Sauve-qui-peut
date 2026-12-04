@@ -21,7 +21,7 @@ class AnswerGrader
         score: {
           type: "integer",
           enum: [ 0, 1, 2 ],
-          description: "2 = bonne réponse, 1 = réponse partielle, 0 = réponse incorrecte ou dangereuse"
+          description: "2 = bonne action bien décrite, 1 = bonne action mais imprécise ou incomplète, 0 = incorrecte, dangereuse ou hors sujet"
         },
         feedback: {
           type: "string",
@@ -73,12 +73,15 @@ class AnswerGrader
       "#{@transcription}"
 
       Donne un score :
-      - 2 si la réponse contient l'essentiel de la bonne réponse (l'action correcte est clairement exprimée)
-      - 1 si la réponse est partiellement correcte ou incomplète mais pas dangereuse
-      - 0 si la réponse est incorrecte, dangereuse ou hors sujet
+      - 2 si la réponse décrit la bonne action avec ses points importants
+      - 1 si c'est la bonne action mais qu'il manque une précision ou un détail
+        (la manière de faire, une étape, un objet) — ne mets PAS 0 dans ce cas,
+        même si la réponse paraît courte ou imprécise
+      - 0 uniquement si la réponse est incorrecte, dangereuse ou hors sujet
 
-      Le champ "feedback" doit être une courte phrase en français, tutoiement, qui dit à
-      l'apprenant ce qui est correct ou ce qu'il faut corriger.
+      Le champ "feedback" doit être une courte phrase en français, au tutoiement et
+      bienveillante : dis ce qui est correct, et si le score est 1, explique
+      précisément ce qui manque pour que la réponse soit complète.
     PROMPT
   end
 end

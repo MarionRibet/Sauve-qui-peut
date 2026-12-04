@@ -10,6 +10,14 @@ class ScenariosControllerTest < ActionDispatch::IntegrationTest
     assert_equal "voice", session[:game_mode]
   end
 
+  test "index stores the voice_auto mode in session" do
+    sign_in users(:one)
+    get root_path(mode: "voice_auto")
+    assert_response :success
+    assert_equal "voice_auto", session[:game_mode]
+    assert_select ".mode-switch-btn.active", text: /Vocal auto/
+  end
+
   test "index ignores an invalid mode and defaults to cards" do
     sign_in users(:one)
     get root_path(mode: "hack")

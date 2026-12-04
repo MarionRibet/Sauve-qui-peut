@@ -40,6 +40,82 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-voice-target='speak']"
   end
 
+  test "play redirects voice_auto games to the single-page full-auto runner" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+    get play_game_path(game)
+    assert_redirected_to play_auto_game_path(game)
+  end
+
+  test "play_auto renders the full-auto page on a single document" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+    get play_auto_game_path(game)
+    assert_response :success
+    assert_select "[data-controller='auto-quiz'][data-auto-quiz-game-id-value='#{game.id}']"
+    assert_select "[data-auto-quiz-target='startBtn']"
+    assert_select "[data-auto-quiz-target='audio']"
+  end
+
+  test "play_auto redirects to results when every question is answered" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+    Useranswer.create!(game: game, question: @question, transcription: "ok", ai_score: 2)
+    get play_auto_game_path(game)
+    assert_redirected_to game_path(game)
+  end
+
+  test "next_question returns the question payload as JSON and warms the TTS cache" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+    with_stubbed_method(QuestionNarrator, :audio_for, "MP3") do
+      get next_question_game_path(game, format: :json)
+    end
+    assert_response :success
+    body = JSON.parse(response.body)
+    assert_equal false, body["done"]
+    assert_equal @question.id, body["question_id"]
+    assert_equal @question.label, body["label"]
+    assert_equal question_audio_path(@question), body["audio_url"]
+    assert_equal 0, body["answered"]
+    assert_equal 1, body["total"]
+  end
+
+  test "next_question returns done when nothing is left" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+    Useranswer.create!(game: game, question: @question, transcription: "ok", ai_score: 2)
+    get next_question_game_path(game, format: :json)
+    body = JSON.parse(response.body)
+    assert_equal true, body["done"]
+    assert_equal game_path(game), body["url"]
+  end
+
+  test "voice_answer answers in JSON with the next question payload" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+
+    with_stubbed_method(VoiceTranscriber, :call, "je compresse la plaie") do
+      with_stubbed_method(AnswerGrader, :call, AnswerGrader::Result.new(score: 2, feedback: "ok")) do
+        post voice_answer_game_path(game, format: :json), params: { audio: @audio }
+      end
+    end
+
+    assert_response :success
+    body = JSON.parse(response.body)
+    assert_equal true, body["done"] # only one question in this scenario
+    assert_equal game_path(game), body["url"]
+    assert_equal 1, Useranswer.where(game: game).count
+  end
+
+  test "voice_answer returns a JSON error when the audio is missing" do
+    sign_in @user
+    game = Game.create!(user: @user, scenario: @scenario, mode: "voice_auto")
+    post voice_answer_game_path(game, format: :json)
+    assert_response :unprocessable_entity
+    assert JSON.parse(response.body)["error"].present?
+  end
+
   test "play still renders the cards interface for cards games" do
     sign_in @user
     game = Game.create!(user: @user, scenario: @scenario, mode: "cards")
@@ -70,7 +146,8 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert useranswer.audio.present?, "the recording should be stored in DB"
     assert_equal "fake-webm-audio-bytes", useranswer.audio
     assert_equal "audio/webm", useranswer.audio_content_type
-    assert_redirected_to play_game_path(game)
+    # last question answered -> straight to the results page
+    assert_redirected_to game_path(game)
   end
 
   test "voice_answer without audio redirects with an alert and stores nothing" do

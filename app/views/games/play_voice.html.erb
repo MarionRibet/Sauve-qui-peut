@@ -56,7 +56,7 @@
     <%= form_with url: voice_answer_game_path(@game),
                   method: :post,
                   multipart: true,
-                  html: { class: "voice-form" } do %>
+                  html: { class: "voice-form", data: { voice_target: "form" } } do %>
 
       <input type="file" name="audio" accept="audio/*" required
              class="d-none" data-voice-target="fileInput">

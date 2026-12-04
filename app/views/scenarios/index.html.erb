@@ -75,6 +75,12 @@
       Vocal
     <% end %>
 
+    <%= link_to root_path(mode: "voice_auto"),
+          class: class_names("mode-switch-btn", active: @game_mode == "voice_auto") do %>
+      <i class="fa-solid fa-bolt"></i>
+      Vocal auto
+    <% end %>
+
   </div>
   <div>
    <nav class="bottom-navbar">

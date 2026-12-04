@@ -1,12 +1,12 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Vocal quiz mode: plays the question read aloud by Mistral TTS (served by
-// /questions/:id/audio), records the user's spoken answer with MediaRecorder,
-// and submits the audio file through a regular multipart form.
+// Vocal quiz mode (manual): plays the question read aloud by Mistral TTS
+// (served by /questions/:id/audio), records the user's spoken answer with
+// MediaRecorder, and submits the audio file through a regular multipart form.
 export default class extends Controller {
   static targets = [
     "speak", "speakIcon", "speakLabel", "questionAudio",
-    "record", "recordLabel", "fileInput", "playback", "submit", "status"
+    "record", "recordLabel", "fileInput", "playback", "submit", "status", "form"
   ]
 
   connect() {

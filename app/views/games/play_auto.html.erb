@@ -1,0 +1,53 @@
+<div class="quiz-page"
+     data-controller="auto-quiz"
+     data-auto-quiz-game-id-value="<%= @game.id %>">
+
+  <header class="quiz-header">
+    <%= link_to scenario_path(@scenario), class: "quiz-close", aria: { label: "Quitter le quiz" } do %>
+      <i class="fa-solid fa-xmark"></i>
+    <% end %>
+
+    <div class="quiz-progress"
+         role="progressbar"
+         aria-label="Progression"
+         data-auto-quiz-target="progress"></div>
+  </header>
+
+  <div class="quiz-card voice-card">
+    <div class="quiz-card-top">
+      <div class="quiz-thumb">
+        <% if @scenario.image.present? %>
+          <%= image_tag @scenario.image, alt: "" %>
+        <% else %>
+          <i class="fa-solid fa-kit-medical"></i>
+        <% end %>
+      </div>
+      <div class="quiz-card-meta">
+        <span class="quiz-count" data-auto-quiz-target="count"></span>
+        <span class="quiz-scenario-name"><%= @scenario.name %></span>
+      </div>
+    </div>
+
+    <h1 class="quiz-question" data-auto-quiz-target="label">Prépare-toi...</h1>
+
+    <audio preload="auto" data-auto-quiz-target="audio"></audio>
+
+    <p class="voice-status voice-status-big" data-auto-quiz-target="status"></p>
+
+    <button type="button"
+            class="voice-speak-btn voice-start-btn"
+            data-auto-quiz-target="startBtn"
+            data-action="click->auto-quiz#start">
+      <i class="fa-solid fa-play"></i>
+      C'est parti
+    </button>
+
+    <button type="button"
+            class="voice-record-btn d-none"
+            data-auto-quiz-target="finishBtn"
+            data-action="click->auto-quiz#finish">
+      <i class="fa-solid fa-check"></i>
+      J'ai fini
+    </button>
+  </div>
+</div>

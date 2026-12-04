@@ -13,6 +13,8 @@ Rails.application.routes.draw do
   resources :games, only: [:show] do
     member do
       get :play
+      get :play_auto
+      get :next_question
       post :answer
       post :voice_answer
     end
