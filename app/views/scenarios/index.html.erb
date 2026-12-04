@@ -2,26 +2,34 @@
 
   <section class="hero-section">
 
-    <div class="hero-mascot">
-      <%= image_tag "logo_mascot.png" %>
+    <div class="hero-decoration hero-decoration-left"></div>
+    <div class="hero-decoration hero-decoration-right"></div>
+
+    <div class="hero-small-dot dot-left"></div>
+    <div class="hero-small-dot dot-right"></div>
+
+    <div class="hero-plus plus-left">+</div>
+    <div class="hero-plus plus-right">+</div>
+
+    <div class="hero-logo">
+      <%= image_tag "logo_mascot.png", alt: "Sauve qui Peut" %>
     </div>
 
     <h1>
       Sauve <span>qui</span> Peut
     </h1>
 
-    <div class="hero-slogan">
+    <div class="hero-tagline">
       ❤️ Apprendre aujourd'hui, sauver demain.
     </div>
 
   </section>
 
+  <section class="scenario-header">
 
-  <section class="scenario-title-card">
-
-    <div class="icon">
-      <%= image_tag "icon.png" %>
-    </div>
+    <%= image_tag "logo_mascot.png",
+    class: "scenario-header-icon",
+    alt: "Scénarios" %>
 
     <h2>
       Choisis un scénario pour t'entraîner !
@@ -29,8 +37,11 @@
 
   </section>
 
+  <section class="scenario-carousel">
 
-  <section class="scenarios-carousel">
+    <div class="carousel-arrow">
+      <i class="fa-solid fa-chevron-left"></i>
+    </div>
 
     <div class="cards-container">
 
@@ -38,16 +49,23 @@
 
         <%= link_to scenario_path(scenario), class: "scenario-card" do %>
 
-          <div class="scenario-image">
-
-            <%= image_tag scenario.image,
-              alt: scenario.name %>
-
+          <div class="scenario-illustration">
+            <%= image_tag scenario.image %>
           </div>
 
-          <h3>
-            <%= scenario.name %>
-          </h3>
+          <div class="scenario-content">
+
+            <h3><%= scenario.name %></h3>
+
+            <p>
+              <%= scenario.questions.count %> questions
+            </p>
+
+            <div class="difficulty">
+              ☆ ☆ ☆
+            </div>
+
+          </div>
 
         <% end %>
 
@@ -57,38 +75,45 @@
 
   </section>
 
-  <p class="mode-title">
-    Puis choisis ton mode de jeu
-  </p>
+  <section class="game-mode">
 
-  <div class="game-mode-switch">
+    <p>
+      Puis choisis ton mode de jeu
+    </p>
 
-    <button class="active">
-      📇 Cartes
-    </button>
+    <div class="game-mode-switch">
 
-    <button>
-      🎤 Vocal
-    </button>
+      <button class="active">
+        <i class="fa-regular fa-clone"></i>
+        Cartes
+      </button>
 
-  </div>
-  <div>
-   <nav class="bottom-navbar">
-     <%= link_to root_path, class: "nav-item active" do %>
-       <i class="fa-solid fa-house"></i>
-       <span>Accueil</span>
-     <% end %>
+      <button>
+        <i class="fa-solid fa-microphone"></i>
+        Vocal
+      </button>
 
-     <%= link_to "#", class: "nav-item" do %>
-       <i class="fa-solid fa-book-open"></i>
-       <span>Fiches</span>
-     <% end %>
+    </div>
 
-     <%= link_to "#", class: "nav-item" do %>
-       <i class="fa-regular fa-user"></i>
-       <span>Profil</span>
-     <% end %>
-   </nav>
-  </div>
+  </section>
+
+  <nav class="bottom-navbar">
+
+    <%= link_to root_path, class: "nav-item active" do %>
+      <i class="fa-solid fa-house"></i>
+      <span>Accueil</span>
+    <% end %>
+
+    <%= link_to "#", class: "nav-item" do %>
+      <i class="fa-solid fa-book-open"></i>
+      <span>Fiches</span>
+    <% end %>
+
+    <%= link_to "#", class: "nav-item" do %>
+      <i class="fa-regular fa-user"></i>
+      <span>Profil</span>
+    <% end %>
+
+  </nav>
 
 </div>
