@@ -55,7 +55,7 @@
       <h1 class="quiz-question"><%= @nextquestion.label %></h1>
 
       <%= f.input :answer_ids,
-                  as: :check_boxes,
+                  as: :radio_buttons,
                   collection: @nextquestion.answers.order(:id),
                   label_method: :label,
                   value_method: :id,

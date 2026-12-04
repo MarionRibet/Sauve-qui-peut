@@ -5,7 +5,7 @@
 
   score_gif = case @score
               when 0..5   then "mascotte 0-5.gif"   # à remplacer par l'URL Cloudinary du GIF 0-5
-              when 6..10  then "mascotte 5-1.gif"   # à remplacer par l'URL du GIF 6-10
+              when 6..10  then "mascotte 5-10.gif"   # à remplacer par l'URL du GIF 6-10
               when 11..15 then "mascotte 10-15.gif"   # à remplacer par l'URL du GIF 11-15
               when 16..20 then "mascotte 15-20.gif"   # à remplacer par l'URL du GIF 16-20
               end
@@ -22,7 +22,7 @@
 
   <section class="result-score">
     <div class="result-ring">
-      <svg width="170" height="170" viewBox="0 0 160 160" aria-hidden="true">
+      <svg width="100%" height="100%" viewBox="0 0 160 160" aria-hidden="true">
         <circle class="result-ring-track" cx="80" cy="80" r="70"></circle>
         <circle class="result-ring-progress" cx="80" cy="80" r="70"
                 transform="rotate(-90 80 80)"
