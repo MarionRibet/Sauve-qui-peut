@@ -94,3 +94,26 @@
 
   &:hover { color: white; }    // sinon Bootstrap change la couleur des liens au survol
 }
+
+// --- Bouton Cartes, Vocal et Valider ---
+
+.quiz-submit {
+  margin-top: auto;            // reste en bas de l'écran
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 18px;
+  background: $bleu-petrole;
+  color: white;
+  box-shadow: 0 5px 0 $bleu-ombre;
+  font-size: 19px;
+  font-weight: 900;
+  transition: opacity .25s ease, transform .12s ease;
+
+  &:active:not(:disabled) { transform: translateY(3px); }
+
+  &:disabled {
+    opacity: .4;               // grisé tant qu'aucune réponse n'est cochée
+    cursor: default;
+  }
+}

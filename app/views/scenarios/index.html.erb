@@ -34,7 +34,7 @@
       alt: "Scénarios" %>
 
     <h2>
-      Choisis un scénario pour t'entraîner !
+      Choisis un scénario pour t'entraîner et révises tes gestes de premiers secours
     </h2>
 
   </section>
@@ -63,9 +63,9 @@
               <%= scenario.questions.count %> questions
             </p>
 
-            <div class="difficulty">
+            <%# <div class="difficulty">
               ☆ ☆ ☆
-            </div>
+            </div> %>
 
           </div>
 
@@ -111,7 +111,7 @@
 
   <nav class="bottom-navbar">
 
-    <%= link_to root_path, class: "nav-item active" do %>
+    <%= link_to root_path, class: "nav-item" do %>
       <i class="fa-solid fa-house"></i>
       <span>Accueil</span>
     <% end %>
