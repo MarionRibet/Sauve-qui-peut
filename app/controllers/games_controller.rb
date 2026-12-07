@@ -19,8 +19,13 @@ class GamesController < ApplicationController
     @game = Game.new
     @game.user = current_user
     @game.scenario = @scenario
+    @game.mode = params[:mode] == "vocal" ? "vocal" : "cards"  # choisi mode de jeu en fonction du mode choisi à l'index
     @game.save!
-    redirect_to play_game_path(@game)
+    if @game.mode == "cards"
+      redirect_to play_game_path(@game)
+    else
+      redirect_to vocal_game_path(@game)
+    end
   end
 
   def play
@@ -40,5 +45,8 @@ class GamesController < ApplicationController
       Useranswer.create!(game: @game, question: answer.question, answer: answer)
     end
     redirect_to play_game_path(@game)
+  end
+
+  def vocal
   end
 end

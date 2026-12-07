@@ -18,7 +18,7 @@ export default class extends Controller {
     selectedCard.classList.add("selected")
 
     this.cardsLinkTarget.href = `/scenarios/${scenarioId}?mode=cards`
-    this.voiceLinkTarget.href = `/scenarios/${scenarioId}?mode=voice`
+    this.voiceLinkTarget.href = `/scenarios/${scenarioId}?mode=vocal`
 
     this.cardsLinkTarget.classList.remove("disabled")
     this.voiceLinkTarget.classList.remove("disabled")
