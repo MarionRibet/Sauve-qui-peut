@@ -18,7 +18,8 @@
   text-align: center;
   overflow: hidden;
   flex-shrink: 0;
-  height: 260px;
+  height: 250px;
+  margin-bottom: 14px;
 }
 
 .hero-decoration {
@@ -119,7 +120,7 @@
 /* HEADER */
 
 .scenario-header {
-  margin: 0 12px;
+  margin: 0 12px 14px;
   background: white;
   border-radius: 16px;
   padding: 12px;
@@ -145,47 +146,121 @@
 
 .scenario-carousel {
   position: relative;
-  overflow-x: auto;
-  padding-left: 12px;
-  scrollbar-width: none;
-}
-
-.scenario-carousel::-webkit-scrollbar {
-  display: none;
+  margin-bottom: 35px;
 }
 
 .cards-container {
   display: flex;
-  gap: 0px;
+  gap: 2px;
+
+  overflow-x: auto;
+  scroll-behavior: smooth;
+
+  scrollbar-width: none;
+
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
-.carousel-arrow {
+.cards-container::-webkit-scrollbar {
+  display: none;
+}
+
+/*.carousel-btn {
   position: absolute;
-  z-index: 5;
-  left: 4px;
-  top: 50px;
-  width: 26px;
-  height: 26px;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: white;
   display: flex;
   justify-content: center;
   align-items: center;
+  text-decoration: none;
+  color: #264653;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}*/
+
+.carousel-btn {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: $creme;
+
+  backdrop-filter: blur(8px);
+
   color: $bleu-petrole;
-  box-shadow: 0 2px 6px rgba(0,0,0,.10);
+
+  box-shadow: 0 3px 12px rgba(38,70,83,.12);
+
+  z-index: 100;
+  cursor: pointer;
+
+  transition: .2s ease;
+}
+
+.carousel-btn-left {
+  left: 4px;
+}
+
+.carousel-btn-right {
+  right: 4px;
+}
+
+.carousel-btn i {
+  font-size: 13px;
+}
+
+.carousel-btn:hover {
+  color: $vertsauge;
+}
+
+.carousel-btn:active {
+  transform: translateY(-50%) scale(.95);
 }
 
 /* CARTES */
 
 .scenario-card {
-  min-width: 155px;
+  cursor: pointer;
+  transition: all .2s ease;
+
+  width: 155px;
+  height: 200px;
+
   background: white;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   text-decoration: none;
+
   box-shadow: 0 2px 6px rgba(38,70,83,.06);
-  margin: 7px  ;
-  height: 220px;
+
+  margin: 5px 5px 5px 5px;
+
+
+  flex-shrink: 0;
+}
+
+.scenario-card.selected {
+  border: 2px solid $bleu-petrole;
+  box-shadow: 0 4px 0 $bleu-petrole;
+  transform: scale(.97);
 }
 
 .scenario-illustration {
@@ -194,6 +269,7 @@
   justify-content: center;
   align-items: center;
   height: 100px;
+  width: 139px;
 }
 
 .scenario-illustration img {
@@ -201,7 +277,6 @@
   height: 100%;
   border-radius: 10px;
   object-fit: cover;
-
 }
 
 .scenario-content {
@@ -223,15 +298,10 @@
   font-weight: 700;
 }
 
-.difficulty {
-  color: $rouge-doux;
-  font-size: 13px;
-}
-
-/* MODE DE JEU */
+/* MODE */
 
 .game-mode {
-  margin: 0 12px;
+  margin: 0 12px 15px;
 }
 
 .game-mode p {
@@ -247,32 +317,32 @@
   gap: 8px;
 }
 
-.game-mode-switch button {
-  flex: 1;
+.mode-link {
+  margin-top: auto;            // reste en bas de l'écran
+  width: 100%;
+  height: 58px;
   border: none;
-  background: transparent;
-  border-radius: 14px;
-  padding: 12px;
-  color: $bleu-petrole;
-  font-weight: 800;
-  font-size: 14px;
-
+  border-radius: 18px;
+  background: $bleu-petrole;
+  color: white;
+  box-shadow: 0 5px 0 $bleu-ombre;
+  font-size: 19px;
+  font-weight: 900;
+  gap: 8px;
+  text-decoration: none;
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-}
+  transition: opacity .25s ease, transform .12s ease;
 
-.game-mode-switch button.active {
-  background: $bleu-petrole;
-  color: white;
+  &:active:not(:disabled) { transform: translateY(3px); }
 }
-
 /* NAVBAR */
-
 
 .bottom-navbar {
   margin-top: auto;
+
   background: white;
 
   height: 74px;
@@ -307,83 +377,11 @@
 .nav-item.active {
   background: $menthe-clair;
   color: $bleu-petrole;
+
   width: 52px;
   height: 52px;
+
   border-radius: 14px;
+
   justify-content: center;
-}
-
-
-.scenario-card {
-  cursor: pointer;
-  transition: all .2s ease;
-}
-
-.scenario-card.selected {
-  border: 2px solid $bleu-petrole;
-  border-color: $bleu-petrole;
-  box-shadow: 0 4px 0 $bleu-petrole;
-  transform: scale(.97);
-  transition: transform .15s ease, background-color .35s ease,
-                border-color .35s ease, box-shadow .15s ease;
-
-}
-
-.mode-link {
-  flex: 1;
-
-  background: #7d8b99;
-
-  color: white;
-
-  text-decoration: none;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  height: 50px;
-
-  border-radius: 16px;
-
-  font-size: 1.1rem;
-  font-weight: 800;
-
-  transition: all 0.2s ease;
-}
-
-.mode-link.disabled {
-  opacity: 0.9;
-
-  pointer-events: none;
-}
-
-.mode-link:not(.disabled):active {
-  transform: scale(.95);
-}
-
-.mode-link:hover:not(.disabled) {
-  background: $bleu-petrole;
-}
-
-
-/*border: 2px solid $vertsauge;*/
-
-
-.hero-section {
-  margin-bottom: 14px;
-}
-
-.scenario-header {
-  margin: 0 12px 14px;
-}
-
-.scenario-carousel {
-  margin-bottom: 35px;
-}
-
-.game-mode {
-  margin: 0 12px 15px;
 }

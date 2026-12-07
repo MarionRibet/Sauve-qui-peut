@@ -41,7 +41,18 @@
 
   <section class="scenario-carousel">
 
-    <div class="cards-container">
+    <button
+      type="button"
+      class="carousel-btn carousel-btn-left"
+      data-action="click->scenario-selector#scrollLeft">
+
+      <i class="fa-solid fa-chevron-left"></i>
+
+    </button>
+
+    <div
+      class="cards-container"
+      data-scenario-selector-target="container">
 
       <% @scenarios.each do |scenario| %>
 
@@ -74,6 +85,15 @@
       <% end %>
 
     </div>
+
+    <button
+      type="button"
+      class="carousel-btn carousel-btn-right"
+      data-action="click->scenario-selector#scrollRight">
+
+      <i class="fa-solid fa-chevron-right"></i>
+
+    </button>
 
   </section>
 
