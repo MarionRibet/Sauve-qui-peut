@@ -1,0 +1,127 @@
+.vocal-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 20px 26px;
+}
+
+.vocal-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- Chrono --- */
+.vocal-timer {
+  flex-shrink: 0;
+  min-width: 64px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: white;
+  border: 2px solid $gris-bordure;
+  color: $bleu-petrole;
+  font-family: $headers-font;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;   // les chiffres ont tous la même largeur : pas de tremblement
+
+  &.warn { color: $rouge-doux; border-color: $rouge-doux; }
+  &.over { color: white; background: $rouge-doux; border-color: $rouge-doux; }
+}
+
+/* --- Qui parle --- */
+.vocal-speaker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  background: white;
+  border: 2px solid $gris-bordure;
+}
+
+.vocal-speaker-avatar {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: $menthe-clair;
+  color: $bleu-petrole;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.vocal-speaker-name {
+  margin: 0;
+  color: $bleu-petrole;
+  font-family: $headers-font;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.vocal-speaker-subtitle {
+  margin: 0;
+  color: $gris-texte;
+  font-size: 14px;
+}
+
+/* --- Étapes --- */
+.vocal-steps-title {
+  display: flex;
+  justify-content: space-between;
+  color: $bleu-petrole;
+  font-size: 16px;
+  font-weight: 700;
+
+  span { color: $gris-texte; }
+}
+
+.vocal-steps ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vocal-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: white;
+  border: 2px dashed $gris-bordure;   // pointillés : pas encore trouvée
+  color: $gris-texte;
+
+  &.is-found {
+    border: 2px solid $vertsauge;
+    background: $menthe-pale;
+    color: $vert-nuit;
+    font-weight: 700;
+
+    i { color: $vertsauge; }
+  }
+}
+
+/* --- Micro --- */
+.vocal-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.vocal-status {
+  margin: 0;
+  color: $bleu-petrole;
+  font-weight: 700;
+}
+
+.vocal-mic-label {
+  color: $gris-texte;
+  font-size: 14px;
+}
