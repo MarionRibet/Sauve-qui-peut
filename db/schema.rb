@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -23,14 +23,41 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
+  create_table "expected_actions", force: :cascade do |t|
+    t.bigint "scenario_id", null: false
+    t.string "name"
+    t.text "description"
+    t.string "kind"
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["scenario_id"], name: "index_expected_actions_on_scenario_id"
+  end
+
   create_table "games", force: :cascade do |t|
     t.integer "score"
     t.bigint "user_id", null: false
     t.bigint "scenario_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "mode"
+    t.string "status"
+    t.datetime "started_at"
+    t.datetime "finished_at"
+    t.text "debrief"
     t.index ["scenario_id"], name: "index_games_on_scenario_id"
     t.index ["user_id"], name: "index_games_on_user_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.bigint "game_id", null: false
+    t.string "role"
+    t.text "content"
+    t.text "ai_reason"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["game_id"], name: "index_messages_on_game_id"
   end
 
   create_table "questions", force: :cascade do |t|
@@ -50,6 +77,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
     t.string "image"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "victim_sheet"
+    t.integer "target_duration"
+  end
+
+  create_table "user_actions", force: :cascade do |t|
+    t.bigint "game_id", null: false
+    t.bigint "expected_action_id", null: false
+    t.bigint "message_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["expected_action_id"], name: "index_user_actions_on_expected_action_id"
+    t.index ["game_id"], name: "index_user_actions_on_game_id"
+    t.index ["message_id"], name: "index_user_actions_on_message_id"
   end
 
   create_table "useranswers", force: :cascade do |t|
@@ -76,9 +116,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_113151) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "expected_actions", "scenarios"
   add_foreign_key "games", "scenarios"
   add_foreign_key "games", "users"
+  add_foreign_key "messages", "games"
   add_foreign_key "questions", "scenarios"
+  add_foreign_key "user_actions", "expected_actions"
+  add_foreign_key "user_actions", "games"
+  add_foreign_key "user_actions", "messages"
   add_foreign_key "useranswers", "answers"
   add_foreign_key "useranswers", "games"
   add_foreign_key "useranswers", "questions"
