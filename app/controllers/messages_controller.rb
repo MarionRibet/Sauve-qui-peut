@@ -7,11 +7,10 @@ class MessagesController < ApplicationController
                                        model: "gpt-4o-mini-transcribe",
                                        language: "fr")
 
-    @message = @game.messages.create!(role: "user",
-                                      content: transcription.text,
-                                      status: "transcribed")
-  # rescue RubyLLM::Error
-  #   render turbo_stream: turbo_stream.append("messages",
-  #     helpers.tag.p("Je n'ai pas compris, réessaie.", class: "message message-error"))
+    message = @game.messages.create!(role: "user",
+                                     content: transcription.text,
+                                     status: "pending")   # en attente d'analyse
+
+    ProcessTurnJob.perform_later(message)   # l'IA travaille en arrière-plan
   end
 end
