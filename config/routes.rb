@@ -6,15 +6,17 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  resources :scenarios, only: [:show] do
-    resources :games, only: [:create]
+  resources :scenarios, only: [ :show ] do
+    resources :games, only: [ :create ]
   end
-  
-  resources :games, only: [:show] do
+
+  resources :games, only: [ :show ] do
     member do
       get :play
       post :answer
+      get :vocal # page du mode vocal
     end
+    resources :messages, only: [ :create ]      # créer un nouveau message (utilisateur, ia guide, ia personnage...)
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

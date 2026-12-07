@@ -27,6 +27,7 @@
 
     <%= button_to scenario_games_path(@scenario),
       method: :post,
+      params: { mode: params[:mode] },
       class: "result-btn result-btn-primary" do %>
 
       J'interviens !
