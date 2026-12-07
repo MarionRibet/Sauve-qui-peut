@@ -4,130 +4,96 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-"Sauve qui peut" is a Rails 8.1 app for a scenario-based quiz/training game. A user picks a
-`Scenario`, starts a `Game`, answers a series of `Question`s (each with multiple `Answer`s), and
-gets a score. Ruby 3.3.5, PostgreSQL, Hotwire (Turbo + Stimulus) with importmaps (no Node/webpack
-build step), Bootstrap 5 for styling, Devise for authentication.
+"Sauve qui peut" is a Rails 8.1 app for a scenario-based first-aid quiz/training game. The UI text,
+seed content, and code comments are in French. A user picks a `Scenario`, starts a `Game`, answers
+its `Question`s one at a time (each with several `Answer`s), and gets a score.
+
+Stack: Ruby 3.3.5, PostgreSQL, Hotwire (Turbo + Stimulus) with importmaps (no Node/JS build step),
+Bootstrap 5 + Font Awesome via `sassc-rails` (SCSS is compiled by the asset pipeline, so there is no
+CSS watcher process), `simple_form`, Devise.
 
 ## Commands
 
-Setup (installs gems, prepares db, etc.):
 ```
-bin/setup
-```
-
-Run the dev server (Rails server + CSS watcher via `bin/dev`, uses Foreman/Procfile.dev):
-```
-bin/dev
-```
-
-Run the full test suite:
-```
-bin/rails test
-```
-
-Run a single test file or a single test by line number:
-```
-bin/rails test test/models/game_test.rb
-bin/rails test test/models/game_test.rb:12
+bin/setup                    # install gems, prepare db, start server (add --skip-server to not start it)
+bin/dev                      # just runs `bin/rails server`
+bin/rails test               # full test suite
+bin/rails test test/models/game_test.rb      # single file
+bin/rails test test/models/game_test.rb:12   # single test by line
+bin/rails test:system        # system tests (not part of CI)
+bin/rubocop                  # lint (rubocop-rails-omakase)
+bin/brakeman                 # security scan; also bin/bundler-audit, bin/importmap audit
+bin/ci                       # full CI pipeline, steps defined in config/ci.rb
+bin/rails db:prepare
+bin/rails db:seed:replant    # CI also runs this, in the test env
 ```
 
-Run system tests (Capybara/Selenium), not run by default in CI:
-```
-bin/rails test:system
-```
-
-Lint (Omakase Rubocop style for Rails):
-```
-bin/rubocop
-```
-
-Security/dependency scans:
-```
-bin/brakeman
-bin/bundler-audit
-bin/importmap audit
-```
-
-Full CI pipeline as run in CI (setup, rubocop, security scans, tests, seed replant):
-```
-bin/ci
-```
-See `config/ci.rb` for the exact steps.
-
-Database:
-```
-bin/rails db:prepare     # create + migrate + seed as needed
-bin/rails db:migrate
-bin/rails db:seed:replant
-```
-Note: there are three separate sqlite/postgres-backed Solid* databases in addition to the primary
-one (cache, queue, cable — see `db/cache_schema.rb`, `db/queue_schema.rb`, `db/cable_schema.rb`),
-backing `solid_cache`, `solid_queue`, and `solid_cable` respectively. Migrations for those live
-under separate `db/*_migrate` paths (configured in `config/database.yml`), not `db/migrate`.
+Most tests are still scaffold placeholders, so a passing suite says little about gameplay.
 
 ## Architecture
 
-### Domain model
+### Domain model (`db/schema.rb`)
 
-The core gameplay data model (see `db/schema.rb`):
+- `Scenario`: `name`, `description`, `level`, `advice`, `image` (an asset path/URL used with
+  `image_tag`). Has many `Question`s and `Game`s.
+- `Question`: belongs to `Scenario`. `label`, `explanation` (shown as "Pourquoi ?" after answering).
+- `Answer`: belongs to `Question`. `label`, `kind` (boolean, `true` = correct answer). A question can
+  have several correct answers.
+- `Game`: belongs to `User` and `Scenario`; one playthrough. The `score` column exists but is
+  **never written**: the score is computed on the fly in `GamesController#show` (+2 per correct
+  `Useranswer`; the results view assumes a maximum of 20).
+- `Useranswer`: join of `game`/`question`/`answer`. One row per **checked** answer, so a question
+  answered with multiple checkboxes yields multiple rows.
 
-- `Scenario` — has many `Question`s. Has `name`, `description`, `level`, `advice`, `image`.
-- `Question` — belongs to a `Scenario`, has many `Answer`s.
-- `Answer` — belongs to a `Question`. Has a `kind` boolean (presumably correct/incorrect) and a
-  `label`.
-- `Game` — belongs to a `User` and a `Scenario`; represents one playthrough. Has a `score`.
-- `Useranswer` — the join model recording that, within a `Game`, a given `Question` was answered
-  with a given `Answer`. `Game` exposes `answers` and `questions` through this join.
+Models have no validations or business logic: the gameplay logic lives in `GamesController` and the
+`games/play` view.
 
-So the play flow is: a `User` starts a `Game` for a `Scenario` → is presented the `Scenario`'s
-`Question`s one at a time → for each, picks an `Answer`, recorded as a `Useranswer` → `Game.score`
-is derived from how many `Useranswer`s had a correct (`kind`) `Answer`.
+### Gameplay flow
 
-### Routing vs. controllers (important, in-flux)
+Routes (`config/routes.rb`), root is `scenarios#index`:
 
-`config/routes.rb` already declares the gameplay routes:
-```ruby
-resources :scenarios, only: [:show] do
-  resources :games, only: [:create]
-end
+1. `scenarios#index` / `scenarios#show`: pick a scenario.
+2. `POST /scenarios/:id/games` → `games#create` → redirects to `play`.
+3. `games#play`: shows the first question (by `id`) that has no `Useranswer` in this game; when none
+   remain it redirects to `games#show`. "Progress" is therefore derived entirely from existing
+   `Useranswer`s.
+4. The answer form is checkboxes (`params[:game][:answer_ids]`). The `answers` Stimulus controller
+   (`app/javascript/controllers/answers_controller.js`) intercepts "Valider", shows the correction
+   client-side (correct ids are passed via `data-answers-correct-ids-value`) and reveals the
+   `_feedback_success`/`_feedback_failure` partial; its "Continuer" button actually submits the form.
+5. `games#answer` creates the `Useranswer`s and redirects back to `play`.
+6. `games#show`: the results page (score ring, GIF chosen by score).
 
-resources :games, only: [:show] do
-  member do
-    get :play
-    post :answer
-  end
-end
-```
-However, as of this writing **`ScenariosController` and `GamesController` do not exist yet** under
-`app/controllers/` — only `ApplicationController` and `PagesController` are implemented. When
-working on gameplay features, expect to create these controllers (and corresponding views under
-`app/views/scenarios/` and `app/views/games/`) to match the routes above. The intended flow per the
-routes is: `scenarios#show` (pick a scenario) → `games#create` (start a game for that scenario) →
-`games#play` (answer questions) → `games#answer` (submit an answer, presumably looping back to
-`play` until questions are exhausted) → `games#show` (final results/score).
+Games are scoped via `current_user.games.find`, so users can only reach their own games.
+
+### Seed data
+
+`db/seeds.rb` **destroys all gameplay data** (scenarios, questions, answers, games, useranswers) and
+reloads it from `db/data/premiers_secours_moyen.json` (`scenarios[] → questions[] → answers[]`).
+Add or edit quiz content in that JSON, not in the seeds script.
 
 ### Auth
 
-Devise handles authentication on `User` (`database_authenticatable`, `registerable`,
-`recoverable`, `rememberable`, `validatable` — no `confirmable`/`lockable`/`trackable`/
-`omniauthable`). `ApplicationController` calls `authenticate_user!` as a global `before_action`, so
-new controllers are locked down by default; opt individual actions out with
-`skip_before_action :authenticate_user!` (as `PagesController` does for `home`).
+Devise on `User` (database_authenticatable, registerable, recoverable, rememberable, validatable).
+`ApplicationController` has a global `before_action :authenticate_user!`; opt out per action with
+`skip_before_action` (as `PagesController#home` does). Devise views are generated under
+`app/views/devise/`.
 
 ### Frontend
 
-No JS bundler: JavaScript is managed via `importmap-rails` (`config/importmap.rb`,
-`app/javascript/`), with Stimulus controllers registered through
-`app/javascript/controllers/index.js`. Turbo is loaded for SPA-like navigation. Views use ERB with
-`simple_form` (Bootstrap-styled, see `config/initializers/simple_form_bootstrap.rb`) for forms.
+Importmap (`config/importmap.rb`), with Stimulus controllers auto-registered from
+`app/javascript/controllers/`. SCSS entry point is `app/assets/stylesheets/application.scss`, which
+imports `config/` (fonts, colors, Bootstrap variables) before Bootstrap, then `components/index`,
+`pages/index`, and the page partials explicitly. A new SCSS partial must be imported there or from an
+`_index.scss` to take effect. The quiz state classes (`selected`, `is-correct`, `is-wrong`,
+`is-dimmed`, `is-validated`) toggled by the Stimulus controller are styled in
+`pages/games/_play.scss`.
 
-### Background jobs / cache / websockets
+### Databases / deployment
 
-Uses the "Solid" stack instead of Redis: `solid_queue` (jobs), `solid_cache` (caching),
-`solid_cable` (Action Cable), each backed by its own database as noted above.
-
-### Deployment
-
-Deployed via Kamal (`config/deploy.yml`, `.kamal/`) to a Docker container (see `Dockerfile`), with
-Thruster in front of Puma for asset caching/compression.
+- Dev/test: local PostgreSQL databases `sauve_qui_peut_development` / `sauve_qui_peut_test`.
+- Production (`config/database.yml`) is set up for Heroku: `primary`, `cache`, `queue` and `cable`
+  all point at the same `DATABASE_URL`. Production uses `solid_cache` and `solid_queue` (and
+  `solid_cable`); their schemas are `db/cache_schema.rb`, `db/queue_schema.rb`, `db/cable_schema.rb`.
+- Kamal config (`config/deploy.yml`, `.kamal/`, `Dockerfile`) is still present from the Rails
+  generator.

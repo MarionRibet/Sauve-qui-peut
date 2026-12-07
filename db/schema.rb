@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_160607) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -53,7 +53,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
     t.bigint "game_id", null: false
     t.string "role"
     t.text "content"
-    t.text "ai_reason"
+    t.jsonb "ai_reason"
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
