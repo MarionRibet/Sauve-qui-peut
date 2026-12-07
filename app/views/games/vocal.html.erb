@@ -1,1 +1,10 @@
-Vue du mode vocal
+<%= form_with url: game_messages_path(@game),
+              data: { controller: "recorder" } do |f| %>
+  <%= f.file_field :audio, hidden: true, data: { recorder_target: "input" } %>
+
+  <button type="button" class="mic-button"
+          data-recorder-target="button"
+          data-action="click->recorder#toggle">
+    <i class="fa-solid fa-microphone"></i>
+  </button>
+<% end %>
