@@ -8,7 +8,9 @@
 %>
 
 <div id="vocal-state" class="vocal-state"
-     data-player-message-id-value="<%= reply&.id %>">
+     data-controller="speaker"
+     data-speaker-url-value="<%= reply && speech_game_message_path(game, reply) %>">
+
 
   <%# En-tête : croix, segments, chrono %>
   <header class="quiz-header">
@@ -41,6 +43,13 @@
       <p class="vocal-speaker-subtitle"><%= speaker[:subtitle] %></p>
     </div>
   </div>
+
+  <% if reply %>
+    <button type="button" class="btn btn-outline-secondary btn-sm"
+            data-action="speaker#play">
+      <i class="fa-solid fa-volume-high"></i> Réécouter
+    </button>
+  <% end %>
 
   <%# Réplique de l'IA (affichée en attendant le TTS) %>
   <p class="vocal-reply"><%= reply&.texte %></p>

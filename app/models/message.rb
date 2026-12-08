@@ -13,6 +13,12 @@ class Message < ApplicationRecord
     "narrateur" => { name: "Narrateur", subtitle: "Raconte la scène", icon: "fa-book-open" }
   }
 
+  # Synthèse vocale (text to speech)
+  TTS_MODEL = "gpt-4o-mini-tts"
+  TTS_VOICE = "coral"
+  TTS_INSTRUCTIONS = "Parle en français, d'une voix calme, posée et rassurante, " \
+                     "comme un formateur de premiers secours qui guide une mise en situation."
+
   validates :role, inclusion: { in: ROLES }
 
   scope :chronological, -> { order(:created_at) }
@@ -35,5 +41,14 @@ class Message < ApplicationRecord
 
   def speaker
     SPEAKERS["narrateur"]
+  end
+
+  # Transforme texte_a_dire en audio mp3 (données binaires)
+  def speech_audio
+    RubyLLM.speak(texte,
+                  model: TTS_MODEL,
+                  voice: TTS_VOICE,
+                  format: "mp3",
+                  provider_options: { instructions: TTS_INSTRUCTIONS }).to_blob
   end
 end

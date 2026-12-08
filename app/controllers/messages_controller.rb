@@ -1,23 +1,6 @@
 class MessagesController < ApplicationController
   def create
     @game = current_user.games.find(params[:game_id])
-    audio = params[:audio]   # le fichier audio envoyé par Stimulus
-
-    transcription = RubyLLM.transcribe(audio.tempfile.path,
-                                       model: "gpt-4o-mini-transcribe",
-                                       language: "fr")
-
-    message = @game.messages.create!(role: "user",
-                                     content: transcription.text,
-                                     status: "pending")   # en attente d'analyse
-
-    ProcessTurnJob.perform_later(message)   # l'IA travaille en arrière-plan
-  end
-end
-
-class MessagesController < ApplicationController
-  def create
-    @game = current_user.games.find(params[:game_id])
 
     # 1. La voix du joueur devient du texte
     transcription = RubyLLM.transcribe(params[:audio].tempfile.path,
@@ -39,5 +22,13 @@ class MessagesController < ApplicationController
     end
 
     redirect_to vocal_game_path(@game), status: :see_other
+  end
+
+  # GET /games/:game_id/messages/:id/speech : renvoie l'audio de la réplique
+  def speech
+    game = current_user.games.find(params[:game_id])
+    message = game.messages.from_assistant.find(params[:id])
+
+    send_data message.speech_audio, type: "audio/mpeg", disposition: "inline"
   end
 end
