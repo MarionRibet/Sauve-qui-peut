@@ -58,3 +58,77 @@
 
   margin-bottom: 32px;
 }
+
+/*MODE VOCAL : PASTILLES*/
+
+.vocal-pills {
+  display: flex;
+  flex-wrap: wrap;          // passe à la ligne sur petit écran
+  gap: 8px;
+
+  margin-bottom: 24px;
+}
+
+.vocal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 14px;
+
+  border-radius: 999px;     // forme de pilule
+  background-color: $rouge-doux;
+
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/*MODE VOCAL : RÈGLES*/
+
+.vocal-rules {
+  list-style: none;         // on enlève les "1." par défaut…
+  counter-reset: rule;      // …pour dessiner nos propres numéros
+
+  padding: 0;
+  margin-bottom: 32px;
+
+  li {
+    counter-increment: rule;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 12px 16px;
+    margin-bottom: 8px;
+
+    border: 2px solid $gris-bordure;
+    border-radius: 16px;
+    background-color: white;
+
+    color: $bleu-petrole;
+    font-size: 16px;
+    line-height: 1.5;
+
+    // Le numéro dans une pastille ronde
+    &::before {
+      content: counter(rule);
+
+      flex-shrink: 0;       // le rond ne s'écrase pas si le texte est long
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 28px;
+      height: 28px;
+
+      border-radius: 50%;
+      background-color: $bleu-petrole;
+
+      color: white;
+      font-family: $headers-font;
+      font-weight: 700;
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<%
+  scenario  = game.scenario
+  required  = game.required_actions.to_a
+  found_ids = game.found_action_ids
+  found_count = required.count { |action| found_ids.include?(action.id) }
+  reply   = game.last_reply
+  speaker = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
+%>
+
+<div id="vocal-state" class="vocal-state"
+     data-player-message-id-value="<%= reply&.id %>">
+
+  <%# En-tête : croix, segments, chrono %>
+  <header class="quiz-header">
+    <%= link_to scenario_path(scenario, mode: "vocal"), class: "close-button",
+                aria: { label: "Quitter la partie" } do %>
+      <i class="fa-solid fa-xmark"></i>
+    <% end %>
+
+    <div class="quiz-progress" role="progressbar" aria-label="Étapes trouvées"
+         aria-valuemin="0" aria-valuemax="<%= required.size %>" aria-valuenow="<%= found_count %>">
+      <% required.each do |action| %>
+        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_ids.include?(action.id)) %>
+      <% end %>
+    </div>
+    <!--
+    <span class="vocal-timer"
+          data-controller="timer"
+          data-timer-started-at-value="<%= game.started_at&.iso8601 %>"
+          data-timer-duration-value="<%= scenario.target_duration || 180 %>"></span>
+    -->
+  </header>
+
+  <%# Qui parle %>
+  <div class="vocal-speaker">
+    <div class="vocal-speaker-avatar">
+      <i class="fa-solid <%= speaker[:icon] %>"></i>
+    </div>
+    <div>
+      <p class="vocal-speaker-name"><%= speaker[:name] %></p>
+      <p class="vocal-speaker-subtitle"><%= speaker[:subtitle] %></p>
+    </div>
+  </div>
+
+  <%# Les étapes %>
+  <section class="vocal-steps">
+    <h2 class="vocal-steps-title">
+      Étapes à retrouver <span><%= found_count %> sur <%= required.size %></span>
+    </h2>
+    <ul>
+      <% required.each_with_index do |action, index| %>
+        <% found = found_ids.include?(action.id) %>
+        <li class="<%= class_names("vocal-step", "is-found": found) %>">
+          <i class="fa-solid <%= found ? "fa-circle-check" : "fa-circle-question" %>"></i>
+          <%= found ? action.name : "Étape #{index + 1} à trouver" %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+</div>

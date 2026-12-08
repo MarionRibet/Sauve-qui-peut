@@ -20,10 +20,17 @@ class GamesController < ApplicationController
     @game.user = current_user
     @game.scenario = @scenario
     @game.mode = params[:mode] == "vocal" ? "vocal" : "cards"  # choisi mode de jeu en fonction du mode choisi à l'index
+    @game.status = "playing"
+    @game.started_at = Time.current   # ⏱ le chrono démarre ici
     @game.save!
     if @game.mode == "cards"
       redirect_to play_game_path(@game)
     else
+      @game.messages.create!(
+        role: "narrateur",
+        content: @scenario.description,
+        status: "done",
+      )
       redirect_to vocal_game_path(@game)
     end
   end
@@ -48,5 +55,6 @@ class GamesController < ApplicationController
   end
 
   def vocal
+    @game = current_user.games.find(params[:id])
   end
 end

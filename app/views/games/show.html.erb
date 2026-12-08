@@ -1,3 +1,4 @@
+<%# faire un if mode = vocal ou mode = cards pour l'affichage %>
 <%
   good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
   wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }

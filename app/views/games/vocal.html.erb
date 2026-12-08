@@ -1,1 +1,23 @@
-Vue du mode vocal
+
+<div class="vocal-page">
+  <%# La page s'abonne aux mises à jour de SA partie (utilisé à l'étape 3) %>
+  <%= turbo_stream_from @game %>
+
+  <%# Tout ce qui change à chaque tour %>
+  <%= render "games/vocal_state", game: @game %>
+
+  <%# Le micro : ne change pas à chaque tour, donc hors du partial %>
+  <%= form_with url: game_messages_path(@game),
+                class: "vocal-controls",
+                data: { controller: "recorder" } do |f| %>
+    <%= f.file_field :audio, hidden: true, data: { recorder_target: "input" } %>
+
+    <button type="button" class="mic-button"
+            data-recorder-target="button"
+            data-action="click->recorder#toggle">
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+    <span class="vocal-mic-label" data-recorder-target="label">Appuie pour parler</span>
+  <% end %>
+</div>
