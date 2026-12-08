@@ -1,10 +1,10 @@
 <%
-  scenario  = game.scenario
-  required  = game.required_actions.to_a
-  found_ids = game.found_action_ids
-  found_count = required.count { |action| found_ids.include?(action.id) }
-  reply   = game.last_reply
-  speaker = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
+  scenario        = game.scenario
+  required        = game.required_actions.to_a
+  found_positions = game.validated_positions
+  found_count     = required.count { |action| found_positions.include?(action.position) }
+  reply           = game.last_reply
+  speaker         = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
 %>
 
 <div id="vocal-state" class="vocal-state"
@@ -20,7 +20,7 @@
     <div class="quiz-progress" role="progressbar" aria-label="Étapes trouvées"
          aria-valuemin="0" aria-valuemax="<%= required.size %>" aria-valuenow="<%= found_count %>">
       <% required.each do |action| %>
-        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_ids.include?(action.id)) %>
+        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_positions.include?(action.position)) %>
       <% end %>
     </div>
     <!--
@@ -42,6 +42,13 @@
     </div>
   </div>
 
+  <%# Réplique de l'IA (affichée en attendant le TTS) %>
+  <p class="vocal-reply"><%= reply&.texte %></p>
+
+  <% if game.finished? %>
+    <%= link_to "Voir mon débrief", game_path(game), class: "btn btn-primary" %>
+  <% end %>
+
   <%# Les étapes %>
   <section class="vocal-steps">
     <h2 class="vocal-steps-title">
@@ -49,7 +56,7 @@
     </h2>
     <ul>
       <% required.each_with_index do |action, index| %>
-        <% found = found_ids.include?(action.id) %>
+        <% found = found_positions.include?(action.position) %>
         <li class="<%= class_names("vocal-step", "is-found": found) %>">
           <i class="fa-solid <%= found ? "fa-circle-check" : "fa-circle-question" %>"></i>
           <%= found ? action.name : "Étape #{index + 1} à trouver" %>

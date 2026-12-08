@@ -85,3 +85,11 @@
     <%= link_to "Mes scénarios", root_path, class: "result-btn result-btn-primary" %>
   </div>
 </div>
+
+<% if @game.mode == "vocal" %>
+  <% if @game.debrief.present? %>
+    <div class="debrief"><%= simple_format(@game.debrief) %></div>
+  <% else %>
+    <p>Si c'est une vraie urgence, appelle tout de suite le 15, le 18 ou le 112. Le 114 par SMS si tu ne peux pas parler.</p>
+  <% end %>
+<% end %>
