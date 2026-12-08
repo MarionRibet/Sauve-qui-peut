@@ -11,6 +11,6 @@ class MessagesController < ApplicationController
                                      content: transcription.text,
                                      status: "pending")   # en attente d'analyse
 
-    ProcessTurnJob.perform_later(message)   # l'IA travaille en arrière-plan
+    # ProcessMessageJob.perform_later(message)   # l'IA travaille en arrière-plan
   end
 end
