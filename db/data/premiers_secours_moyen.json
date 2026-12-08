@@ -3,12 +3,12 @@
     {
       "level": "moyen",
       "name": "Varice qui saigne",
-      "description": "Vous rendez visite à votre grand-mère d'environ 80 ans. En sortant de la douche, elle remarque que du sang coule de son mollet, à l'endroit d'une grosse varice. Le sang coule en continu le long de sa jambe et forme une petite flaque sur le carrelage. Elle est debout dans la salle de bain, surprise mais consciente, et se tient au lavabo.",
+      "description": "Tu rends visite à ta grand-mère d'environ 80 ans. En sortant de la douche, elle remarque que du sang coule de son mollet, à l'endroit d'une grosse varice. Le sang coule en continu le long de sa jambe et forme une petite flaque sur le carrelage. Elle est debout dans la salle de bain, surprise mais consciente, et se tient au lavabo.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380724/scene1.gif",
       "advice": "Comprimer sans attendre, allonger la victime, alerter le 18, le 15 ou le 112, poser un pansement compressif pour se libérer et reprendre la compression par-dessus si le sang le traverse.",
       "questions": [
         {
-          "label": "Ce saignement vient d'une varice et ne s'arrête pas. Comment le considérez-vous ?",
+          "label": "Ce saignement vient d'une varice et ne s'arrête pas. Comment le considères-tu ?",
           "explanation": "Une hémorragie est une perte de sang qui ne s'arrête pas spontanément. La rupture de varice chez la personne âgée fait partie des causes d'hémorragie citées par les références.",
           "answers": [
             { "label": "Comme un saignement bénin, fréquent chez les personnes âgées", "kind": false },
@@ -18,57 +18,57 @@
           ]
         },
         {
-          "label": "Votre grand-mère n'arrive pas à se pencher pour appuyer sur son mollet. Que faites-vous ?",
+          "label": "Ta grand-mère n'arrive pas à se pencher pour appuyer sur son mollet. Que fais-tu ?",
           "explanation": "On demande à la victime de comprimer l'endroit qui saigne, ou à défaut on le fait à sa place. La protection contre le sang ne doit jamais retarder l'action.",
           "answers": [
-            { "label": "Vous comprimez vous-même l'endroit qui saigne, sans attendre", "kind": true },
-            { "label": "Vous lui demandez d'essayer quand même pour ne pas toucher le sang", "kind": false },
-            { "label": "Vous cherchez d'abord une paire de gants dans la maison", "kind": false },
-            { "label": "Vous attendez les secours en surveillant le saignement", "kind": false }
+            { "label": "Tu comprimes toi-même l'endroit qui saigne, sans attendre", "kind": true },
+            { "label": "Tu lui demandes d'essayer quand même pour ne pas toucher le sang", "kind": false },
+            { "label": "Tu cherches d'abord une paire de gants dans la maison", "kind": false },
+            { "label": "Tu attends les secours en surveillant le saignement", "kind": false }
           ]
         },
         {
-          "label": "Vous appuyez sur la plaie. Il y a une serviette propre à côté de vous. Que faites-vous ?",
+          "label": "Tu appuies sur la plaie. Il y a une serviette propre à côté de toi. Que fais-tu ?",
           "explanation": "On interpose le plus tôt possible une épaisseur de tissu, si possible propre, entre la main et la plaie. La compression doit être forte et permanente.",
           "answers": [
-            { "label": "Vous l'enroulez autour de la jambe sans appuyer", "kind": false },
-            { "label": "Vous essuyez d'abord le sang pour mieux voir la plaie", "kind": false },
-            { "label": "Vous la posez sur la plaie et relâchez votre main", "kind": false },
-            { "label": "Vous la placez entre votre main et la plaie et continuez d'appuyer fortement", "kind": true }
+            { "label": "Tu l'enroules autour de la jambe sans appuyer", "kind": false },
+            { "label": "Tu essuies d'abord le sang pour mieux voir la plaie", "kind": false },
+            { "label": "Tu la poses sur la plaie et relâches ta main", "kind": false },
+            { "label": "Tu la places entre ta main et la plaie et continues d'appuyer fortement", "kind": true }
           ]
         },
         {
-          "label": "Tout en maintenant la compression, comment installez-vous votre grand-mère ?",
+          "label": "Tout en maintenant la compression, comment installes-tu ta grand-mère ?",
           "explanation": "La victime est allongée confortablement, ou à défaut au sol. La position allongée retarde ou empêche l'installation d'une détresse liée à la perte de sang.",
           "answers": [
-            { "label": "Vous l'asseyez sur le rebord de la baignoire", "kind": false },
-            { "label": "Vous l'allongez, par exemple sur le sol de la salle de bain sur une serviette", "kind": true },
-            { "label": "Vous la laissez debout, appuyée au lavabo", "kind": false },
-            { "label": "Vous l'aidez à marcher jusqu'à son lit", "kind": false }
+            { "label": "Tu l'assieds sur le rebord de la baignoire", "kind": false },
+            { "label": "Tu l'allonges, par exemple sur le sol de la salle de bain sur une serviette", "kind": true },
+            { "label": "Tu la laisses debout, appuyée au lavabo", "kind": false },
+            { "label": "Tu l'aides à marcher jusqu'à son lit", "kind": false }
           ]
         },
         {
-          "label": "Vous êtes seul avec elle. Comment alertez-vous les secours ?",
+          "label": "Tu es seul(e) avec elle. Comment alertes-tu les secours ?",
           "explanation": "On alerte un numéro d'urgence gratuit (18, 15 ou 112). Les secours peuvent garder l'appelant au téléphone pour le guider jusqu'à leur arrivée.",
           "answers": [
-            { "label": "Vous relâchez la compression le temps d'aller au téléphone fixe", "kind": false },
-            { "label": "Vous appelez son médecin traitant, qui la connaît bien", "kind": false },
-            { "label": "Vous appelez le 114, le numéro d'urgence unique", "kind": false },
-            { "label": "Avec votre portable, en gardant la compression, au 18, au 15 ou au 112", "kind": true }
+            { "label": "Tu relâches la compression le temps d'aller au téléphone fixe", "kind": false },
+            { "label": "Tu appelles son médecin traitant, qui la connaît bien", "kind": false },
+            { "label": "Tu appelles le 114, le numéro d'urgence unique", "kind": false },
+            { "label": "Avec ton portable, en gardant la compression, au 18, au 15 ou au 112", "kind": true }
           ]
         },
         {
-          "label": "Les secours vous demandent d'aller ouvrir la porte d'entrée. La compression arrête bien le saignement. Que faites-vous ?",
+          "label": "Les secours te demandent d'aller ouvrir la porte d'entrée. La compression arrête bien le saignement. Que fais-tu ?",
           "explanation": "Le pansement compressif est indiqué quand l'hémorragie est contrôlée par la compression manuelle et que le secouriste doit se libérer, si la plaie n'est pas au cou, à la tête, au thorax ou à l'abdomen.",
           "answers": [
-            { "label": "Vous lui demandez de tenir la serviette posée sans appuyer", "kind": false },
-            { "label": "Vous réalisez un pansement compressif avant de vous éloigner", "kind": true },
-            { "label": "Vous posez un garrot au-dessus du genou par sécurité", "kind": false },
-            { "label": "Vous relâchez la compression, le saignement est arrêté", "kind": false }
+            { "label": "Tu lui demandes de tenir la serviette posée sans appuyer", "kind": false },
+            { "label": "Tu réalises un pansement compressif avant de t'éloigner", "kind": true },
+            { "label": "Tu poses un garrot au-dessus du genou par sécurité", "kind": false },
+            { "label": "Tu relâches la compression, le saignement est arrêté", "kind": false }
           ]
         },
         {
-          "label": "Comment réalisez-vous ce pansement compressif ?",
+          "label": "Comment réalises-tu ce pansement compressif ?",
           "explanation": "On recouvre complètement la plaie d'une épaisseur de tissu, on le fixe avec un lien large ou une bande élastique assez long, et on serre suffisamment pour maintenir l'arrêt du saignement.",
           "answers": [
             { "label": "Tissu qui recouvre toute la plaie, fixé par un lien large assez serré pour garder l'arrêt du saignement", "kind": true },
@@ -78,17 +78,17 @@
           ]
         },
         {
-          "label": "Pendant que vous ouvrez la porte, le sang traverse le pansement. Que faites-vous en revenant ?",
+          "label": "Pendant que tu ouvres la porte, le sang traverse le pansement. Que fais-tu en revenant ?",
           "explanation": "Si le saignement se poursuit après la pose d'un pansement compressif, on reprend la compression manuelle par-dessus le pansement, sans le retirer.",
           "answers": [
-            { "label": "Vous retirez le pansement pour en refaire un plus serré", "kind": false },
-            { "label": "Vous ajoutez simplement une deuxième serviette sans appuyer", "kind": false },
-            { "label": "Vous reprenez la compression manuelle par-dessus le pansement", "kind": true },
-            { "label": "Vous posez un garrot directement sur le pansement", "kind": false }
+            { "label": "Tu retires le pansement pour en refaire un plus serré", "kind": false },
+            { "label": "Tu ajoutes simplement une deuxième serviette sans appuyer", "kind": false },
+            { "label": "Tu reprends la compression manuelle par-dessus le pansement", "kind": true },
+            { "label": "Tu poses un garrot directement sur le pansement", "kind": false }
           ]
         },
         {
-          "label": "En attendant les secours, quels signes d'aggravation surveillez-vous ?",
+          "label": "En attendant les secours, quels signes d'aggravation surveilles-tu ?",
           "explanation": "On surveille l'efficacité des gestes et l'apparition de signes d'aggravation : sueurs abondantes, sensation de froid, pâleur intense, perte de connaissance. On la couvre car le froid aggrave son état.",
           "answers": [
             { "label": "Rougeur du visage, chaleur, envie de dormir", "kind": false },
@@ -98,13 +98,13 @@
           ]
         },
         {
-          "label": "Les secours sont partis. Vous avez du sang sur vos vêtements et vos mains, sans blessure. Que faites-vous ?",
+          "label": "Les secours sont partis. Tu as du sang sur tes vêtements et tes mains, sans blessure. Que fais-tu ?",
           "explanation": "Après un contact avec le sang, on ne porte rien à la bouche, au nez ou aux yeux, on retire les vêtements souillés le plus tôt possible et on se lave. Un avis médical est demandé sans délai en cas de plaie souillée ou de projection sur le visage.",
           "answers": [
-            { "label": "Vous retirez les vêtements souillés et vous lavez les mains et les zones touchées", "kind": true },
-            { "label": "Vous gardez vos vêtements jusqu'au soir puisque vous n'êtes pas blessé", "kind": false },
-            { "label": "Vous vous lavez seulement les mains au gel, cela suffit toujours", "kind": false },
-            { "label": "Vous consultez obligatoirement un médecin dans l'heure", "kind": false }
+            { "label": "Tu retires les vêtements souillés et te laves les mains et les zones touchées", "kind": true },
+            { "label": "Tu gardes tes vêtements jusqu'au soir puisque tu n'es pas blessé(e)", "kind": false },
+            { "label": "Tu te laves seulement les mains au gel, cela suffit toujours", "kind": false },
+            { "label": "Tu consultes obligatoirement un médecin dans l'heure", "kind": false }
           ]
         }
       ]
@@ -112,12 +112,12 @@
     {
       "level": "moyen",
       "name": "Bonbon avalé de travers",
-      "description": "Lors d'un goûter d'anniversaire, un petit garçon d'environ 3 ans, assez petit pour tenir sur votre cuisse, mange des bonbons en jouant. Il s'arrête brusquement, porte les mains à sa bouche et ne pleure pas. Son père, qui discutait plus loin, accourt vers vous.",
+      "description": "Lors d'un goûter d'anniversaire, un petit garçon d'environ 3 ans, assez petit pour tenir sur ta cuisse, mange des bonbons en jouant. Il s'arrête brusquement, porte les mains à sa bouche et ne pleure pas. Son père, qui discutait plus loin, accourt vers toi.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796312566/scenario_2.jpg",
       "advice": "Chez l'enfant : claques dans le dos sur la cuisse, puis compressions abdominales, à répéter. Arrêter dès qu'il tousse, crie ou pleure, puis alerter.",
       "questions": [
         {
-          "label": "L'enfant ne pleure pas, ne tousse pas et n'émet aucun son, la bouche ouverte. Qu'en concluez-vous ?",
+          "label": "L'enfant ne pleure pas, ne tousse pas et n'émet aucun son, la bouche ouverte. Qu'en conclus-tu ?",
           "explanation": "Une victime qui ne peut plus parler, crier, tousser ni émettre un son, et garde la bouche ouverte, présente une obstruction totale. Sans action rapide, elle peut perdre connaissance.",
           "answers": [
             { "label": "Il est simplement surpris et va se mettre à pleurer", "kind": false },
@@ -127,17 +127,17 @@
           ]
         },
         {
-          "label": "Il est assez petit pour tenir sur votre cuisse. Comment donnez-vous les claques dans le dos ?",
+          "label": "Il est assez petit pour tenir sur ta cuisse. Comment donnes-tu les claques dans le dos ?",
           "explanation": "Pour une victime qui peut tenir sur la cuisse du secouriste, on s'assoit, on la bascule sur sa cuisse face vers le bas et on donne de 1 à 5 claques vigoureuses entre les omoplates, avec le talon de la main.",
           "answers": [
-            { "label": "Debout derrière lui, vous tapez avec le poing fermé en haut du dos", "kind": false },
-            { "label": "Vous le tenez par les pieds, tête en bas, et le secouez", "kind": false },
-            { "label": "Vous l'allongez sur le dos et appuyez sur son ventre", "kind": false },
-            { "label": "Assis, vous le basculez sur votre cuisse, face vers le bas, et donnez 1 à 5 claques entre les omoplates", "kind": true }
+            { "label": "Debout derrière lui, tu tapes avec le poing fermé en haut du dos", "kind": false },
+            { "label": "Tu le tiens par les pieds, tête en bas, et le secoues", "kind": false },
+            { "label": "Tu l'allonges sur le dos et appuies sur son ventre", "kind": false },
+            { "label": "Assis(e), tu le bascules sur ta cuisse, face vers le bas, et donnes 1 à 5 claques entre les omoplates", "kind": true }
           ]
         },
         {
-          "label": "Avec quelle partie de la main donnez-vous les claques ?",
+          "label": "Avec quelle partie de la main donnes-tu les claques ?",
           "explanation": "La claque est donnée entre les omoplates, avec le talon de la main ouverte, de façon vigoureuse.",
           "answers": [
             { "label": "Le talon de la main ouverte", "kind": true },
@@ -147,7 +147,7 @@
           ]
         },
         {
-          "label": "Les claques n'ont pas suffi. Quelle technique de compression utilisez-vous pour cet enfant ?",
+          "label": "Les claques n'ont pas suffi. Quelle technique de compression utilises-tu pour cet enfant ?",
           "explanation": "Chez l'enfant, les compressions sont abdominales. Le secouriste se place debout ou à genoux derrière lui. Les compressions thoraciques sont réservées notamment au nourrisson.",
           "answers": [
             { "label": "Des compressions thoraciques avec deux pouces, comme pour un nourrisson", "kind": false },
@@ -157,7 +157,7 @@
           ]
         },
         {
-          "label": "Où placez-vous votre poing pour ces compressions ?",
+          "label": "Où places-tu ton poing pour ces compressions ?",
           "explanation": "Le poing fermé se place juste au-dessus du nombril, l'autre main par-dessus. On tire franchement vers l'arrière et vers le haut, sans appuyer les avant-bras sur les côtes.",
           "answers": [
             { "label": "Juste au-dessus du nombril, en tirant vers l'arrière et vers le haut", "kind": true },
@@ -167,7 +167,7 @@
           ]
         },
         {
-          "label": "Combien de compressions réalisez-vous, et comment ?",
+          "label": "Combien de compressions réalises-tu, et comment ?",
           "explanation": "On effectue de 1 à 5 compressions en relâchant entre chacune. Plusieurs pressions successives peuvent être nécessaires pour expulser le corps étranger.",
           "answers": [
             { "label": "10 d'affilée sans relâcher", "kind": false },
@@ -177,27 +177,27 @@
           ]
         },
         {
-          "label": "Le bonbon n'est pas sorti. L'enfant est toujours conscient. Que faites-vous ?",
+          "label": "Le bonbon n'est pas sorti. L'enfant est toujours conscient. Que fais-tu ?",
           "explanation": "On répète le cycle claques dans le dos et compressions, et on interrompt les manœuvres dès l'apparition de toux, de cris ou de pleurs, la reprise de la respiration ou le rejet du corps étranger.",
           "answers": [
-            { "label": "Vous essayez d'attraper le bonbon au fond de sa gorge", "kind": false },
-            { "label": "Vous lui donnez à boire pour faire passer le bonbon", "kind": false },
-            { "label": "Vous recommencez le cycle claques dans le dos puis compressions", "kind": true },
-            { "label": "Vous passez aux compressions thoraciques au sol", "kind": false }
+            { "label": "Tu essaies d'attraper le bonbon au fond de sa gorge", "kind": false },
+            { "label": "Tu lui donnes à boire pour faire passer le bonbon", "kind": false },
+            { "label": "Tu recommences le cycle claques dans le dos puis compressions", "kind": true },
+            { "label": "Tu passes aux compressions thoraciques au sol", "kind": false }
           ]
         },
         {
-          "label": "L'enfant se met à pleurer fort. Que faites-vous ?",
+          "label": "L'enfant se met à pleurer fort. Que fais-tu ?",
           "explanation": "Les pleurs montrent que l'air passe à nouveau. On arrête les manœuvres dès l'apparition d'une toux efficace, de cris ou de pleurs.",
           "answers": [
-            { "label": "Vous continuez jusqu'à voir sortir le bonbon", "kind": false },
-            { "label": "Vous faites une dernière série pour être sûr", "kind": false },
-            { "label": "Vous le mettez la tête en bas pour finir", "kind": false },
-            { "label": "Vous arrêtez les manœuvres", "kind": true }
+            { "label": "Tu continues jusqu'à voir sortir le bonbon", "kind": false },
+            { "label": "Tu fais une dernière série pour être sûr(e)", "kind": false },
+            { "label": "Tu le mets la tête en bas pour finir", "kind": false },
+            { "label": "Tu arrêtes les manœuvres", "kind": true }
           ]
         },
         {
-          "label": "S'il avait perdu connaissance pendant les manœuvres, qu'auriez-vous fait ?",
+          "label": "S'il avait perdu connaissance pendant les manœuvres, qu'aurais-tu fait ?",
           "explanation": "Si la victime d'une obstruction perd connaissance, on l'accompagne au sol et on réalise une réanimation cardio-pulmonaire.",
           "answers": [
             { "label": "Le placer en position latérale de sécurité", "kind": false },
@@ -221,52 +221,52 @@
     {
       "level": "moyen",
       "name": "Seul face à un arrêt cardiaque",
-      "description": "Vous passez voir votre oncle d'environ 60 ans, qui arrosait son jardin. Vous le trouvez allongé dans l'herbe mouillée, près du tuyau d'arrosage. Il ne bouge pas. Il n'y a personne d'autre aux alentours. Vous avez votre téléphone portable sur vous, et un défibrillateur se trouve à la mairie, à cinq minutes à pied.",
+      "description": "Tu passes voir ton oncle d'environ 60 ans, qui arrosait son jardin. Tu le trouves allongé dans l'herbe mouillée, près du tuyau d'arrosage. Il ne bouge pas. Il n'y a personne d'autre aux alentours. Tu as ton téléphone portable sur toi, et un défibrillateur se trouve à la mairie, à cinq minutes à pied.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380853/scenario_3g.gif",
       "advice": "Seul avec un portable : alerter en haut-parleur tout en massant. Ne pas quitter la victime plus de 10 secondes pour chercher un défibrillateur.",
       "questions": [
         {
-          "label": "Vous l'appelez et lui serrez la main : il ne répond pas et ne réagit pas. Que faites-vous ?",
+          "label": "Tu l'appelles et lui serres la main : il ne répond pas et ne réagit pas. Que fais-tu ?",
           "explanation": "Si la victime ne répond pas et ne réagit pas, on demande de l'aide si on est seul, on l'allonge sur le dos et on libère les voies aériennes avant de rechercher la respiration.",
           "answers": [
-            { "label": "Vous le mettez directement en position latérale de sécurité", "kind": false },
-            { "label": "Vous courez chercher un voisin avant de l'examiner", "kind": false },
-            { "label": "Vous lui aspergez le visage d'eau pour le réveiller", "kind": false },
-            { "label": "Vous criez pour demander de l'aide, le laissez sur le dos et libérez ses voies aériennes", "kind": true }
+            { "label": "Tu le mets directement en position latérale de sécurité", "kind": false },
+            { "label": "Tu cours chercher un voisin avant de l'examiner", "kind": false },
+            { "label": "Tu lui asperges le visage d'eau pour le réveiller", "kind": false },
+            { "label": "Tu cries pour demander de l'aide, le laisses sur le dos et libères ses voies aériennes", "kind": true }
           ]
         },
         {
-          "label": "Pendant la recherche de respiration, il fait des mouvements respiratoires rares et bruyants. Qu'en concluez-vous ?",
+          "label": "Pendant la recherche de respiration, il fait des mouvements respiratoires rares et bruyants. Qu'en conclus-tu ?",
           "explanation": "Une respiration lente, bruyante, difficile et inefficace (agonique) doit être considérée comme un arrêt cardiaque.",
           "answers": [
             { "label": "C'est une respiration anormale : il est en arrêt cardiaque", "kind": true },
-            { "label": "Il respire : vous le placez en position latérale de sécurité", "kind": false },
+            { "label": "Il respire : tu le places en position latérale de sécurité", "kind": false },
             { "label": "Il ronfle, il s'est probablement endormi", "kind": false },
-            { "label": "Il respire mal : vous attendez une minute de plus", "kind": false }
+            { "label": "Il respire mal : tu attends une minute de plus", "kind": false }
           ]
         },
         {
-          "label": "Vous êtes seul, avec votre portable. Comment alertez-vous ?",
+          "label": "Tu es seul(e), avec ton portable. Comment alertes-tu ?",
           "explanation": "Seul avec un portable, on active le haut-parleur et on débute immédiatement la réanimation en même temps que l'on alerte. Les secours peuvent guider les gestes au téléphone.",
           "answers": [
-            { "label": "Vous appelez, puis attendez la fin de l'appel pour commencer", "kind": false },
-            { "label": "Vous commencez à masser et n'appellerez qu'après 2 minutes", "kind": false },
-            { "label": "Vous appelez les secours en mettant le haut-parleur et débutez la réanimation en même temps", "kind": true },
-            { "label": "Vous envoyez un SMS à un proche pour qu'il appelle", "kind": false }
+            { "label": "Tu appelles, puis attends la fin de l'appel pour commencer", "kind": false },
+            { "label": "Tu commences à masser et n'appelleras qu'après 2 minutes", "kind": false },
+            { "label": "Tu appelles les secours en mettant le haut-parleur et débutes la réanimation en même temps", "kind": true },
+            { "label": "Tu envoies un SMS à un proche pour qu'il appelle", "kind": false }
           ]
         },
         {
-          "label": "Faut-il aller chercher vous-même le défibrillateur à la mairie ?",
+          "label": "Faut-il aller chercher toi-même le défibrillateur à la mairie ?",
           "explanation": "Le secouriste ne récupère lui-même le défibrillateur que s'il peut se le procurer sans quitter la victime plus de 10 secondes. Sinon, il réanime jusqu'à ce qu'on lui en apporte un.",
           "answers": [
             { "label": "Oui, le défibrillateur est plus important que le massage", "kind": false },
-            { "label": "Non, il est trop loin : vous continuez la réanimation en attendant qu'on vous en apporte un", "kind": true },
+            { "label": "Non, il est trop loin : tu continues la réanimation en attendant qu'on t'en apporte un", "kind": true },
             { "label": "Oui, mais en courant le plus vite possible", "kind": false },
             { "label": "Oui, après avoir fait 30 compressions", "kind": false }
           ]
         },
         {
-          "label": "À quel rythme réalisez-vous les compressions ?",
+          "label": "À quel rythme réalises-tu les compressions ?",
           "explanation": "Les compressions thoraciques sont réalisées à une fréquence comprise entre 100 et 120 par minute, avec un temps de compression égal au temps de relâchement.",
           "answers": [
             { "label": "Entre 60 et 80 compressions par minute", "kind": false },
@@ -276,7 +276,7 @@
           ]
         },
         {
-          "label": "Entre chaque compression, que devez-vous faire ?",
+          "label": "Entre chaque compression, que dois-tu faire ?",
           "explanation": "On laisse le thorax reprendre sa forme initiale entre chaque compression, sans décoller le talon de la main. Cela permet au cœur de bien se remplir de sang.",
           "answers": [
             { "label": "Décoller complètement les mains pour bien relâcher", "kind": false },
@@ -286,13 +286,13 @@
           ]
         },
         {
-          "label": "Lors des insufflations, sa poitrine ne se soulève pas. Que vérifiez-vous ?",
+          "label": "Lors des insufflations, sa poitrine ne se soulève pas. Que vérifies-tu ?",
           "explanation": "Si la poitrine ne se soulève pas, on vérifie que la tête est bien basculée et le menton élevé, qu'il n'y a pas de fuite d'air, et on recherche un corps étranger dans la bouche, à retirer avec les doigts si nécessaire.",
           "answers": [
             { "label": "La bascule de la tête, l'étanchéité autour de la bouche et l'absence de corps étranger", "kind": true },
-            { "label": "Rien, vous passez directement aux compressions suivantes", "kind": false },
-            { "label": "Vous soufflez beaucoup plus fort et plus longtemps", "kind": false },
-            { "label": "Vous faites 5 insufflations au lieu de 2", "kind": false }
+            { "label": "Rien, tu passes directement aux compressions suivantes", "kind": false },
+            { "label": "Tu souffles beaucoup plus fort et plus longtemps", "kind": false },
+            { "label": "Tu fais 5 insufflations au lieu de 2", "kind": false }
           ]
         },
         {
@@ -306,23 +306,23 @@
           ]
         },
         {
-          "label": "Un voisin arrive avec le défibrillateur. Votre oncle est allongé sur l'herbe mouillée. Que faites-vous ?",
+          "label": "Un voisin arrive avec le défibrillateur. Ton oncle est allongé sur l'herbe mouillée. Que fais-tu ?",
           "explanation": "Sur un sol mouillé, l'efficacité du choc est diminuée, sans risque réel pour le secouriste. Si possible, on déplace la victime sur une surface sèche et on sèche son thorax avant de défibriller.",
           "answers": [
-            { "label": "Si possible, vous l'installez sur une surface sèche et séchez sa poitrine", "kind": true },
-            { "label": "Vous refusez d'utiliser l'appareil, c'est dangereux pour vous", "kind": false },
-            { "label": "Vous laissez la victime sur l'herbe et collez les électrodes", "kind": false },
-            { "label": "Vous attendez que les secours décident", "kind": false }
+            { "label": "Si possible, tu l'installes sur une surface sèche et sèches sa poitrine", "kind": true },
+            { "label": "Tu refuses d'utiliser l'appareil, c'est dangereux pour toi", "kind": false },
+            { "label": "Tu laisses la victime sur l'herbe et colles les électrodes", "kind": false },
+            { "label": "Tu attends que les secours décident", "kind": false }
           ]
         },
         {
-          "label": "Vous êtes maintenant deux à savoir masser. Comment vous organisez-vous ?",
+          "label": "Le voisin et toi savez tous les deux masser. Comment vous organisez-vous ?",
           "explanation": "Si plusieurs intervenants formés sont présents, ils se relaient pour les compressions toutes les 2 minutes environ, de préférence pendant l'analyse du défibrillateur, en interrompant le moins possible.",
           "answers": [
-            { "label": "Vous massez seul jusqu'à épuisement", "kind": false },
+            { "label": "Tu masses seul(e) jusqu'à épuisement", "kind": false },
             { "label": "Vous vous relayez toutes les 30 secondes", "kind": false },
             { "label": "Vous vous relayez toutes les 2 minutes environ, pendant les analyses du défibrillateur", "kind": true },
-            { "label": "Vous arrêtez de masser pendant que l'autre se repose", "kind": false }
+            { "label": "Tu arrêtes de masser pendant que l'autre se repose", "kind": false }
           ]
         }
       ]
@@ -330,22 +330,24 @@
     {
       "level": "moyen",
       "name": "Personne inconsciente au parking",
-      "description": "En sortant du supermarché, vous trouvez un homme d'environ 40 ans allongé sur le dos entre deux voitures, sur le parking. Personne ne l'a vu tomber et vous ne savez pas ce qui s'est passé. Il ne répond pas quand vous l'appelez. Des voitures circulent lentement dans l'allée.",
+      "description": "Tu sors du supermarché, tes courses à la main. Entre deux voitures garées, un homme d'une quarantaine d'années est allongé sur le dos, immobile. Personne ne l'a vu tomber et tu ne sais pas ce qui s'est passé. Tu l'appelles : il ne répond pas. Dans l'allée, des voitures circulent lentement. Quelques passants s'arrêtent et regardent. Que fais-tu ?",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380913/scene4.gif",
       "advice": "Si l'origine est inconnue, laisser la victime sur le dos et maintenir ses voies aériennes libres. La mettre sur le côté si elle vomit, en gardant l'axe tête-cou-tronc.",
+      "prompt_voice": "prompt-voice-scenario1.md",
+      "prompt_debrief": "prompt-debrief-scenario1.md",
       "questions": [
         {
-          "label": "Des voitures circulent dans l'allée. Que faites-vous avant de vous occuper de lui ?",
+          "label": "Des voitures circulent dans l'allée. Que fais-tu avant de t'occuper de lui ?",
           "explanation": "Avant d'agir, on observe les dangers et on protège la victime. Si le danger ne peut pas être supprimé, on délimite clairement la zone avec l'aide des personnes présentes. Le dégagement d'urgence reste exceptionnel.",
           "answers": [
-            { "label": "Vous demandez à des passants de signaler et bloquer la circulation autour de lui", "kind": true },
-            { "label": "Vous le tirez immédiatement sur le trottoir", "kind": false },
-            { "label": "Vous vous agenouillez près de lui sans regarder autour", "kind": false },
-            { "label": "Vous attendez qu'un agent de sécurité arrive", "kind": false }
+            { "label": "Tu demandes à des passants de signaler et bloquer la circulation autour de lui", "kind": true },
+            { "label": "Tu le tires immédiatement sur le trottoir", "kind": false },
+            { "label": "Tu t'agenouilles près de lui sans regarder autour", "kind": false },
+            { "label": "Tu attends qu'un agent de sécurité arrive", "kind": false }
           ]
         },
         {
-          "label": "Il ne répond pas et ne réagit pas. Vous libérez ses voies aériennes. Comment recherchez-vous sa respiration ?",
+          "label": "Il ne répond pas et ne réagit pas. Tu libères ses voies aériennes. Comment recherches-tu sa respiration ?",
           "explanation": "On recherche la respiration sur 10 secondes au plus, tête basculée. On regarde si le ventre et la poitrine se soulèvent, on écoute et on sent un éventuel souffle.",
           "answers": [
             { "label": "Pendant 30 secondes, main posée sur sa poitrine", "kind": false },
@@ -355,7 +357,7 @@
           ]
         },
         {
-          "label": "Il respire normalement. Personne ne sait pourquoi il est au sol. Dans quelle position le laissez-vous ?",
+          "label": "Il respire normalement. Personne ne sait pourquoi il est au sol. Dans quelle position le laisses-tu ?",
           "explanation": "Après un traumatisme ou un événement d'origine inconnue, la victime qui a perdu connaissance et respire est laissée sur le dos. Le maintien de la libération des voies aériennes limite les mouvements du cou.",
           "answers": [
             { "label": "En position latérale de sécurité", "kind": false },
@@ -365,7 +367,7 @@
           ]
         },
         {
-          "label": "Pourquoi ne le mettez-vous pas en position latérale de sécurité ?",
+          "label": "Pourquoi ne le mets-tu pas en position latérale de sécurité ?",
           "explanation": "La PLS est indiquée après un événement non traumatique. Quand l'origine est inconnue, une chute et donc un traumatisme sont possibles : on évite de mobiliser la colonne vertébrale.",
           "answers": [
             { "label": "Parce que la PLS est réservée aux enfants", "kind": false },
@@ -381,70 +383,86 @@
             { "label": "Seulement le nom du supermarché", "kind": false },
             { "label": "Son numéro de téléphone, ce qui se passe et l'endroit précis du parking", "kind": true },
             { "label": "La marque des voitures garées autour", "kind": false },
-            { "label": "L'heure à laquelle vous êtes sorti du magasin", "kind": false }
+            { "label": "L'heure à laquelle tu es sorti(e) du magasin", "kind": false }
           ]
         },
         {
-          "label": "Les secours au téléphone vous demandent de le mettre en position latérale de sécurité. Que faites-vous ?",
+          "label": "Les secours au téléphone te demandent de le mettre en position latérale de sécurité. Que fais-tu ?",
           "explanation": "En cas d'origine traumatique ou inconnue, on respecte les consignes des secours. Ils peuvent demander de mettre la victime en PLS.",
           "answers": [
-            { "label": "Vous le mettez en PLS, comme demandé", "kind": true },
-            { "label": "Vous refusez, puisque l'origine est inconnue", "kind": false },
-            { "label": "Vous attendez leur arrivée pour qu'ils le fassent", "kind": false },
-            { "label": "Vous le mettez assis à la place", "kind": false }
+            { "label": "Tu le mets en PLS, comme demandé", "kind": true },
+            { "label": "Tu refuses, puisque l'origine est inconnue", "kind": false },
+            { "label": "Tu attends leur arrivée pour qu'ils le fassent", "kind": false },
+            { "label": "Tu le mets assis à la place", "kind": false }
           ]
         },
         {
-          "label": "Avant que les secours ne répondent, il commence à vomir alors qu'il est sur le dos. Que faites-vous ?",
+          "label": "Avant que les secours ne répondent, il commence à vomir alors qu'il est sur le dos. Que fais-tu ?",
           "explanation": "Si la victime vomit ou régurgite, on la met sur le côté en maintenant si possible l'axe tête-cou-tronc, en demandant de l'aide.",
           "answers": [
-            { "label": "Vous le laissez sur le dos pour protéger sa colonne", "kind": false },
-            { "label": "Vous tournez seulement sa tête sur le côté", "kind": false },
-            { "label": "Vous l'asseyez pour qu'il puisse cracher", "kind": false },
-            { "label": "Vous le tournez sur le côté en gardant l'axe tête-cou-tronc, avec de l'aide", "kind": true }
+            { "label": "Tu le laisses sur le dos pour protéger sa colonne", "kind": false },
+            { "label": "Tu tournes seulement sa tête sur le côté", "kind": false },
+            { "label": "Tu l'assieds pour qu'il puisse cracher", "kind": false },
+            { "label": "Tu le tournes sur le côté en gardant l'axe tête-cou-tronc, avec de l'aide", "kind": true }
           ]
         },
         {
-          "label": "En attendant les secours, que faites-vous pour le protéger ?",
+          "label": "En attendant les secours, que fais-tu pour le protéger ?",
           "explanation": "Dans tous les cas, on protège la victime contre la chaleur, le froid ou les intempéries.",
           "answers": [
-            { "label": "Vous lui retirez sa veste pour mieux le surveiller", "kind": false },
-            { "label": "Vous le déplacez dans le hall du magasin", "kind": false },
-            { "label": "Vous le couvrez pour le protéger du froid du sol", "kind": true },
-            { "label": "Vous lui mettez un sac sous la tête", "kind": false }
+            { "label": "Tu lui retires sa veste pour mieux le surveiller", "kind": false },
+            { "label": "Tu le déplaces dans le hall du magasin", "kind": false },
+            { "label": "Tu le couvres pour le protéger du froid du sol", "kind": true },
+            { "label": "Tu lui mets un sac sous la tête", "kind": false }
           ]
         },
         {
-          "label": "Comment surveillez-vous sa respiration jusqu'à l'arrivée des secours ?",
+          "label": "Comment surveilles-tu sa respiration jusqu'à l'arrivée des secours ?",
           "explanation": "On surveille en permanence la respiration jusqu'à l'arrivée des secours : regarder, écouter, sentir avec le plat de la main les mouvements du ventre et de la poitrine.",
           "answers": [
             { "label": "En revenant vérifier toutes les cinq minutes", "kind": false },
             { "label": "En prenant régulièrement son pouls au poignet", "kind": false },
-            { "label": "En lui parlant pour voir s'il vous répond", "kind": false },
+            { "label": "En lui parlant pour voir s'il te répond", "kind": false },
             { "label": "En permanence, en regardant, écoutant et sentant les mouvements de sa poitrine et de son ventre", "kind": true }
           ]
         },
         {
-          "label": "Sa respiration devient lente et bruyante. Que faites-vous ?",
+          "label": "Sa respiration devient lente et bruyante. Que fais-tu ?",
           "explanation": "Si la respiration s'arrête ou devient anormale, on adopte la conduite à tenir face à un arrêt cardiaque et on prévient les secours de l'évolution.",
           "answers": [
-            { "label": "Vous continuez simplement à le surveiller", "kind": false },
-            { "label": "Vous appliquez la conduite à tenir face à un arrêt cardiaque et prévenez les secours", "kind": true },
-            { "label": "Vous le mettez en position latérale de sécurité", "kind": false },
-            { "label": "Vous lui tapotez les joues pour le stimuler", "kind": false }
+            { "label": "Tu continues simplement à le surveiller", "kind": false },
+            { "label": "Tu appliques la conduite à tenir face à un arrêt cardiaque et préviens les secours", "kind": true },
+            { "label": "Tu le mets en position latérale de sécurité", "kind": false },
+            { "label": "Tu lui tapotes les joues pour le stimuler", "kind": false }
           ]
         }
+      ],
+      "expected_actions": [
+        { "position": 1, "name": "Sécuriser la zone", "kind": "required", "description": "Faire ralentir les voitures et protéger la zone, sans déplacer la victime." },
+        { "position": 2, "name": "Vérifier s'il réagit", "kind": "required", "description": "Lui parler et lui secouer doucement les épaules." },
+        { "position": 3, "name": "Demander de l'aide", "kind": "required", "description": "Interpeller les passants pour qu'ils viennent aider." },
+        { "position": 4, "name": "Libérer les voies aériennes", "kind": "required", "description": "Basculer la tête en arrière et élever le menton." },
+        { "position": 5, "name": "Rechercher la respiration", "kind": "required", "description": "Regarder, écouter et sentir le souffle, en dix secondes au plus." },
+        { "position": 6, "name": "Le laisser sur le dos", "kind": "required", "description": "Origine inconnue : le laisser sur le dos, voies aériennes libérées." },
+        { "position": 7, "name": "Alerter les secours", "kind": "required", "description": "Appeler le 15, le 18 ou le 112 en donnant la nature du problème et le lieu précis." },
+        { "position": 8, "name": "Guider les secours", "kind": "bonus", "description": "Envoyer quelqu'un accueillir les secours à l'entrée du parking." },
+        { "position": 9, "name": "Le protéger du froid", "kind": "required", "description": "Le couvrir ou l'isoler du sol." },
+        { "position": 10, "name": "Surveiller la respiration", "kind": "required", "description": "Surveiller sa respiration en permanence jusqu'à l'arrivée des secours." },
+        { "position": 11, "name": "Lui parler", "kind": "bonus", "description": "Lui parler pour le rassurer." },
+        { "position": 12, "name": "Il vomit", "kind": "trap", "description": "Le tourner sur le côté en gardant la tête, le cou et le tronc alignés." },
+        { "position": 13, "name": "Les secours demandent une PLS", "kind": "trap", "description": "Appliquer la consigne et le mettre en position latérale de sécurité." },
+        { "position": 14, "name": "Sa respiration devient anormale", "kind": "trap", "description": "Reconnaître l'arrêt cardiaque, masser et prévenir les secours." }
       ]
     },
     {
       "level": "moyen",
       "name": "Éclat de verre dans le bras",
-      "description": "En faisant la vaisselle, votre colocataire d'environ 28 ans serre trop fort un verre qui éclate dans sa main. Un éclat de verre d'environ deux centimètres reste planté dans son avant-bras. La plaie saigne un peu autour de l'éclat, sans couler abondamment. Il est debout devant l'évier et veut retirer le morceau de verre.",
+      "description": "En faisant la vaisselle, ton colocataire d'environ 28 ans serre trop fort un verre qui éclate dans sa main. Un éclat de verre d'environ deux centimètres reste planté dans son avant-bras. La plaie saigne un peu autour de l'éclat, sans couler abondamment. Il est debout devant l'évier et veut retirer le morceau de verre.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380961/scene5.gif",
       "advice": "Ne jamais retirer un corps étranger planté. Adapter la position à la plaie, alerter, et poser un garrot si la compression d'un membre est impossible.",
       "questions": [
         {
-          "label": "Comment qualifiez-vous cette plaie ?",
+          "label": "Comment qualifies-tu cette plaie ?",
           "explanation": "Une plaie est grave notamment en raison de son mécanisme pénétrant (objet tranchant ou perforant). Un éclat de verre planté en fait partie.",
           "answers": [
             { "label": "Une plaie simple, car elle saigne peu", "kind": false },
@@ -454,7 +472,7 @@
           ]
         },
         {
-          "label": "Il veut retirer l'éclat lui-même. Que lui dites-vous ?",
+          "label": "Il veut retirer l'éclat lui-même. Que lui dis-tu ?",
           "explanation": "On ne retire jamais un corps étranger pénétrant (couteau, morceau de verre, etc.), car cela risque d'aggraver la plaie.",
           "answers": [
             { "label": "De ne surtout pas le retirer", "kind": true },
@@ -464,7 +482,7 @@
           ]
         },
         {
-          "label": "Dans quelle position l'installez-vous ?",
+          "label": "Dans quelle position l'installes-tu ?",
           "explanation": "Face à une plaie grave qui ne touche ni le thorax, ni l'abdomen, ni l'œil, on installe la victime allongée. La position allongée permet de prévenir les détresses.",
           "answers": [
             { "label": "Assis, la plaie laissée à l'air libre", "kind": false },
@@ -474,7 +492,7 @@
           ]
         },
         {
-          "label": "Si l'éclat s'était planté dans le ventre, quelle position auriez-vous choisie ?",
+          "label": "Si l'éclat s'était planté dans le ventre, quelle position aurais-tu choisie ?",
           "explanation": "En présence d'une plaie de l'abdomen, la victime est allongée, jambes fléchies. Le relâchement des muscles du ventre diminue la douleur.",
           "answers": [
             { "label": "Assis, penché en avant", "kind": false },
@@ -504,17 +522,17 @@
           ]
         },
         {
-          "label": "Que faites-vous ensuite ?",
+          "label": "Que fais-tu ensuite ?",
           "explanation": "Face à une plaie grave, on fait alerter ou on alerte les secours et on applique leurs consignes.",
           "answers": [
-            { "label": "Vous le conduisez à la pharmacie la plus proche", "kind": false },
-            { "label": "Vous lui conseillez de consulter demain s'il a encore mal", "kind": false },
-            { "label": "Vous appelez son médecin traitant pour un rendez-vous", "kind": false },
-            { "label": "Vous faites alerter ou alertez les secours et appliquez leurs consignes", "kind": true }
+            { "label": "Tu le conduis à la pharmacie la plus proche", "kind": false },
+            { "label": "Tu lui conseilles de consulter demain s'il a encore mal", "kind": false },
+            { "label": "Tu appelles son médecin traitant pour un rendez-vous", "kind": false },
+            { "label": "Tu fais alerter ou alertes les secours et appliques leurs consignes", "kind": true }
           ]
         },
         {
-          "label": "Le saignement autour de l'éclat devient abondant. Pourquoi ne pouvez-vous pas comprimer directement ?",
+          "label": "Le saignement autour de l'éclat devient abondant. Pourquoi ne peux-tu pas comprimer directement ?",
           "explanation": "La présence d'un corps étranger fait partie des situations où la compression est impossible. Pour une hémorragie d'un membre, le garrot est alors indiqué.",
           "answers": [
             { "label": "Parce qu'une compression arrête aussi la circulation du bras", "kind": false },
@@ -524,7 +542,7 @@
           ]
         },
         {
-          "label": "Dans ce cas, où placeriez-vous un garrot ?",
+          "label": "Dans ce cas, où placerais-tu un garrot ?",
           "explanation": "Le garrot se place à quelques centimètres de la plaie (idéalement 5 à 7 cm), entre la plaie et la racine du membre, jamais sur une articulation. On note l'heure de pose.",
           "answers": [
             { "label": "Sur la plaie, autour de l'éclat", "kind": false },
@@ -534,13 +552,13 @@
           ]
         },
         {
-          "label": "En attendant les secours, que faites-vous ?",
+          "label": "En attendant les secours, que fais-tu ?",
           "explanation": "On protège la victime de la chaleur, du froid ou des intempéries, on la surveille en permanence et on lui parle régulièrement. En cas d'aggravation, on alerte de nouveau.",
           "answers": [
-            { "label": "Vous nettoyez la plaie avec du désinfectant", "kind": false },
-            { "label": "Vous le laissez se reposer seul dans sa chambre", "kind": false },
-            { "label": "Vous lui donnez un antidouleur", "kind": false },
-            { "label": "Vous le protégez du froid, le surveillez en permanence et lui parlez", "kind": true }
+            { "label": "Tu nettoies la plaie avec du désinfectant", "kind": false },
+            { "label": "Tu le laisses se reposer seul dans sa chambre", "kind": false },
+            { "label": "Tu lui donnes un antidouleur", "kind": false },
+            { "label": "Tu le protèges du froid, le surveilles en permanence et lui parles", "kind": true }
           ]
         }
       ]
@@ -548,12 +566,12 @@
     {
       "level": "moyen",
       "name": "Malaise dans la file d'attente",
-      "description": "Dans la file d'attente d'un laboratoire d'analyses, un jeune homme d'environ 20 ans devient pâle, transpire et vous dit qu'il a la nausée et voit des points noirs. Il ajoute qu'il fait souvent des malaises vagaux, surtout avant une prise de sang. Il est debout et se tient au mur.",
+      "description": "Dans la file d'attente d'un laboratoire d'analyses, un jeune homme d'environ 20 ans devient pâle, transpire et te dit qu'il a la nausée et voit des points noirs. Il ajoute qu'il fait souvent des malaises vagaux, surtout avant une prise de sang. Il est debout et se tient au mur.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796381008/scene6.gif",
       "advice": "En cas de malaise vagal, faire réaliser des manœuvres physiques, puis allonger la victime. Demander un avis médical en présence d'un signe d'alerte.",
       "questions": [
         {
-          "label": "Il dit sentir arriver son malaise. Que lui proposez-vous en attendant de pouvoir l'allonger ?",
+          "label": "Il dit sentir arriver son malaise. Que lui proposes-tu en attendant de pouvoir l'allonger ?",
           "explanation": "Une victime qui déclare faire des malaises vagaux et en présente les signes est invitée à réaliser des manœuvres physiques. Le croisement des jambes est la plus efficace.",
           "answers": [
             { "label": "De respirer très vite pour se donner de l'énergie", "kind": false },
@@ -576,14 +594,14 @@
           "label": "Qui doit réaliser ces manœuvres ?",
           "explanation": "Les manœuvres physiques sont réalisées par la victime elle-même. Si elle ne les connaît pas, le secouriste lui explique comment faire.",
           "answers": [
-            { "label": "Vous, en lui croisant les jambes", "kind": false },
+            { "label": "Toi, en lui croisant les jambes", "kind": false },
             { "label": "Un professionnel de santé uniquement", "kind": false },
-            { "label": "La victime elle-même, éventuellement guidée par vous", "kind": true },
+            { "label": "La victime elle-même, éventuellement guidée par toi", "kind": true },
             { "label": "Un autre patient de la file d'attente", "kind": false }
           ]
         },
         {
-          "label": "Une chaise est libre et on peut l'allonger sur un banc. Où l'installez-vous ?",
+          "label": "Une chaise est libre et on peut l'allonger sur un banc. Où l'installes-tu ?",
           "explanation": "Face à un malaise, on installe la victime en position d'attente, confortablement et sans délai, de préférence allongée.",
           "answers": [
             { "label": "Allongé sur le banc", "kind": true },
@@ -593,7 +611,7 @@
           ]
         },
         {
-          "label": "Il se sent un peu mieux. Quelles informations recherchez-vous auprès de lui ?",
+          "label": "Il se sent un peu mieux. Quelles informations recherches-tu auprès de lui ?",
           "explanation": "On se renseigne sur l'âge, la durée du malaise, les antécédents de malaises identiques, l'état de santé actuel et les traitements pris.",
           "answers": [
             { "label": "Le nom de l'examen qu'il doit faire", "kind": false },
@@ -603,53 +621,53 @@
           ]
         },
         {
-          "label": "Il vous dit que, cette fois, il ressent aussi une douleur dans la poitrine. Que faites-vous ?",
+          "label": "Il te dit que, cette fois, il ressent aussi une douleur dans la poitrine. Que fais-tu ?",
           "explanation": "La douleur dans la poitrine fait partie des signes qui doivent alerter le secouriste. En présence de ces signes ou en cas de doute, on demande un avis médical.",
           "answers": [
-            { "label": "Vous le rassurez, c'est habituel dans un malaise vagal", "kind": false },
-            { "label": "Vous demandez un avis médical, car c'est un signe d'alerte", "kind": true },
-            { "label": "Vous lui proposez du sucre et attendez", "kind": false },
-            { "label": "Vous lui conseillez d'en parler à l'infirmière plus tard", "kind": false }
+            { "label": "Tu le rassures, c'est habituel dans un malaise vagal", "kind": false },
+            { "label": "Tu demandes un avis médical, car c'est un signe d'alerte", "kind": true },
+            { "label": "Tu lui proposes du sucre et attends", "kind": false },
+            { "label": "Tu lui conseilles d'en parler à l'infirmière plus tard", "kind": false }
           ]
         },
         {
-          "label": "Il vous demande un morceau de sucre qu'il garde dans sa poche. Que faites-vous ?",
+          "label": "Il te demande un morceau de sucre qu'il garde dans sa poche. Que fais-tu ?",
           "explanation": "Le secouriste aide la victime, à sa demande ou à la demande des secours, à prendre son traitement prescrit ou du sucre en morceaux.",
           "answers": [
-            { "label": "Vous l'aidez à le prendre, puisqu'il le demande", "kind": true },
-            { "label": "Vous refusez, cela pourrait aggraver son malaise", "kind": false },
-            { "label": "Vous lui donnez plutôt une boisson énergisante", "kind": false },
-            { "label": "Vous attendez l'accord de l'accueil du laboratoire", "kind": false }
+            { "label": "Tu l'aides à le prendre, puisqu'il le demande", "kind": true },
+            { "label": "Tu refuses, cela pourrait aggraver son malaise", "kind": false },
+            { "label": "Tu lui donnes plutôt une boisson énergisante", "kind": false },
+            { "label": "Tu attends l'accord de l'accueil du laboratoire", "kind": false }
           ]
         },
         {
-          "label": "Au téléphone avec le médecin, comment transmettez-vous les informations ?",
+          "label": "Au téléphone avec le médecin, comment transmets-tu les informations ?",
           "explanation": "Le médecin ne voit pas la victime : l'observation doit être précise et transmise fidèlement. On applique ensuite les consignes. Le médecin peut demander à parler à la victime.",
           "answers": [
             { "label": "En résumant : c'est un malaise vagal, rien de grave", "kind": false },
-            { "label": "En donnant votre avis sur la cause du malaise", "kind": false },
+            { "label": "En donnant ton avis sur la cause du malaise", "kind": false },
             { "label": "En laissant parler les autres personnes de la file", "kind": false },
-            { "label": "Fidèlement, en décrivant ce que vous voyez et ce qu'il vous a dit", "kind": true }
+            { "label": "Fidèlement, en décrivant ce que tu vois et ce qu'il t'a dit", "kind": true }
           ]
         },
         {
-          "label": "En attendant, que faites-vous ?",
+          "label": "En attendant, que fais-tu ?",
           "explanation": "On surveille en permanence la victime et on lui parle régulièrement, en le protégeant du froid ou de la chaleur.",
           "answers": [
-            { "label": "Vous restez près de lui, le surveillez et lui parlez régulièrement", "kind": true },
-            { "label": "Vous reprenez votre place dans la file", "kind": false },
-            { "label": "Vous le laissez seul pour aller chercher de l'aide", "kind": false },
-            { "label": "Vous lui proposez de partir faire sa prise de sang", "kind": false }
+            { "label": "Tu restes près de lui, le surveilles et lui parles régulièrement", "kind": true },
+            { "label": "Tu reprends ta place dans la file", "kind": false },
+            { "label": "Tu le laisses seul pour aller chercher de l'aide", "kind": false },
+            { "label": "Tu lui proposes de partir faire sa prise de sang", "kind": false }
           ]
         },
         {
-          "label": "Il devient de plus en plus pâle et a du mal à répondre. Que faites-vous ?",
+          "label": "Il devient de plus en plus pâle et a du mal à répondre. Que fais-tu ?",
           "explanation": "En cas d'aggravation, on alerte de nouveau les secours et on pratique les gestes qui s'imposent.",
           "answers": [
-            { "label": "Vous attendez, c'est la fin normale du malaise", "kind": false },
-            { "label": "Vous lui faites boire un grand verre d'eau", "kind": false },
-            { "label": "Vous alertez de nouveau les secours et pratiquez les gestes qui s'imposent", "kind": true },
-            { "label": "Vous le relevez pour qu'il prenne l'air dehors", "kind": false }
+            { "label": "Tu attends, c'est la fin normale du malaise", "kind": false },
+            { "label": "Tu lui fais boire un grand verre d'eau", "kind": false },
+            { "label": "Tu alertes de nouveau les secours et pratiques les gestes qui s'imposent", "kind": true },
+            { "label": "Tu le relèves pour qu'il prenne l'air dehors", "kind": false }
           ]
         }
       ]
@@ -657,22 +675,22 @@
     {
       "level": "moyen",
       "name": "Projection de produit ménager",
-      "description": "En nettoyant la salle de bains avec un produit détartrant, une amie d'environ 35 ans reçoit une projection sur l'avant-bras et dans l'œil droit. Elle porte des lentilles de contact. Elle crie, se frotte l'œil et dit que ça la brûle. Le flacon de produit est posé sur le bord de la baignoire.",
+      "description": "En nettoyant la salle de bains avec un produit détartrant, ton amie d'environ 35 ans reçoit une projection sur l'avant-bras et dans l'œil droit. Elle porte des lentilles de contact. Elle crie, se frotte l'œil et dit que ça la brûle. Le flacon de produit est posé sur le bord de la baignoire.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796381052/scene7.gif",
       "advice": "Une brûlure chimique est toujours grave : se protéger, rincer abondamment, retirer lentilles et vêtements imbibés sous l'eau, garder l'emballage et alerter.",
       "questions": [
         {
-          "label": "Avant de l'aider, à quoi devez-vous faire attention ?",
+          "label": "Avant de l'aider, à quoi dois-tu faire attention ?",
           "explanation": "Face à une brûlure par produit chimique, le secouriste se protège pour éviter tout contact avec l'origine de la brûlure.",
           "answers": [
-            { "label": "À vous protéger pour ne pas toucher le produit vous-même", "kind": true },
+            { "label": "À te protéger pour ne pas toucher le produit toi-même", "kind": true },
             { "label": "À ranger d'abord le flacon dans un placard", "kind": false },
             { "label": "À aérer la pièce avant toute chose", "kind": false },
             { "label": "À lire entièrement l'étiquette du produit", "kind": false }
           ]
         },
         {
-          "label": "Comment qualifiez-vous cette brûlure ?",
+          "label": "Comment qualifies-tu cette brûlure ?",
           "explanation": "Une brûlure d'origine chimique est toujours considérée comme grave, quelle que soit son apparence.",
           "answers": [
             { "label": "Une brûlure simple, car la peau est juste rouge", "kind": false },
@@ -692,17 +710,17 @@
           ]
         },
         {
-          "label": "Elle porte des lentilles de contact. Que faites-vous ?",
+          "label": "Elle porte des lentilles de contact. Que fais-tu ?",
           "explanation": "En cas de projection dans l'œil, on rince l'œil atteint et on fait retirer les lentilles de contact pendant le rinçage.",
           "answers": [
-            { "label": "Vous les laissez pour protéger l'œil", "kind": false },
-            { "label": "Vous les retirez avant de commencer à rincer", "kind": false },
-            { "label": "Vous lui faites retirer ses lentilles pendant le rinçage", "kind": true },
-            { "label": "Vous les laissez, les secours s'en occuperont", "kind": false }
+            { "label": "Tu les laisses pour protéger l'œil", "kind": false },
+            { "label": "Tu les retires avant de commencer à rincer", "kind": false },
+            { "label": "Tu lui fais retirer ses lentilles pendant le rinçage", "kind": true },
+            { "label": "Tu les laisses, les secours s'en occuperont", "kind": false }
           ]
         },
         {
-          "label": "Comment rincez-vous son œil droit ?",
+          "label": "Comment rinces-tu son œil droit ?",
           "explanation": "On veille à ce que la substance diluée par l'eau ne touche pas l'œil non blessé ni la peau saine. On essaie de maintenir l'œil atteint ouvert pendant le rinçage.",
           "answers": [
             { "label": "En penchant sa tête pour que l'eau coule vers l'autre œil", "kind": false },
@@ -712,27 +730,27 @@
           ]
         },
         {
-          "label": "Sa manche est imbibée de produit. Que faites-vous ?",
+          "label": "Sa manche est imbibée de produit. Que fais-tu ?",
           "explanation": "En cas de projection sur les vêtements, on rince et on fait ôter sous l'eau les vêtements imbibés de produit, sauf ceux qui adhèrent à la peau.",
           "answers": [
-            { "label": "Vous lui faites retirer ce vêtement sous l'eau, pendant le rinçage", "kind": true },
-            { "label": "Vous la laissez, elle protège la peau", "kind": false },
-            { "label": "Vous la retirez après le rinçage", "kind": false },
-            { "label": "Vous coupez la manche à sec avant de rincer", "kind": false }
+            { "label": "Tu lui fais retirer ce vêtement sous l'eau, pendant le rinçage", "kind": true },
+            { "label": "Tu la laisses, elle protège la peau", "kind": false },
+            { "label": "Tu la retires après le rinçage", "kind": false },
+            { "label": "Tu coupes la manche à sec avant de rincer", "kind": false }
           ]
         },
         {
-          "label": "Que faites-vous du flacon ?",
+          "label": "Que fais-tu du flacon ?",
           "explanation": "On conserve les informations du produit (emballage, étiquette, fiche de données de sécurité) pour les transmettre aux secours.",
           "answers": [
-            { "label": "Vous le jetez pour éviter un nouvel accident", "kind": false },
-            { "label": "Vous le videz dans l'évier", "kind": false },
-            { "label": "Vous le gardez pour transmettre les informations du produit aux secours", "kind": true },
-            { "label": "Vous le rangez sans regarder l'étiquette", "kind": false }
+            { "label": "Tu le jettes pour éviter un nouvel accident", "kind": false },
+            { "label": "Tu le vides dans l'évier", "kind": false },
+            { "label": "Tu le gardes pour transmettre les informations du produit aux secours", "kind": true },
+            { "label": "Tu le ranges sans regarder l'étiquette", "kind": false }
           ]
         },
         {
-          "label": "Si elle avait avalé du produit, qu'auriez-vous fait ?",
+          "label": "Si elle avait avalé du produit, qu'aurais-tu fait ?",
           "explanation": "En cas d'ingestion, on ne fait jamais vomir ni boire la victime, et on conserve les informations du produit.",
           "answers": [
             { "label": "La faire vomir le plus vite possible", "kind": false },
@@ -742,23 +760,23 @@
           ]
         },
         {
-          "label": "Après le rinçage, que faites-vous ?",
+          "label": "Après le rinçage, que fais-tu ?",
           "explanation": "On fait alerter ou on alerte les secours et on applique leurs consignes. On protège la victime du froid et on la surveille en permanence en lui parlant.",
           "answers": [
-            { "label": "Vous lui mettez un pansement serré sur l'œil", "kind": false },
-            { "label": "Vous la laissez se reposer, le rinçage suffit", "kind": false },
-            { "label": "Vous lui mettez un collyre que vous avez chez vous", "kind": false },
-            { "label": "Vous alertez les secours, la protégez du froid et la surveillez", "kind": true }
+            { "label": "Tu lui mets un pansement serré sur l'œil", "kind": false },
+            { "label": "Tu la laisses se reposer, le rinçage suffit", "kind": false },
+            { "label": "Tu lui mets un collyre que tu as chez toi", "kind": false },
+            { "label": "Tu alertes les secours, la protèges du froid et la surveilles", "kind": true }
           ]
         },
         {
-          "label": "Une fois les secours arrivés, que faites-vous pour vous-même ?",
+          "label": "Une fois les secours arrivés, que fais-tu pour toi-même ?",
           "explanation": "Après une brûlure chimique, le secouriste se lave les mains après avoir réalisé les gestes de secours.",
           "answers": [
-            { "label": "Rien, vous n'avez pas touché la brûlure", "kind": false },
-            { "label": "Vous vous lavez les mains", "kind": true },
-            { "label": "Vous vous rincez les yeux par précaution", "kind": false },
-            { "label": "Vous appliquez une crème sur vos mains", "kind": false }
+            { "label": "Rien, tu n'as pas touché la brûlure", "kind": false },
+            { "label": "Tu te laves les mains", "kind": true },
+            { "label": "Tu te rinces les yeux par précaution", "kind": false },
+            { "label": "Tu appliques une crème sur tes mains", "kind": false }
           ]
         }
       ]
@@ -771,17 +789,17 @@
       "advice": "Ne pas déplacer la victime, ne pas réaligner, demander de ne pas bouger la tête en cas de douleur au cou, protéger, alerter et surveiller.",
       "questions": [
         {
-          "label": "Le match continue. Que faites-vous en premier ?",
+          "label": "Le match continue. Que fais-tu en premier ?",
           "explanation": "On supprime ou écarte le danger, ici en faisant arrêter le jeu, et on délimite la zone si nécessaire. On évite de déplacer une victime de traumatisme.",
           "answers": [
-            { "label": "Vous le tirez jusqu'au bord du terrain", "kind": false },
-            { "label": "Vous l'aidez à se relever pour sortir du terrain", "kind": false },
-            { "label": "Vous faites arrêter le match pour sécuriser la zone autour de lui", "kind": true },
-            { "label": "Vous vous occupez de lui en laissant jouer les autres", "kind": false }
+            { "label": "Tu le tires jusqu'au bord du terrain", "kind": false },
+            { "label": "Tu l'aides à se relever pour sortir du terrain", "kind": false },
+            { "label": "Tu fais arrêter le match pour sécuriser la zone autour de lui", "kind": true },
+            { "label": "Tu t'occupes de lui en laissant jouer les autres", "kind": false }
           ]
         },
         {
-          "label": "Il tient son bras contre lui. Que lui conseillez-vous ?",
+          "label": "Il tient son bras contre lui. Que lui conseilles-tu ?",
           "explanation": "Le secouriste ne doit pas mobiliser la victime. Il lui conseille fermement de ne pas mobiliser la partie atteinte.",
           "answers": [
             { "label": "De tendre le bras pour vérifier s'il est cassé", "kind": false },
@@ -791,23 +809,23 @@
           ]
         },
         {
-          "label": "Un coéquipier propose de remettre l'épaule en place. Que faites-vous ?",
+          "label": "Un coéquipier propose de remettre l'épaule en place. Que fais-tu ?",
           "explanation": "Si la victime présente une déformation, on ne tente pas de la réaligner. On ne mobilise pas la partie atteinte.",
           "answers": [
-            { "label": "Vous l'en empêchez, il ne faut pas tenter de réaligner", "kind": true },
-            { "label": "Vous l'aidez s'il dit savoir le faire", "kind": false },
-            { "label": "Vous acceptez seulement s'il tire doucement", "kind": false },
-            { "label": "Vous lui conseillez de le faire avant que ça gonfle", "kind": false }
+            { "label": "Tu l'en empêches, il ne faut pas tenter de réaligner", "kind": true },
+            { "label": "Tu l'aides s'il dit savoir le faire", "kind": false },
+            { "label": "Tu acceptes seulement s'il tire doucement", "kind": false },
+            { "label": "Tu lui conseilles de le faire avant que ça gonfle", "kind": false }
           ]
         },
         {
-          "label": "Il dit avoir aussi un peu mal à la nuque depuis la chute. Que faites-vous ?",
+          "label": "Il dit avoir aussi un peu mal à la nuque depuis la chute. Que fais-tu ?",
           "explanation": "Si la douleur siège au cou, on demande à la victime de ne pas bouger la tête. Une atteinte de la colonne vertébrale et de la moelle épinière est possible.",
           "answers": [
-            { "label": "Vous lui faites tourner la tête pour vérifier", "kind": false },
-            { "label": "Vous lui massez la nuque", "kind": false },
-            { "label": "Vous lui placez un sac de sport sous la tête", "kind": false },
-            { "label": "Vous lui demandez de ne pas bouger la tête", "kind": true }
+            { "label": "Tu lui fais tourner la tête pour vérifier", "kind": false },
+            { "label": "Tu lui masses la nuque", "kind": false },
+            { "label": "Tu lui places un sac de sport sous la tête", "kind": false },
+            { "label": "Tu lui demandes de ne pas bouger la tête", "kind": true }
           ]
         },
         {
@@ -821,53 +839,53 @@
           ]
         },
         {
-          "label": "Un joueur appelle les secours. Le terrain est grand et à l'écart de la route. Que faites-vous ?",
+          "label": "Un joueur appelle les secours. Le terrain est grand et à l'écart de la route. Que fais-tu ?",
           "explanation": "Si possible, on envoie une personne accueillir les secours et organiser leur accès au plus près de la victime.",
           "answers": [
-            { "label": "Vous attendez qu'ils trouvent le terrain seuls", "kind": false },
-            { "label": "Vous allez vous-même les attendre en laissant le blessé", "kind": false },
-            { "label": "Vous envoyez quelqu'un attendre les secours à l'entrée du stade pour les guider", "kind": true },
-            { "label": "Vous demandez à tout le monde de partir pour libérer l'accès", "kind": false }
+            { "label": "Tu attends qu'ils trouvent le terrain seuls", "kind": false },
+            { "label": "Tu vas toi-même les attendre en laissant le blessé", "kind": false },
+            { "label": "Tu envoies quelqu'un attendre les secours à l'entrée du stade pour les guider", "kind": true },
+            { "label": "Tu demandes à tout le monde de partir pour libérer l'accès", "kind": false }
           ]
         },
         {
-          "label": "Il commence à avoir froid sur la pelouse. Que faites-vous ?",
+          "label": "Il commence à avoir froid sur la pelouse. Que fais-tu ?",
           "explanation": "On protège la victime de la chaleur, du froid ou des intempéries, sans la mobiliser.",
           "answers": [
-            { "label": "Vous l'aidez à aller au vestiaire chauffé", "kind": false },
-            { "label": "Vous lui donnez une boisson chaude", "kind": false },
-            { "label": "Vous lui demandez de bouger ses jambes pour se réchauffer", "kind": false },
-            { "label": "Vous le couvrez avec des vestes, sans le déplacer", "kind": true }
+            { "label": "Tu l'aides à aller au vestiaire chauffé", "kind": false },
+            { "label": "Tu lui donnes une boisson chaude", "kind": false },
+            { "label": "Tu lui demandes de bouger ses jambes pour se réchauffer", "kind": false },
+            { "label": "Tu le couvres avec des vestes, sans le déplacer", "kind": true }
           ]
         },
         {
-          "label": "Un ami veut lui donner un antidouleur trouvé dans son sac. Que faites-vous ?",
+          "label": "Un ami veut lui donner un antidouleur trouvé dans son sac. Que fais-tu ?",
           "explanation": "Le secouriste fait alerter les secours et applique leurs consignes. Il ne donne pas de médicament de sa propre initiative.",
           "answers": [
-            { "label": "Vous refusez : vous suivez seulement les consignes des secours", "kind": true },
-            { "label": "Vous acceptez, la douleur est très forte", "kind": false },
-            { "label": "Vous acceptez s'il s'agit d'un médicament courant", "kind": false },
-            { "label": "Vous lui donnez seulement la moitié du comprimé", "kind": false }
+            { "label": "Tu refuses : tu suis seulement les consignes des secours", "kind": true },
+            { "label": "Tu acceptes, la douleur est très forte", "kind": false },
+            { "label": "Tu acceptes s'il s'agit d'un médicament courant", "kind": false },
+            { "label": "Tu lui donnes seulement la moitié du comprimé", "kind": false }
           ]
         },
         {
-          "label": "En attendant les secours, que faites-vous ?",
+          "label": "En attendant les secours, que fais-tu ?",
           "explanation": "On surveille en permanence la victime et on lui parle régulièrement, pour repérer toute aggravation.",
           "answers": [
-            { "label": "Vous restez près de lui, le surveillez en permanence et lui parlez", "kind": true },
-            { "label": "Vous reprenez le match en gardant un œil sur lui", "kind": false },
-            { "label": "Vous le laissez avec un ami et partez", "kind": false },
-            { "label": "Vous lui demandez de rester seul au calme", "kind": false }
+            { "label": "Tu restes près de lui, le surveilles en permanence et lui parles", "kind": true },
+            { "label": "Tu reprends le match en gardant un œil sur lui", "kind": false },
+            { "label": "Tu le laisses avec un ami et pars", "kind": false },
+            { "label": "Tu lui demandes de rester seul au calme", "kind": false }
           ]
         },
         {
-          "label": "Il devient très pâle, transpire et ne vous répond plus, mais il respire. Que faites-vous ?",
+          "label": "Il devient très pâle, transpire et ne te répond plus, mais il respire. Que fais-tu ?",
           "explanation": "Si une victime de traumatisme perd connaissance, on applique la conduite à tenir face à une perte de connaissance d'origine traumatique : on la laisse sur le dos et on maintient les voies aériennes libres. On alerte de nouveau les secours.",
           "answers": [
-            { "label": "Vous le placez en position latérale de sécurité", "kind": false },
-            { "label": "Vous l'asseyez pour qu'il reprenne ses esprits", "kind": false },
-            { "label": "Vous lui versez de l'eau sur le visage", "kind": false },
-            { "label": "Vous le laissez sur le dos, maintenez ses voies aériennes libres et rappelez les secours", "kind": true }
+            { "label": "Tu le places en position latérale de sécurité", "kind": false },
+            { "label": "Tu l'assieds pour qu'il reprenne ses esprits", "kind": false },
+            { "label": "Tu lui verses de l'eau sur le visage", "kind": false },
+            { "label": "Tu le laisses sur le dos, maintiens ses voies aériennes libres et rappelles les secours", "kind": true }
           ]
         }
       ]

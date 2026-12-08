@@ -15,7 +15,9 @@ puts " Cleaning database..."
 Useranswer.destroy_all
 Answer.destroy_all
 Question.destroy_all
+Message.destroy_all
 Game.destroy_all
+ExpectedAction.destroy_all
 Scenario.destroy_all
 
 puts "Database cleaned"
@@ -29,17 +31,24 @@ json_path = Rails.root.join(
 json_file = File.read(json_path)
 data = JSON.parse(json_file)
 
+prompts_dir = Rails.root.join("db", "data", "prompts")
+
+# Lit un fichier de prompt s'il est indiqué dans le JSON, sinon renvoie nil
+read_prompt = ->(filename) { filename && File.read(prompts_dir.join(filename)) }
+
 puts " Creating scenarios..."
 
 data["scenarios"].each do |scenario_data|
 
   scenario = Scenario.create!(
-    name: scenario_data["name"],
-    description: scenario_data["description"],
-    level: scenario_data["level"],
-    advice: scenario_data["advice"],
-    image: scenario_data["image"]
-  )
+  name: scenario_data["name"],
+  description: scenario_data["description"],
+  level: scenario_data["level"],
+  advice: scenario_data["advice"],
+  image: scenario_data["image"],
+  prompt_voice: read_prompt.call(scenario_data["prompt_voice"]),
+  prompt_debrief: read_prompt.call(scenario_data["prompt_debrief"])
+)
 
   puts "Created #{scenario.name}"
 
@@ -61,9 +70,22 @@ data["scenarios"].each do |scenario_data|
 
     end
   end
+  # Étapes du mode vocal (seulement pour les scénarios qui en ont)
+  (scenario_data["expected_actions"] || []).each do |action_data|
+
+    ExpectedAction.create!(
+      position: action_data["position"],
+      name: action_data["name"],
+      kind: action_data["kind"],
+      description: action_data["description"],
+      scenario: scenario
+    )
+
+  end
 end
 
 puts "Seed terminé"
-puts "#{Scenario.count} scénarios"
+puts "#{Scenario.where.not(prompt_voice: nil).count} scénarios jouables en vocal"
 puts "#{Question.count} questions"
 puts "#{Answer.count} réponses"
+puts "#{ExpectedAction.count} étapes vocales"
