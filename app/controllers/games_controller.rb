@@ -22,15 +22,22 @@ class GamesController < ApplicationController
     @game.mode = params[:mode] == "vocal" ? "vocal" : "cards"  # choisi mode de jeu en fonction du mode choisi à l'index
     @game.status = "playing"
     @game.started_at = Time.current   # ⏱ le chrono démarre ici
+    @game.draw_trap if @game.mode == "vocal"   # 🎲 un seul piège par partie
     @game.save!
     if @game.mode == "cards"
       redirect_to play_game_path(@game)
     else
-      @game.messages.create!(
-        role: "narrateur",
-        content: @scenario.description,
-        status: "done",
-      )
+      # L'intro est lue telle quelle : pas d'appel au LLM au démarrage
+    @game.messages.create!(
+      role: "assistant",
+      status: "done",
+      content: {
+        role: "assistant",
+        texte_a_dire: @scenario.description,
+        analyse: nil,
+        bilan: Message::EMPTY_BILAN
+      }
+    )
       redirect_to vocal_game_path(@game)
     end
   end
