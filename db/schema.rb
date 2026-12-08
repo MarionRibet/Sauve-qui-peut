@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_135708) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
     t.datetime "started_at"
     t.datetime "finished_at"
     t.text "debrief"
+    t.integer "trap_position"
     t.index ["scenario_id"], name: "index_games_on_scenario_id"
     t.index ["user_id"], name: "index_games_on_user_id"
   end
@@ -52,8 +53,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
   create_table "messages", force: :cascade do |t|
     t.bigint "game_id", null: false
     t.string "role"
-    t.text "content"
-    t.text "ai_reason"
+    t.jsonb "content"
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -79,17 +79,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
     t.datetime "updated_at", null: false
     t.text "victim_sheet"
     t.integer "target_duration"
-  end
-
-  create_table "user_actions", force: :cascade do |t|
-    t.bigint "game_id", null: false
-    t.bigint "expected_action_id", null: false
-    t.bigint "message_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["expected_action_id"], name: "index_user_actions_on_expected_action_id"
-    t.index ["game_id"], name: "index_user_actions_on_game_id"
-    t.index ["message_id"], name: "index_user_actions_on_message_id"
+    t.text "prompt_voice"
+    t.text "prompt_debrief"
   end
 
   create_table "useranswers", force: :cascade do |t|
@@ -121,9 +112,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_103342) do
   add_foreign_key "games", "users"
   add_foreign_key "messages", "games"
   add_foreign_key "questions", "scenarios"
-  add_foreign_key "user_actions", "expected_actions"
-  add_foreign_key "user_actions", "games"
-  add_foreign_key "user_actions", "messages"
   add_foreign_key "useranswers", "answers"
   add_foreign_key "useranswers", "games"
   add_foreign_key "useranswers", "questions"

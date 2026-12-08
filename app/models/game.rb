@@ -5,8 +5,7 @@ class Game < ApplicationRecord
   has_many :answers, through: :useranswers
   has_many :questions, through: :useranswers
   has_many :messages
-  has_many :user_actions
-  has_many :expected_actions, through: :user_actions
+  has_many :expected_actions, through: :scenario
 
   # Dernière réplique de l'IA (tout sauf le joueur) : celle à faire lire
   def last_reply
