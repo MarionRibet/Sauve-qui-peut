@@ -1,95 +1,193 @@
-<%# faire un if mode = vocal ou mode = cards pour l'affichage %>
-<%
-  good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
-  wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }
-  ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
+<% if @game.mode == "cards" %>
+  <%
+    good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
+    wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }
+    ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
 
-  score_gif = case @score
-              when 0..5   then "mascotte 0-5.gif"   # à remplacer par l'URL Cloudinary du GIF 0-5
-              when 6..10  then "mascotte 5-10.gif"   # à remplacer par l'URL du GIF 6-10
-              when 11..15 then "mascotte 10-15.gif"   # à remplacer par l'URL du GIF 11-15
-              when 16..20 then "mascotte 15-20.gif"   # à remplacer par l'URL du GIF 16-20
-              end
-%>
+    score_gif = case @score
+                when 0..5   then "mascotte 0-5.gif"   # à remplacer par l'URL Cloudinary du GIF 0-5
+                when 6..10  then "mascotte 5-10.gif"   # à remplacer par l'URL du GIF 6-10
+                when 11..15 then "mascotte 10-15.gif"   # à remplacer par l'URL du GIF 11-15
+                when 16..20 then "mascotte 15-20.gif"   # à remplacer par l'URL du GIF 16-20
+                end
+  %>
 
-<div class="result-page">
-  <header class="result-header">
-    <%= link_to root_path, class: "close-button", aria: { label: "Fermer" } do %>
-      <i class="fa-solid fa-xmark"></i>
-    <% end %>
-    <span class="result-scenario-name"><%= @scenario.name %></span>
-    <span class="result-header-spacer"></span>
-  </header>
-
-  <section class="result-score">
-    <div class="result-ring">
-      <svg width="100%" height="100%" viewBox="0 0 160 160" aria-hidden="true">
-        <circle class="result-ring-track" cx="80" cy="80" r="70"></circle>
-        <circle class="result-ring-progress" cx="80" cy="80" r="70"
-                transform="rotate(-90 80 80)"
-                style="--ring-offset: <%= ring_offset %>"></circle>
-      </svg>
-      <div class="result-ring-label">
-        <span class="result-ring-score"><%= @score %></span>
-        <span class="result-ring-total">/ 20</span>
-      </div>
-
-      <% if score_gif.present? %>
-        <%= image_tag score_gif, class: "result-gif", alt: "animation de la mascotte selon le score" %>
+  <div class="result-page">
+    <header class="result-header">
+      <%= link_to root_path, class: "close-button", aria: { label: "Fermer" } do %>
+        <i class="fa-solid fa-xmark"></i>
       <% end %>
-    </div>
+      <span class="result-scenario-name"><%= @scenario.name %></span>
+      <span class="result-header-spacer"></span>
+    </header>
 
-    <h1 class="result-title">
-      <% if @score >= 15 %>
-        Bravo, belle intervention !
-      <% elsif @score >= 10 %>
-        Bien joué, tu commences à avoir les bons réflexes !
-      <% elsif @score >= 5 %>
-        Encore un peu d'entraînement !
-      <% else %>
-        Chaque essai compte, on recommence ?
-      <% end %>
-    </h1>
-    <% if good_answers == 1 %>
-      <p class="result-subtitle"><%= good_answers %> bonne réponse sur 10</p>
-    <% else %>
-      <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
-    <% end %>
-  </section>
+    <section class="result-score">
+      <div class="result-ring">
+        <svg width="100%" height="100%" viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="result-ring-track" cx="80" cy="80" r="70"></circle>
+          <circle class="result-ring-progress" cx="80" cy="80" r="70"
+                  transform="rotate(-90 80 80)"
+                  style="--ring-offset: <%= ring_offset %>"></circle>
+        </svg>
+        <div class="result-ring-label">
+          <span class="result-ring-score"><%= @score %></span>
+          <span class="result-ring-total">/ 20</span>
+        </div>
 
-  <% if wrong_answers.any? %>
-    <section class="result-review">
-      <h2 class="result-review-title">Tes points à revoir</h2>
-
-      <div class="result-review-list">
-        <% wrong_answers.each do |useranswer| %>
-          <div class="result-tip">
-            <i class="fa-solid fa-pen"></i>
-            <div>
-              <p class="result-tip-question"><%= useranswer.question.label %></p>
-              <p class="result-tip-answer">Bonne réponse : <%= useranswer.question.answers.where(kind: true).pluck(:label).join(", ") %></p>
-            </div>
-          </div>
+        <% if score_gif.present? %>
+          <%= image_tag score_gif, class: "result-gif", alt: "animation de la mascotte selon le score" %>
         <% end %>
       </div>
-    </section>
-  <% end %>
 
-  <div class="result-actions">
-    <%= button_to scenario_games_path(@scenario), method: :post,
-      class: "result-btn result-btn-secondary",
-      form_class: "result-action-form" do %>
-        <i class="fa-solid fa-rotate-right"></i>
-        Rejouer
+      <h1 class="result-title">
+        <% if @score >= 15 %>
+          Bravo, belle intervention !
+        <% elsif @score >= 10 %>
+          Bien joué, tu commences à avoir les bons réflexes !
+        <% elsif @score >= 5 %>
+          Encore un peu d'entraînement !
+        <% else %>
+          Chaque essai compte, on recommence ?
+        <% end %>
+      </h1>
+      <% if good_answers == 1 %>
+        <p class="result-subtitle"><%= good_answers %> bonne réponse sur 10</p>
+      <% else %>
+        <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
       <% end %>
-    <%= link_to "Mes scénarios", root_path, class: "result-btn result-btn-primary" %>
-  </div>
-</div>
+    </section>
 
-<% if @game.mode == "vocal" %>
-  <% if @game.debrief.present? %>
-    <div class="debrief"><%= simple_format(@game.debrief) %></div>
-  <% else %>
-    <p>Si c'est une vraie urgence, appelle tout de suite le 15, le 18 ou le 112. Le 114 par SMS si tu ne peux pas parler.</p>
-  <% end %>
+    <% if wrong_answers.any? %>
+      <section class="result-review">
+        <h2 class="result-review-title">Tes points à revoir</h2>
+
+        <div class="result-review-list">
+          <% wrong_answers.each do |useranswer| %>
+            <div class="result-tip">
+              <i class="fa-solid fa-pen"></i>
+              <div>
+                <p class="result-tip-question"><%= useranswer.question.label %></p>
+                <p class="result-tip-answer">Bonne réponse : <%= useranswer.question.answers.where(kind: true).pluck(:label).join(", ") %></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <div class="result-actions">
+      <%= button_to scenario_games_path(@scenario), method: :post,
+        class: "result-btn result-btn-secondary",
+        form_class: "result-action-form" do %>
+          <i class="fa-solid fa-rotate-right"></i>
+          Rejouer
+        <% end %>
+      <%= link_to "Mes scénarios", root_path, class: "result-btn result-btn-primary" %>
+    </div>
+  </div>
+
+
+<% else %>
+  <div class="vocal-result-page">
+
+    <div class="vocal-result-header">
+
+      <%= link_to root_path do %>
+        <i class="fa-solid fa-xmark"></i>
+      <% end %>
+
+      <span>
+        <%= @scenario.name %>
+      </span>
+
+      <div class="mode-pill">
+        🎤 Vocal
+      </div>
+
+    </div>
+
+    <div class="vocal-result-title">
+
+      <h1>Bien joué !</h1>
+
+      <p>
+        Scénario terminé
+      </p>
+
+    </div>
+
+    <div class="vocal-stats-card">
+
+      <div class="stat-line">
+        <span>✅ Étapes retrouvées</span>
+        <strong>4/4</strong>
+      </div>
+
+      <div class="stat-line">
+        <span>⚡ Bonus</span>
+        <strong>1/2</strong>
+      </div>
+
+      <div class="stat-line">
+        <span>⚠️ Pièges</span>
+        <strong>1</strong>
+      </div>
+
+    </div>
+
+    <h3>
+      Ton débrief
+    </h3>
+
+    <% if @game.debrief.present? %>
+
+      <div class="vocal-debrief">
+
+        <%= simple_format(@game.debrief) %>
+
+      </div>
+
+    <% else %>
+
+      <div class="vocal-debrief">
+
+        <div class="feedback-good">
+          ✅ Bons points
+        </div>
+
+        <div class="feedback-bad">
+          ❌ Mauvais points
+        </div>
+
+        <div class="feedback-tip">
+          💡 Conseils
+        </div>
+
+      </div>
+
+    <% end %>
+
+    <div class="vocal-actions">
+
+      <%= link_to vocal_game_path(@game),
+        class: "result-btn result-btn-secondary" do %>
+
+        <i class="fa-solid fa-rotate-left"></i>
+        Rejouer
+
+      <% end %>
+
+      <%= link_to root_path,
+        class: "result-btn result-btn-primary" do %>
+
+        Mes scénarios
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+      <% end %>
+
+    </div>
+  </div>
+
+
 <% end %>

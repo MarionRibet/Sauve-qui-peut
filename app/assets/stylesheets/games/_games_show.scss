@@ -175,3 +175,177 @@
 @media (prefers-reduced-motion: reduce) {
   .result-ring-progress { animation: none; }
 }
+
+
+/*RESULTAT MODE VOCAL*/
+
+.vocal-result-page {
+  background: $creme;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.vocal-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 28px;
+}
+
+.vocal-result-header a {
+  color: $bleu-petrole;
+  text-decoration: none;
+  font-size: 26px;
+}
+
+.vocal-result-header span {
+  font-weight: 800;
+  color: $bleu-petrole;
+}
+
+.mode-pill {
+  background: $bleu-petrole;
+  color: white;
+
+  padding: 6px 14px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.vocal-result-title {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.vocal-result-title h1 {
+  color: $bleu-petrole;
+  font-weight: 900;
+  font-size: 2rem;
+
+  margin-bottom: 8px;
+}
+
+.vocal-result-title p {
+  color: rgba(38, 70, 83, .7);
+  font-weight: 600;
+}
+
+.vocal-stats-card {
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 18px;
+
+  margin-bottom: 24px;
+
+  box-shadow: 0 3px 12px rgba(38, 70, 83, .05);
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 0;
+}
+
+.stat-line:not(:last-child) {
+  border-bottom: 1px solid rgba(38,70,83,.08);
+}
+
+.stat-line span {
+  color: $bleu-petrole;
+  font-weight: 700;
+}
+
+.stat-line strong {
+  color: $bleu-petrole;
+  font-weight: 900;
+}
+
+.vocal-result-page h3 {
+  color: $bleu-petrole;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+.feedback-good,
+.feedback-bad,
+.feedback-tip {
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 16px;
+
+  margin-bottom: 12px;
+
+  box-shadow: 0 2px 10px rgba(38,70,83,.04);
+}
+
+
+
+.vocal-debrief {
+  margin-bottom: 24px;
+}
+
+.vocal-debrief p {
+  margin: 0;
+  line-height: 1.5;
+  color: $bleu-petrole;
+}
+
+.vocal-actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 32px;
+}
+
+.secondary-btn,
+.primary-btn {
+  flex: 1;
+
+  height: 58px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  font-weight: 900;
+
+  transition: transform .15s ease;
+}
+
+.secondary-btn:active,
+.primary-btn:active {
+  transform: scale(.97);
+}
+
+.secondary-btn {
+  background: white;
+  color: $bleu-petrole;
+
+  box-shadow: 0 3px 10px rgba(38,70,83,.05);
+}
+
+.primary-btn {
+  background: $rouge-doux;
+  color: white;
+
+  box-shadow: 0 3px 10px rgba(231,111,81,.25);
+}
+
+.secondary-btn i,
+.primary-btn i {
+  margin: 0 6px;
+}
