@@ -66,7 +66,7 @@ class Game < ApplicationRecord
       chat.add_message(role: message.role.to_sym, content: content)
     end
 
-    chat.ask(last_user_message.texte).content
+    chat.ask(last_user_message.texte).parsed
   end
 
   # Le débrief de fin : renvoie le texte markdown
@@ -79,7 +79,7 @@ class Game < ApplicationRecord
       "#{message.role == 'user' ? 'Joueur' : 'Formateur'} : #{message.texte}"
     end.join("\n")
 
-    chat.ask("Voici la conversation de la partie :\n\n#{transcript}\n\nRédige le débrief.").content["debrief"]
+    chat.ask("Voici la conversation de la partie :\n\n#{transcript}\n\nRédige le débrief.").parsed["debrief"]
   end
 
   # Le débrief n'est pas généré si la partie s'est arrêtée sur une vraie urgence ou une détresse

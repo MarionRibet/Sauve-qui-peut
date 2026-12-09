@@ -16,7 +16,11 @@ Rails.application.routes.draw do
       post :answer
       get :vocal # page du mode vocal
     end
-    resources :messages, only: [ :create ]      # créer un nouveau message (utilisateur, ia guide, ia personnage...)
+    resources :messages, only: [ :create ] do
+      member do
+        get :speech   # l'audio mp3 d'une réplique de l'IA
+      end
+    end
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
