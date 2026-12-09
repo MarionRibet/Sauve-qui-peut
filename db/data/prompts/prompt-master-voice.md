@@ -219,30 +219,7 @@ Tu ne reprends pas la fiction dans ce message.
 
 # FORMAT DE RÉPONSE
 
-Tu réponds **uniquement** avec un objet JSON, sans aucun texte autour :
-
-```json
-{
-  "analyse": {
-    "synthese_joueur": "…",
-    "piege": { "declencheur_rempli": false, "raison": "…" },
-    "fin": { "atteinte": false, "raison": "…" },
-    "etapes": [
-      { "position": 1, "resultat": "validee", "commentaire": "…" }
-    ]
-  },
-  "bilan": {
-    "validees": [1],
-    "manquees": [],
-    "question": { "position": 2, "type": "orientation" },
-    "erreurs": [ { "position": 5, "type": "non_conforme", "detail": "…" } ],
-    "piege_declenche": false,
-    "incident": "aucun",
-    "fin_partie": false
-  },
-  "texte_a_dire": "…"
-}
-```
+Ta réponse suit une structure JSON imposée par l'application, avec trois parties : `analyse`, `bilan` et `texte_a_dire`. Voici le sens de chaque champ.
 
 Tu remplis les champs **dans cet ordre** : d'abord `analyse` (ce que le joueur a dit et ce que tu en conclus), puis `bilan` (tes décisions), et **seulement ensuite** `texte_a_dire`, qui applique ces décisions.
 
