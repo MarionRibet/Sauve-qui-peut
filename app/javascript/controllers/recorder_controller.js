@@ -18,8 +18,15 @@ export default class extends Controller {
       stream.getTracks().forEach((track) => track.stop())        // éteint le micro
       this.buttonTarget.classList.remove("is-recording")
 
+      // Chaque navigateur enregistre dans son propre format : on choisit l'extension qui correspond
+      const mimeType = this.recorder.mimeType   // ex : "audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"
+      let extension = "webm"
+      if (mimeType.includes("mp4")) extension = "mp4"
+      if (mimeType.includes("ogg")) extension = "ogg"
+
+      const file = new File(chunks, `reponse.${extension}`, { type: mimeType })
+
       // On transforme l'audio en fichier et on le met dans le champ caché
-      const file = new File(chunks, "reponse.webm", { type: this.recorder.mimeType })
       const dataTransfer = new DataTransfer()
       dataTransfer.items.add(file)
       this.inputTarget.files = dataTransfer.files
