@@ -3,6 +3,7 @@
   required        = game.required_actions.to_a
   found_positions = game.validated_positions
   found_count     = required.count { |action| found_positions.include?(action.position) }
+  missed_positions = game.missed_positions
   reply           = game.last_reply
   speaker         = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
 %>
@@ -22,7 +23,7 @@
     <div class="quiz-progress" role="progressbar" aria-label="Étapes trouvées"
          aria-valuemin="0" aria-valuemax="<%= required.size %>" aria-valuenow="<%= found_count %>">
       <% required.each do |action| %>
-        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_positions.include?(action.position)) %>
+        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_positions.include?(action.position), "is-missed": missed_positions.include?(action.position)) %>
       <% end %>
     </div>
     <!--
@@ -65,10 +66,11 @@
     </h2>
     <ul>
       <% required.each_with_index do |action, index| %>
-        <% found = found_positions.include?(action.position) %>
-        <li class="<%= class_names("vocal-step", "is-found": found) %>">
-          <i class="fa-solid <%= found ? "fa-circle-check" : "fa-circle-question" %>"></i>
-          <%= found ? action.name : "Étape #{index + 1} à trouver" %>
+        <% found  = found_positions.include?(action.position) %>
+        <% missed = !found && missed_positions.include?(action.position) %>
+        <li class="<%= class_names("vocal-step", "is-found": found, "is-missed": missed) %>">
+          <i class="fa-solid <%= found ? "fa-circle-check" : missed ? "fa-circle-xmark" : "fa-circle-question" %>"></i>
+          <%= found || missed ? action.name : "Étape #{index + 1} à trouver" %>
         </li>
       <% end %>
     </ul>

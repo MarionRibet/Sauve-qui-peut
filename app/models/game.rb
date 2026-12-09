@@ -54,7 +54,7 @@ class Game < ApplicationRecord
     expected.any? && (expected - closed).empty?
   end
 
-  BRAIN_MODEL = "gpt-4.1"
+  BRAIN_MODEL = ENV.fetch("BRAIN_MODEL", "gpt-5.1")
   PROMPTS_DIR = Rails.root.join("db", "data", "prompts")
   DATA_MARKER = "# DONNÉES INJECTÉES PAR L'APPLICATION"
 
@@ -87,10 +87,11 @@ class Game < ApplicationRecord
     required  = required_actions.pluck(:position)
     validated = required & validated_positions
     missing   = required - validated
-    asked     = last_questions
+    missed    = missing & reached_positions     # posées au joueur et ratées
+    untouched = missing - reached_positions     # jamais posées
     results   = first_results
     # Du premier coup : la première évaluation de l'étape était déjà « validée »
-    first_try, after_prompt = validated.partition { |position| first_try?(position, results, asked) }
+    first_try, after_prompt = validated.partition { |position| first_try?(position, results) }
     bonus = expected_actions.where(kind: "bonus").pluck(:position)
 
     {
@@ -98,12 +99,26 @@ class Game < ApplicationRecord
         "total" => required.size,
         "validees" => validated.size,
         "non_validees" => { "nombre" => missing.size, "etapes" => names_of(missing) },
+        "manquees" => { "nombre" => missed.size, "etapes" => names_of(missed) },
+        "non_abordees" => { "nombre" => untouched.size, "etapes" => names_of(untouched) },
         "validees_sans_relance" => { "nombre" => first_try.size, "etapes" => names_of(first_try) },
         "validees_avec_relance" => { "nombre" => after_prompt.size, "etapes" => names_of(after_prompt) },
         "erreurs_critiques" => bilans.flat_map { |bilan| bilan["erreurs"] }.count { |error| error["type"] == "critique" }
       },
+      # Pour la vue : chaque étape obligatoire avec son statut
+      "etapes" => required.map do |position|
+        statut = if validated.include?(position) then "validee"
+                 elsif missed.include?(position) then "manquee"
+                 else "non_abordee"
+                 end
+        { "position" => position, "nom" => action_names[position], "statut" => statut }
+      end,
       "piege" => trap_stats,
-      "bonus" => { "obtenus" => names_of(bonus & validated_positions), "total" => bonus.size }
+      "bonus" => {
+        "obtenus" => names_of(bonus & validated_positions),
+        "total" => bonus.size,
+        "liste" => bonus.sort.map { |position| { "nom" => action_names[position], "obtenu" => validated_positions.include?(position) } }
+      }
     }
   end
 
@@ -176,11 +191,14 @@ class Game < ApplicationRecord
       ## ÉTAT
       - Étapes validées (positions) : #{list_or_none(validated_positions)}
       - Étapes manquées (positions) : #{list_or_none(missed_positions)}
+      - Étapes obligatoires encore ouvertes : #{list_or_none(named(open_required))}
+      - Prochaine étape à ouvrir (plus petite position) : #{open_required.min ? named([ open_required.min ]).first : "aucune"}
       - Dernière question posée, par position : #{list_or_none(last_questions.map { |position, type| "#{position} → #{type}" }, " ; ")}
       - Erreurs relevées : #{list_or_none(all_errors, " ; ")}
       - Piège de la partie (position et nom) : #{trap ? "#{trap.position} (#{trap.name})" : "aucun"}
       - Piège déjà déclenché : #{bilans.any? { |bilan| bilan["piege_declenche"] } ? "oui" : "non"}
       - Échanges : #{messages.from_user.count}
+      #{trap_pending_line}
     TEXT
   end
 
@@ -206,6 +224,19 @@ class Game < ApplicationRecord
 
   private
 
+  # Toutes les étapes sont closes mais le piège n'a jamais été joué : on force son annonce
+  def trap_pending_line
+    return unless trap && open_required.empty? && bilans.none? { |bilan| bilan["piege_declenche"] }
+
+    "- ACTION OBLIGATOIRE : toutes les étapes obligatoires sont closes mais le piège (#{trap.position}) n'a pas été déclenché. " \
+    "Tu annonces le piège maintenant. Tu ne termines pas la partie."
+  end
+
+  # Étapes obligatoires ni validées ni manquées
+  def open_required
+    required_actions.pluck(:position) - validated_positions - missed_positions
+  end
+
   # { 5 => "partiel", 4 => "validee" } : le premier résultat évalué pour chaque étape
   def first_results
     messages.from_assistant.chronological.each_with_object({}) do |message, results|
@@ -215,12 +246,12 @@ class Game < ApplicationRecord
     end
   end
 
-  # Du premier coup = première évaluation déjà « validée ».
-  # Repli sur l'ancienne règle (type de la dernière question) si le LLM n'a pas évalué l'étape.
-  def first_try?(position, results, asked)
+  # Du premier coup = la première évaluation de l'étape est déjà « validée ».
+  # On ne se fie pas à l'étiquette « relance » du LLM, qui la met parfois sur une première question.
+  def first_try?(position, results)
     return results[position] == "validee" if results[position]
 
-    asked[position].nil? || asked[position] == "orientation"
+    true # pas d'évaluation : l'étape n'a reçu aucune réponse insuffisante
   end
 
   # La fiche sans les pièges qui ne sont pas ceux de la partie : le LLM ne peut plus
@@ -233,13 +264,21 @@ class Game < ApplicationRecord
     end.join
   end
 
-  # Les étapes à conseiller : obligatoires ou piège manqués, plus toute étape avec une erreur.
-  # Un bonus non obtenu n'est pas une erreur. Si le joueur arrête avant la fin, les étapes
-  # jamais abordées ne sont pas dans missed_positions : elles ne reçoivent donc pas de conseil.
+  # Les étapes à conseiller : obligatoires ou piège non validés ET abordées avec le joueur, plus toute
+  # étape avec une erreur. Un bonus non obtenu n'est pas une erreur. Une étape jamais évaluée
+  # (partie arrêtée avant) ne reçoit pas de conseil.
   def advice_positions
     adviceable = required_actions.pluck(:position) | [ trap_position ].compact
-    missed = (missed_positions & adviceable) - validated_positions
-    (missed | errors_by_position.keys).sort
+    open_steps = (adviceable & reached_positions) - validated_positions
+    (open_steps | errors_by_position.keys).sort
+  end
+
+  # Les positions réellement abordées : évaluées dans un tour, ou déclarées manquées
+  def reached_positions
+    evaluated = messages.from_assistant.chronological.flat_map do |message|
+      Array(message.content.dig("analyse", "etapes")).map { |step| step["position"] }
+    end
+    evaluated | missed_positions
   end
 
   # { 4 => ["critique", "ordre"] }

@@ -15,6 +15,10 @@
     background: $vertsauge;       // juste : vert
   }
 
+  &.is-missed {
+    background: $rouge-doux;      // manquée : rouge
+  }
+
   &.is-wrong {
     background: $rouge-doux;      // fausse : rouge (après is-correct, donc il gagne)
   }

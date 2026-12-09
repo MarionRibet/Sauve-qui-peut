@@ -142,6 +142,18 @@
         </div>
 
         <div class="stat-line">
+          <span>❌ Étapes manquées</span>
+          <strong><%= questions["manquees"]["nombre"] %></strong>
+        </div>
+
+        <% if questions["non_abordees"]["nombre"].positive? %>
+          <div class="stat-line">
+            <span>🔒 Étapes non abordées</span>
+            <strong><%= questions["non_abordees"]["nombre"] %></strong>
+          </div>
+        <% end %>
+
+        <div class="stat-line">
           <span>🚨 Erreurs critiques</span>
           <strong><%= questions["erreurs_critiques"] %></strong>
         </div>
@@ -167,6 +179,28 @@
         <% end %>
 
       </div>
+
+      <h3>Tes étapes</h3>
+      <div class="debrief-steps">
+        <% (report["etapes"] || []).each do |step| %>
+          <div class="step-row step-<%= step["statut"].dasherize %>">
+            <span class="step-icon"><%= { "validee" => "✅", "manquee" => "❌", "non_abordee" => "🔒" }[step["statut"]] %></span>
+            <span class="step-name"><%= step["nom"] %></span>
+          </div>
+        <% end %>
+      </div>
+
+      <% if bonus["liste"].present? %>
+        <h3>Bonus</h3>
+        <div class="debrief-steps">
+          <% bonus["liste"].each do |item| %>
+            <div class="step-row <%= item["obtenu"] ? "step-validee" : "step-non-abordee" %>">
+              <span class="step-icon"><%= item["obtenu"] ? "⚡" : "🔒" %></span>
+              <span class="step-name"><%= item["nom"] %></span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
     <% end %>
 
     <h3>
@@ -180,7 +214,7 @@
 
         <% if advice.any? %>
           <% advice.each do |item| %>
-            <div class="feedback-tip">
+            <div class="feedback-tip <%= "feedback-missed" if item["types"].include?("manquee") %>">
               <strong><%= item["etape"] %></strong>
               <p><%= item["conseil"] %></p>
             </div>
