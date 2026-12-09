@@ -1,22 +1,33 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Sauve Qui Peut" %></title>
+    <title><%= content_for(:title) || "Sauve qui peut - Le jeu pour t'entraîner aux situations d'urgence et réviser tes gestes de premiers secours" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Sauve Qui Peut">
+    <meta name="application-name" content="Sauve Qui Peut - Le jeu pour t'entraîner aux situations d'urgence et réviser tes gestes de premiers secours">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <%# Meta description (SEO) %>
+    <meta name="description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : "Entraîne-toi aux situations d'urgence et révise tes gestes de premiers secours grâce à des scénarios interactifs." %>">
+
+    <%# Open Graph (cartes de partage Facebook, LinkedIn, WhatsApp...) %>
+    <meta property="og:title" content="<%= content_for?(:title) ? yield(:title) : "Sauve qui peut - Le jeu pour t'entraîner aux situations d'urgence et réviser tes gestes de premiers secours" %>">
+    <meta property="og:description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : "Entraîne-toi aux situations d'urgence et révise tes gestes de premiers secours grâce à des scénarios interactifs." %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:image" content="<%= image_url("og_image.png") %>">
+    <meta property="og:site_name" content="Sauve qui peut">
+    <meta property="og:locale" content="fr_FR">
 
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%= favicon_link_tag "logo_mascot.png", type: "image/png" %>
+    <%= favicon_link_tag "logo_mascot.png", rel: "apple-touch-icon", type: "image/png" %>
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>

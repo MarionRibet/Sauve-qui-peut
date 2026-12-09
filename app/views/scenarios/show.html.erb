@@ -1,4 +1,5 @@
-<%# faire un if mode = vocal ou mode = cards pour l'affichage %>
+<% content_for :title, @scenario.name %>
+<% content_for :meta_description, @scenario.description.to_s.truncate(150) %>
 <div>
 
   <div class="scenario-show">
@@ -20,18 +21,17 @@
       <%= @scenario.name %>
     </h1>
 
-    <p class="scenario-description">
-      <%= @scenario.description %>
-    </p>
+    <% if params[:mode] == "cards" %>
+      <p class="scenario-description">
+        <%= @scenario.description %>
+      </p>
+    <% end %>
 
     <% if params[:mode] == "vocal" %>
       <%# Pastilles : nombre d'étapes, durée, micro %>
       <div class="vocal-pills">
         <span class="vocal-pill">
           <%= @scenario.expected_actions.where(kind: "required").count %> étapes
-        </span>
-        <span class="vocal-pill">
-          <%= @scenario.target_duration %> min
         </span>
         <span class="vocal-pill">
           <i class="fa-solid fa-microphone"></i> Micro requis
@@ -41,9 +41,8 @@
       <%# Les 3 règles %>
       <ol class="vocal-rules">
         <li>Parle à voix haute, comme si tu étais sur place.</li>
-        <li>Dis chaque geste que tu fais : l'IA ne voit pas tes mains.</li>
-        <li>Le chrono démarre dès que tu cliques sur « J'interviens ! ».</li>
-      </ol>
+        <li>Dis chaque geste que tu fais : l'IA ne voit pas tes mains. Essaie d'être précis</li>
+        <li>Fais les gestes dans le bon ordre : en vrai, l'ordre peut tout changer. Prends le temps de réfléchir à l'étape suivante.</li>      </ol>
     <% end %>
 
   </div>

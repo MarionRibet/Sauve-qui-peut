@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_135708) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_094311) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -81,6 +81,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_135708) do
     t.integer "target_duration"
     t.text "prompt_voice"
     t.text "prompt_debrief"
+    t.text "prompt_referentiel"
   end
 
   create_table "useranswers", force: :cascade do |t|

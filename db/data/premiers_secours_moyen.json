@@ -335,6 +335,7 @@
       "advice": "Si l'origine est inconnue, laisser la victime sur le dos et maintenir ses voies aériennes libres. La mettre sur le côté si elle vomit, en gardant l'axe tête-cou-tronc.",
       "prompt_voice": "prompt-voice-scenario1.md",
       "prompt_debrief": "prompt-debrief-scenario1.md",
+      "prompt_referentiel": "referentiel-scenario1.md",
       "questions": [
         {
           "label": "Des voitures circulent dans l'allée. Que fais-tu avant de t'occuper de lui ?",

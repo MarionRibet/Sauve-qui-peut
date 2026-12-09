@@ -6,15 +6,36 @@ module BrainSchema
     schema: {
       type: "object",
       additionalProperties: false,
-      required: %w[texte_a_dire analyse bilan],
+      # Ordre voulu : le modèle génère les champs dans cet ordre, il analyse
+      # et décide (analyse, bilan) avant d'écrire ce qui est lu au joueur.
+      required: %w[analyse bilan texte_a_dire],
       properties: {
-        texte_a_dire: { type: "string" },
         analyse: {
           type: "object",
           additionalProperties: false,
-          required: %w[synthese_joueur etapes],
+          required: %w[synthese_joueur etapes piege fin],
           properties: {
             synthese_joueur: { type: "string" },
+            # Oblige le modèle à vérifier le déclencheur du piège à chaque tour
+            piege: {
+              type: "object",
+              additionalProperties: false,
+              required: %w[declencheur_rempli raison],
+              properties: {
+                declencheur_rempli: { type: "boolean" },
+                raison: { type: "string" }
+              }
+            },
+            # Oblige le modèle à vérifier la condition de fin à chaque tour
+            fin: {
+              type: "object",
+              additionalProperties: false,
+              required: %w[atteinte raison],
+              properties: {
+                atteinte: { type: "boolean" },
+                raison: { type: "string" }
+              }
+            },
             etapes: {
               type: "array",
               items: {
@@ -68,7 +89,8 @@ module BrainSchema
             incident: { type: "string", enum: %w[aucun hors_sujet manipulation vraie_urgence detresse arret_demande] },
             fin_partie: { type: "boolean" }
           }
-        }
+        },
+        texte_a_dire: { type: "string" }
       }
     }
   }.freeze
