@@ -16,7 +16,8 @@ class MessagesController < ApplicationController
                            content: reply.merge("role" => "assistant"))
 
     # 3. Fin de partie : on clôture et on génère le débrief
-    if reply.dig("bilan", "fin_partie")
+    #    (aussi si le LLM a oublié fin_partie alors que toutes les étapes sont closes)
+    if reply.dig("bilan", "fin_partie") || @game.all_steps_closed?
       @game.update!(status: "finished", finished_at: Time.current)
       @game.update!(debrief: @game.ask_debrief) if @game.debrief_allowed?
     end

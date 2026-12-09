@@ -46,6 +46,14 @@ class Game < ApplicationRecord
     status == "finished"
   end
 
+  # Filet de sécurité : toutes les étapes obligatoires et le piège sont validés ou manqués
+  def all_steps_closed?
+    closed = validated_positions | missed_positions
+    expected = required_actions.pluck(:position)
+    expected << trap_position if trap_position
+    expected.any? && (expected - closed).empty?
+  end
+
   BRAIN_MODEL = "gpt-4.1-mini"
   PROMPTS_DIR = Rails.root.join("db", "data", "prompts")
   DATA_MARKER = "# DONNÉES INJECTÉES PAR L'APPLICATION"
@@ -111,8 +119,11 @@ class Game < ApplicationRecord
     TEXT
   end
 
+  # Extraits des RTN propres au scénario (db/data/prompts/referentiel-*.md)
   def referentiel_section
-    "## RÉFÉRENTIEL\nNon fourni pour le moment : appuie-toi uniquement sur la fiche."
+    referentiel = scenario.prompt_referentiel.presence ||
+                  "Non fourni pour le moment : appuie-toi uniquement sur la fiche."
+    "## RÉFÉRENTIEL\n#{referentiel}"
   end
 
   # L'ÉTAT envoyé à chaque tour (cumul de tous les bilans)
@@ -123,7 +134,7 @@ class Game < ApplicationRecord
       - Étapes manquées (positions) : #{list_or_none(missed_positions)}
       - Dernière question posée, par position : #{list_or_none(last_questions.map { |position, type| "#{position} → #{type}" }, " ; ")}
       - Erreurs relevées : #{list_or_none(all_errors, " ; ")}
-      - Piège de la partie (position) : #{trap_position || "aucun"}
+      - Piège de la partie (position et nom) : #{trap ? "#{trap.position} (#{trap.name})" : "aucun"}
       - Piège déjà déclenché : #{bilans.any? { |bilan| bilan["piege_declenche"] } ? "oui" : "non"}
       - Hors-sujet : #{bilans.count { |bilan| bilan["incident"] == "hors_sujet" }} / 3
       - Échanges : #{messages.from_user.count}
@@ -139,13 +150,19 @@ class Game < ApplicationRecord
     <<~TEXT
       ## ÉTAT FINAL
       - Fin de partie : #{stopped ? "arret_demande" : "normale"}
-      - Étapes validées (positions) : #{list_or_none(validated_positions)}
-      - Étapes manquées (positions) : #{list_or_none(missed_positions)}
-      - Relances nécessaires, par position : #{list_or_none(relances.map { |position, type| "#{position} → #{type}" }, " ; ")}
-      - Bonus obtenus : #{list_or_none(bonus_positions & validated_positions)} / non obtenus : #{list_or_none(bonus_positions - validated_positions)}
+      - Étapes validées : #{list_or_none(named(validated_positions), " ; ")}
+      - Étapes manquées : #{list_or_none(named(missed_positions), " ; ")}
+      - Relances nécessaires : #{list_or_none(relances.map { |position, type| "#{named([ position ]).first} → #{type}" }, " ; ")}
+      - Bonus obtenus : #{list_or_none(named(bonus_positions & validated_positions), " ; ")} / non obtenus : #{list_or_none(named(bonus_positions - validated_positions), " ; ")}
       - Erreurs relevées (avec détail) : #{list_or_none(all_errors, " ; ")}
-      - Piège joué (position) : #{trap_position || "aucun"}
+      - Piège joué : #{trap ? named([ trap.position ]).first : "aucun"}
     TEXT
+  end
+
+  # [4, 5] => ["4 (Libérer les voies aériennes)", "5 (Rechercher la respiration)"]
+  def named(positions)
+    names = expected_actions.pluck(:position, :name).to_h
+    positions.sort.map { |position| names[position] ? "#{position} (#{names[position]})" : position.to_s }
   end
 
   private
