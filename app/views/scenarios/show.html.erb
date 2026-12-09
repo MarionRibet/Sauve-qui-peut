@@ -1,4 +1,5 @@
-<%# faire un if mode = vocal ou mode = cards pour l'affichage %>
+<% content_for :title, @scenario.name %>
+<% content_for :meta_description, @scenario.description.to_s.truncate(150) %>
 <div>
 
   <div class="scenario-show">
