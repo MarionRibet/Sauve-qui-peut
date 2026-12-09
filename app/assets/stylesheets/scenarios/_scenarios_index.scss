@@ -245,6 +245,7 @@
   height: 200px;
 
   background: white;
+  border: 2px solid transparent;   // réserve la place de la bordure de sélection
   border-radius: 18px;
   overflow: hidden;
   text-decoration: none;
@@ -258,7 +259,7 @@
 }
 
 .scenario-card.selected {
-  border: 2px solid $bleu-petrole;
+  border-color: $bleu-petrole;
   box-shadow: 0 4px 0 $bleu-petrole;
   transform: scale(.97);
 }
