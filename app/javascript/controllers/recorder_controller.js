@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["input", "button"]
+  static targets = ["input", "button", "label"]
 
   async toggle() {
     if (this.recorder?.state === "recording") {
@@ -24,6 +24,8 @@ export default class extends Controller {
       dataTransfer.items.add(file)
       this.inputTarget.files = dataTransfer.files
 
+      this.labelTarget.textContent = "Je réfléchis…"
+      this.buttonTarget.disabled = true
       this.element.requestSubmit()   // on envoie le formulaire, comme un clic sur « Valider »
     }
 
