@@ -47,7 +47,8 @@ data["scenarios"].each do |scenario_data|
   advice: scenario_data["advice"],
   image: scenario_data["image"],
   prompt_voice: read_prompt.call(scenario_data["prompt_voice"]),
-  prompt_debrief: read_prompt.call(scenario_data["prompt_debrief"])
+  prompt_debrief: read_prompt.call(scenario_data["prompt_debrief"]),
+  prompt_referentiel: read_prompt.call(scenario_data["prompt_referentiel"])
 )
 
   puts "Created #{scenario.name}"
