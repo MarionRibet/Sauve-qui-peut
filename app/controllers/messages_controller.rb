@@ -21,7 +21,16 @@ class MessagesController < ApplicationController
       @game.update!(debrief: @game.ask_debrief) if @game.debrief_allowed?
     end
 
-    redirect_to vocal_game_path(@game), status: :see_other
+    respond_to do |format|
+      # Turbo : on remplace seulement le bloc #vocal-state, sans recharger la page
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace("vocal-state",
+                                                  partial: "games/vocal_state",
+                                                  locals: { game: @game })
+      end
+      # Secours si JavaScript est désactivé
+      format.html { redirect_to vocal_game_path(@game), status: :see_other }
+    end
   end
 
   # GET /games/:game_id/messages/:id/speech : renvoie l'audio de la réplique
