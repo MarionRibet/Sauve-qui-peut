@@ -80,9 +80,10 @@
 
 .result-btn-secondary {
   background: white;
-  border: 2px solid $gris-bordure;
+  border: none;
   box-shadow: 0 5px 0 $gris-bordure;
   color: $bleu-petrole;
+  font-weight: 900;
 }
 
 .result-btn-primary {
@@ -91,8 +92,7 @@
   box-shadow: 0 5px 0 $rouge-ombre;
   color: white;
   font-weight: 900;
-
-  &:hover { color: white; }    // sinon Bootstrap change la couleur des liens au survol
+ // &:hover { color: white; } sinon Bootstrap change la couleur des liens au survol
 }
 
 // --- Bouton Cartes, Vocal et Valider ---
