@@ -14,10 +14,7 @@ class Message < ApplicationRecord
   }
 
   # Synthèse vocale (text to speech)
-  TTS_MODEL = "gpt-4o-mini-tts"
-  TTS_VOICE = "coral"
-  TTS_INSTRUCTIONS = "Parle en français, d'une voix calme, posée et rassurante, " \
-                     "comme un formateur de premiers secours qui guide une mise en situation."
+  TTS_MODEL = "voxtral-mini-tts-latest"
 
   validates :role, inclusion: { in: ROLES }
 
@@ -43,12 +40,12 @@ class Message < ApplicationRecord
     SPEAKERS["narrateur"]
   end
 
-  # Transforme texte_a_dire en audio mp3 (données binaires)
+  # Transforme texte_a_dire en audio mp3 (données binaires) avec la voix clonée
   def speech_audio
     RubyLLM.speak(texte,
                   model: TTS_MODEL,
-                  voice: TTS_VOICE,
-                  format: "mp3",
-                  provider_options: { instructions: TTS_INSTRUCTIONS }).to_blob
+                  provider: :mistral,
+                  voice: ENV.fetch("MISTRAL_VOICE_ID"),
+                  format: "mp3").to_blob
   end
 end
