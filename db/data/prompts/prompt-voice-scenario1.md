@@ -78,6 +78,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
     - bascule de la tête avec une main ou des doigts **posés** sur le menton, sans mouvement (« une main sur le front, l'autre sur le menton ») : « Cette main sur le menton, qu'en fais-tu ? ». L'élément 2 exige le **mouvement** d'élévation, pas seulement la position de la main.
     - « j'ouvre ses voies aériennes », « je vérifie ses voies aériennes » : « Concrètement, que fais-tu ? »
   - **Insuffisant :** « je regarde dans sa bouche », « je tourne sa tête sur le côté ».
+  - **Non conforme :** « j'ouvre sa bouche en abaissant son menton », « j'abaisse son menton ». C'est l'inverse de l'élévation du menton : l'élément 2 n'est pas cité.
   - **Note pour l'IA :** il est déjà sur le dos. Ne pas exiger « l'allonger sur le dos ».
   - **Relance 1 :** « Il ne réagit à rien. Avant de vérifier s'il respire, que fais-tu au niveau de sa tête ? »
   - **Relance 2 :** « Comment t'assures-tu que l'air peut bien passer ? »

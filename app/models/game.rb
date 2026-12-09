@@ -54,7 +54,7 @@ class Game < ApplicationRecord
     expected.any? && (expected - closed).empty?
   end
 
-  BRAIN_MODEL = "gpt-4.1-mini"
+  BRAIN_MODEL = "gpt-4.1"
   PROMPTS_DIR = Rails.root.join("db", "data", "prompts")
   DATA_MARKER = "# DONNÉES INJECTÉES PAR L'APPLICATION"
 
@@ -77,8 +77,40 @@ class Game < ApplicationRecord
     chat.ask(last_user_message.texte).parsed
   end
 
-  # Le débrief de fin : renvoie le texte markdown
-  def ask_debrief
+  # Le débrief de fin : un Hash (stocké en JSON) = stats calculées par l'app + conseils du LLM
+  def debrief_report
+    debrief_stats.merge("conseils" => ask_advice)
+  end
+
+  # Les stats de la partie, calculées sans LLM à partir des bilans
+  def debrief_stats
+    required  = required_actions.pluck(:position)
+    validated = required & validated_positions
+    missing   = required - validated
+    asked     = last_questions
+    results   = first_results
+    # Du premier coup : la première évaluation de l'étape était déjà « validée »
+    first_try, after_prompt = validated.partition { |position| first_try?(position, results, asked) }
+    bonus = expected_actions.where(kind: "bonus").pluck(:position)
+
+    {
+      "questions" => {
+        "total" => required.size,
+        "validees" => validated.size,
+        "non_validees" => { "nombre" => missing.size, "etapes" => names_of(missing) },
+        "validees_sans_relance" => { "nombre" => first_try.size, "etapes" => names_of(first_try) },
+        "validees_avec_relance" => { "nombre" => after_prompt.size, "etapes" => names_of(after_prompt) },
+        "erreurs_critiques" => bilans.flat_map { |bilan| bilan["erreurs"] }.count { |error| error["type"] == "critique" }
+      },
+      "piege" => trap_stats,
+      "bonus" => { "obtenus" => names_of(bonus & validated_positions), "total" => bonus.size }
+    }
+  end
+
+  # Les conseils : un appel au LLM, seulement s'il y a des étapes à conseiller
+  def ask_advice
+    return [] if advice_positions.empty?
+
     chat = RubyLLM.chat(model: BRAIN_MODEL)
     chat.with_instructions(debrief_system_prompt)
     chat.with_schema(BrainSchema::DEBRIEF)
@@ -87,7 +119,19 @@ class Game < ApplicationRecord
       "#{message.role == 'user' ? 'Joueur' : 'Formateur'} : #{message.texte}"
     end.join("\n")
 
-    chat.ask("Voici la conversation de la partie :\n\n#{transcript}\n\nRédige le débrief.").parsed["debrief"]
+    advice = chat.ask("Voici la conversation de la partie :\n\n#{transcript}\n\nRédige les conseils.").parsed["conseils"]
+    text_by_position = advice.to_h { |item| [ item["position"], item["conseil"] ] }
+
+    # Le nom de l'étape et le type d'erreur viennent de l'app, pas du LLM
+    advice_positions.map do |position|
+      { "position" => position, "etape" => action_names[position],
+        "types" => errors_by_position[position]&.uniq || [ "manquee" ],
+        "conseil" => text_by_position[position] }
+    end
+  rescue StandardError => error
+    # Si le LLM échoue, on garde quand même les stats
+    Rails.logger.error("Conseils du débrief impossibles : #{error.message}")
+    []
   end
 
   # Le débrief n'est pas généré si la partie s'est arrêtée sur une vraie urgence ou une détresse
@@ -115,7 +159,7 @@ class Game < ApplicationRecord
       #{scenario.description}
 
       ### FICHE
-      #{scenario.prompt_voice}
+      #{voice_sheet}
     TEXT
   end
 
@@ -136,15 +180,12 @@ class Game < ApplicationRecord
       - Erreurs relevées : #{list_or_none(all_errors, " ; ")}
       - Piège de la partie (position et nom) : #{trap ? "#{trap.position} (#{trap.name})" : "aucun"}
       - Piège déjà déclenché : #{bilans.any? { |bilan| bilan["piege_declenche"] } ? "oui" : "non"}
-      - Hors-sujet : #{bilans.count { |bilan| bilan["incident"] == "hors_sujet" }} / 3
       - Échanges : #{messages.from_user.count}
     TEXT
   end
 
   # L'ÉTAT FINAL envoyé pour le débrief
   def final_state_prompt
-    bonus_positions = expected_actions.where(kind: "bonus").pluck(:position)
-    relances = last_questions.reject { |_position, type| type == "orientation" }
     stopped = bilans.any? { |bilan| bilan["incident"] == "arret_demande" }
 
     <<~TEXT
@@ -152,10 +193,8 @@ class Game < ApplicationRecord
       - Fin de partie : #{stopped ? "arret_demande" : "normale"}
       - Étapes validées : #{list_or_none(named(validated_positions), " ; ")}
       - Étapes manquées : #{list_or_none(named(missed_positions), " ; ")}
-      - Relances nécessaires : #{list_or_none(relances.map { |position, type| "#{named([ position ]).first} → #{type}" }, " ; ")}
-      - Bonus obtenus : #{list_or_none(named(bonus_positions & validated_positions), " ; ")} / non obtenus : #{list_or_none(named(bonus_positions - validated_positions), " ; ")}
       - Erreurs relevées (avec détail) : #{list_or_none(all_errors, " ; ")}
-      - Piège joué : #{trap ? named([ trap.position ]).first : "aucun"}
+      - Positions à conseiller : #{list_or_none(named(advice_positions), " ; ")}
     TEXT
   end
 
@@ -166,6 +205,66 @@ class Game < ApplicationRecord
   end
 
   private
+
+  # { 5 => "partiel", 4 => "validee" } : le premier résultat évalué pour chaque étape
+  def first_results
+    messages.from_assistant.chronological.each_with_object({}) do |message, results|
+      Array(message.content.dig("analyse", "etapes")).each do |step|
+        results[step["position"]] ||= step["resultat"]
+      end
+    end
+  end
+
+  # Du premier coup = première évaluation déjà « validée ».
+  # Repli sur l'ancienne règle (type de la dernière question) si le LLM n'a pas évalué l'étape.
+  def first_try?(position, results, asked)
+    return results[position] == "validee" if results[position]
+
+    asked[position].nil? || asked[position] == "orientation"
+  end
+
+  # La fiche sans les pièges qui ne sont pas ceux de la partie : le LLM ne peut plus
+  # confondre leurs déclencheurs. Sans piège tiré, aucun piège n'est montré.
+  def voice_sheet
+    parts = scenario.prompt_voice.split(/^(?=### position : \d+)/)
+    parts.reject do |part|
+      match = part.match(/\A### position : (\d+)/)
+      match && part.include?("**kind :** trap") && match[1].to_i != trap_position
+    end.join
+  end
+
+  # Les étapes à conseiller : obligatoires ou piège manqués, plus toute étape avec une erreur.
+  # Un bonus non obtenu n'est pas une erreur. Si le joueur arrête avant la fin, les étapes
+  # jamais abordées ne sont pas dans missed_positions : elles ne reçoivent donc pas de conseil.
+  def advice_positions
+    adviceable = required_actions.pluck(:position) | [ trap_position ].compact
+    missed = (missed_positions & adviceable) - validated_positions
+    (missed | errors_by_position.keys).sort
+  end
+
+  # { 4 => ["critique", "ordre"] }
+  def errors_by_position
+    bilans.flat_map { |bilan| bilan["erreurs"] }
+          .group_by { |error| error["position"] }
+          .transform_values { |errors| errors.map { |error| error["type"] } }
+  end
+
+  def trap_stats
+    return nil unless trap
+
+    { "nom" => trap.name, "description" => trap.description,
+      "declenche" => bilans.any? { |bilan| bilan["piege_declenche"] },
+      "valide" => validated_positions.include?(trap.position) }
+  end
+
+  # { 4 => "Libérer les voies aériennes" }
+  def action_names
+    @action_names ||= expected_actions.pluck(:position, :name).to_h
+  end
+
+  def names_of(positions)
+    positions.sort.map { |position| action_names[position] || position.to_s }
+  end
 
   # { 2 => "relance_1", 4 => "orientation" } : la dernière question posée pour chaque position
   def last_questions

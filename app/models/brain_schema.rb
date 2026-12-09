@@ -100,8 +100,22 @@ module BrainSchema
     schema: {
       type: "object",
       additionalProperties: false,
-      required: %w[debrief],
-      properties: { debrief: { type: "string" } }
+      required: %w[conseils],
+      properties: {
+        # Un conseil par étape en erreur (les stats, elles, sont calculées par l'application)
+        conseils: {
+          type: "array",
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: %w[position conseil],
+            properties: {
+              position: { type: "integer" },
+              conseil: { type: "string" }
+            }
+          }
+        }
+      }
     }
   }.freeze
 end
