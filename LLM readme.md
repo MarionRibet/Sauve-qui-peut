@@ -14,16 +14,6 @@
 4. L'app enregistre, recalcule l'état, vérifie la fin, puis Turbo met à jour l'écran et Mistral lit la réponse.
 
 ## 3. Ce que reçoit le LLM
-
-
-
-
-
-
-
-
-
-
 | Bloc | Fichier | Rôle |
 |---|---|---|
 | Prompt master | `prompt-master-voice.md` | Les règles, communes à tous les scénarios (relu à chaque tour) |
