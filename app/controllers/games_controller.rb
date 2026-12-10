@@ -1,21 +1,16 @@
 class GamesController < ApplicationController
   # GET /games/:id : page de résultats.
   # Deux modes de jeu, deux affichages (voir la vue show.html.erb) :
-  #   - cards : le score est calculé ici (2 points par bonne réponse) ;
+  #   - cards : la note est ramenée sur 20, quel que soit le nombre de questions du scénario ;
   #   - vocal : la vue lit le débrief JSON déjà stocké dans `game.debrief` (voir Game#debrief_report).
   def show
     @game = current_user.games.find(params[:id])
     @scenario = @game.scenario
     @useranswers = @game.useranswers
-    @score = 0
-    @useranswers.each do |useranswer|
-      answer = useranswer.answer
-      if answer.kind == true
-        @score += 2
-      else
-        @score
-      end
-    end
+    @total_questions = @scenario.questions.count
+    @good_answers = @useranswers.joins(:answer).where(answers: { kind: true }).count
+    # Règle de trois : bonnes réponses / nombre de questions, ramené sur 20
+    @score = @total_questions.zero? ? 0 : (@good_answers * 20.0 / @total_questions).round
   end
 
   # POST /scenarios/:scenario_id/games : démarre une partie.
