@@ -11,7 +11,7 @@ let unlocked = false
 // et alterne entre le texte (pendant que ça parle) et les étapes (au tour de l'utilisateur)
 export default class extends Controller {
   static values = { url: String }
-  static targets = ["reply", "steps", "label", "icon"]
+  static targets = ["reply", "steps", "label", "icon", "avatar"]
 
   // Appelé automatiquement quand l'élément apparaît dans la page
   connect() {
@@ -49,6 +49,12 @@ export default class extends Controller {
   stop() {
     if (this.isPlaying()) audio.pause()
     this.unlock()
+    this.setAvatar("listening")
+  }
+
+  // Change l'état de l'avatar : le CSS affiche l'image qui correspond
+  setAvatar(state) {
+    if (this.hasAvatarTarget) this.avatarTarget.dataset.state = state
   }
 
   // Joue un son silencieux pendant le tap : Safari autorisera ensuite ce lecteur à jouer seul
@@ -83,12 +89,14 @@ export default class extends Controller {
     if (this.hasReplyTarget) this.replyTarget.hidden = false
     if (this.hasStepsTarget) this.stepsTarget.hidden = true
     this.updateButton("Arrêter", "fa-stop")
+    this.setAvatar("talking")
   }
 
   showSteps() {
     if (this.hasReplyTarget) this.replyTarget.hidden = true
     if (this.hasStepsTarget) this.stepsTarget.hidden = false
     this.updateButton("Réécouter", "fa-volume-high")
+    this.setAvatar("idle")
   }
 
   // Change le texte et l'icône du bouton selon l'état
