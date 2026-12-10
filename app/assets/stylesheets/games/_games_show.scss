@@ -204,17 +204,6 @@
   color: $bleu-petrole;
 }
 
-.mode-pill {
-  background: $bleu-petrole;
-  color: white;
-
-  padding: 6px 14px;
-
-  border-radius: 999px;
-
-  font-size: 12px;
-  font-weight: 800;
-}
 
 .vocal-result-title {
   text-align: center;
@@ -232,6 +221,19 @@
 .vocal-result-title p {
   color: rgba(38, 70, 83, .7);
   font-weight: 600;
+}
+
+.mode-pill {
+  background: $bleu-petrole;
+  color: white;
+
+  padding: 6px 14px;
+ 
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .vocal-stats-card {
@@ -274,8 +276,6 @@
   margin-bottom: 14px;
 }
 
-.feedback-good,
-.feedback-bad,
 .feedback-tip {
   background: white;
 
@@ -325,47 +325,4 @@
   gap: 12px;
 
   margin-top: 32px;
-}
-
-.secondary-btn,
-.primary-btn {
-  flex: 1;
-
-  height: 58px;
-
-  border-radius: 18px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  text-decoration: none;
-
-  font-weight: 900;
-
-  transition: transform .15s ease;
-}
-
-.secondary-btn:active,
-.primary-btn:active {
-  transform: scale(.97);
-}
-
-.secondary-btn {
-  background: white;
-  color: $bleu-petrole;
-
-  box-shadow: 0 3px 10px rgba(38,70,83,.05);
-}
-
-.primary-btn {
-  background: $rouge-doux;
-  color: white;
-
-  box-shadow: 0 3px 10px rgba(231,111,81,.25);
-}
-
-.secondary-btn i,
-.primary-btn i {
-  margin: 0 6px;
 }
