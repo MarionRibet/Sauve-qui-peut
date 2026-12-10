@@ -3,18 +3,18 @@
   height: 88px;
   border-radius: 50%;
   border: none;
-  background: $bleu-petrole;
+  background: $rouge-doux;
   color: white;
   font-size: 34px;
-  box-shadow: 0 6px 0 $bleu-ombre;
+  box-shadow: 0 6px 0 $rouge-fonce;
   transition: transform .12s ease;
 
   &:active   { transform: translateY(3px); }
   &:disabled { opacity: .4; }
 
   &.is-recording {
-    background: $rouge-doux;
-    box-shadow: 0 6px 0 $rouge-ombre;
+    background: $bleu-petrole;
+    box-shadow: 0 6px 0 $bleu-ombre;
     animation: mic-pulse 1.2s ease-in-out infinite;
   }
 }
@@ -22,5 +22,3 @@
 @keyframes mic-pulse {
   50% { transform: scale(1.08); }
 }
-
-
