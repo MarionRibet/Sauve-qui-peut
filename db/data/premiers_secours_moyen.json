@@ -449,7 +449,7 @@
         { "position": 8, "name": "Guider les secours", "kind": "bonus", "description": "Envoyer quelqu'un accueillir les secours à l'entrée du parking." },
         { "position": 9, "name": "Le protéger du froid", "kind": "required", "description": "Le couvrir ou l'isoler du sol." },
         { "position": 10, "name": "Surveiller la respiration", "kind": "required", "description": "Surveiller sa respiration en permanence jusqu'à l'arrivée des secours." },
-        { "position": 11, "name": "Lui parler", "kind": "bonus", "description": "Lui parler pour le rassurer." },
+        { "position": 11, "name": "Parler à la victime", "kind": "bonus", "description": "Lui parler pour le rassurer, même inconscient." },
         { "position": 12, "name": "Il vomit", "kind": "trap", "description": "Le tourner sur le côté en gardant la tête, le cou et le tronc alignés." },
         { "position": 13, "name": "Les secours demandent une PLS", "kind": "trap", "description": "Appliquer la consigne et le mettre en position latérale de sécurité." },
         { "position": 14, "name": "Sa respiration devient anormale", "kind": "trap", "description": "Reconnaître l'arrêt cardiaque, masser et prévenir les secours." }

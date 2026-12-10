@@ -308,6 +308,15 @@
 .step-manquee     { color: $rouge-nuit; border-left: 5px solid $rouge-doux; background: $peche; }
 .step-non-abordee { color: $gris-texte; border-left: 5px solid $gris-bordure; background: $gris-piste; }
 
+// Description d'un bonus, sous son nom : explique ce qu'il fallait dire pour l'obtenir
+.step-description {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: .85;            // un peu plus discret que le nom, en gardant la couleur de la ligne
+}
+
 .feedback-missed { border-left: 5px solid $rouge-doux; }
 
 .vocal-debrief {

@@ -2,6 +2,7 @@
   scenario        = game.scenario
   required        = game.required_actions.to_a
   found_positions = game.validated_positions
+  missed_positions = game.missed_positions        # étapes ratées pendant la partie
   found_count     = required.count { |action| found_positions.include?(action.position) }
   reply           = game.last_reply
   speaker         = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
@@ -27,7 +28,8 @@
        aria-valuemin="0" aria-valuemax="<%= required.size %>" aria-valuenow="<%= found_count %>">
     <% required.each do |action| %>
       <% found = found_positions.include?(action.position) %>
-      <%= tag.span class: class_names("vocal-seg", "is-found": found, "is-missed": game.finished? && !found) %>
+      <% missed = missed_positions.include?(action.position) || (game.finished? && !found) %>
+      <%= tag.span class: class_names("vocal-seg", "is-found": found, "is-missed": missed) %>
     <% end %>
   </div>
 
@@ -70,8 +72,10 @@
     <ul>
       <% required.each_with_index do |action, index| %>
         <% found  = found_positions.include?(action.position) %>
-        <% missed = game.finished? && !found %>
-        <% locked = !found && !missed %>
+        <%# Rouge dès qu'elle est ratée ; en fin de partie, toute étape non trouvée compte comme ratée %>
+        <% missed = missed_positions.include?(action.position) || (game.finished? && !found) %>
+        <%# Floue tant que la partie continue et qu'elle n'est pas trouvée (ratée ou pas encore abordée) %>
+        <% locked = !found && !game.finished? %>
         <li class="<%= class_names("vocal-step", "is-found": found, "is-missed": missed) %>">
           <span class="vocal-step-icon" aria-hidden="true">
             <i class="fa-solid <%= found ? "fa-check" : (missed ? "fa-xmark" : "fa-lock") %>"></i>
@@ -79,8 +83,7 @@
 
           <% if locked %>
             <%# Faux texte flouté : le vrai nom n'est pas dans la page, impossible de tricher %>
-            <span class="visually-hidden">Étape <%= index + 1 %> à trouver</span>
-            <span class="vocal-step-body is-blurred" aria-hidden="true">
+              <span class="visually-hidden">Étape <%= index + 1 %> <%= missed ? "ratée" : "à trouver" %></span>            <span class="vocal-step-body is-blurred" aria-hidden="true">
               <span class="vocal-step-name">Étape à retrouver</span>
               <span class="vocal-step-description">Cette étape reste cachée pour le moment.</span>
             </span>
