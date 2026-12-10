@@ -1,6 +1,6 @@
 <% if @game.mode == "cards" %>
   <%
-    good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
+    good_answers  = @good_answers
     wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }
     ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
 
@@ -51,9 +51,9 @@
         <% end %>
       </h1>
       <% if good_answers == 1 %>
-        <p class="result-subtitle"><%= good_answers %> bonne réponse sur 10</p>
+        <p class="result-subtitle"><%= good_answers %> bonne réponse sur <%= @total_questions %></p>
       <% else %>
-        <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+        <p class="result-subtitle"><%= good_answers %> bonnes réponses sur <%= @total_questions %></p>
       <% end %>
     </section>
 
@@ -119,7 +119,7 @@
           <span class="result-ring-score"><%= 18 %></span>
           <span class="result-ring-total">/ 20</span>
         </div>
-        
+
       </div>
     </section>
 
