@@ -140,6 +140,15 @@
 
     i { color: $vertsauge; }
   }
+
+  &.is-missed {
+    border: 2px solid $rouge-doux;   // étape manquée : rouge
+    background: $peche;
+    color: $rouge-nuit;
+    font-weight: 700;
+
+    i { color: $rouge-doux; }
+  }
 }
 
 /* --- Micro --- */

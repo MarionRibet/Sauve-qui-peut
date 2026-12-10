@@ -116,56 +116,122 @@
 
     </div>
 
-    <div class="vocal-stats-card">
+    <%# Le débrief est un Hash (nouveau format JSON) ; les anciennes parties ont encore un texte %>
+    <% report = @game.debrief if @game.debrief.is_a?(Hash) %>
 
-      <div class="stat-line">
-        <span>✅ Étapes retrouvées</span>
-        <strong>4/4</strong>
+    <% if report %>
+      <% questions = report["questions"] %>
+      <% trap      = report["piege"] %>
+      <% bonus     = report["bonus"] %>
+
+      <div class="vocal-stats-card">
+
+        <div class="stat-line">
+          <span>✅ Étapes retrouvées</span>
+          <strong><%= questions["validees"] %>/<%= questions["total"] %></strong>
+        </div>
+
+        <div class="stat-line">
+          <span>🎯 Du premier coup</span>
+          <strong><%= questions["validees_sans_relance"]["nombre"] %></strong>
+        </div>
+
+        <div class="stat-line">
+          <span>🔁 Après relance</span>
+          <strong><%= questions["validees_avec_relance"]["nombre"] %></strong>
+        </div>
+
+        <div class="stat-line">
+          <span>❌ Étapes manquées</span>
+          <strong><%= questions["manquees"]["nombre"] %></strong>
+        </div>
+
+        <% if questions["non_abordees"]["nombre"].positive? %>
+          <div class="stat-line">
+            <span>🔒 Étapes non abordées</span>
+            <strong><%= questions["non_abordees"]["nombre"] %></strong>
+          </div>
+        <% end %>
+
+        <div class="stat-line">
+          <span>🚨 Erreurs critiques</span>
+          <strong><%= questions["erreurs_critiques"] %></strong>
+        </div>
+
+        <div class="stat-line">
+          <span>⚡ Bonus</span>
+          <strong><%= bonus["obtenus"].size %>/<%= bonus["total"] %></strong>
+        </div>
+
+        <% if trap %>
+          <div class="stat-line">
+            <span>⚠️ Piège : <%= trap["nom"] %></span>
+            <strong>
+              <% if trap["valide"] %>
+                Réussi
+              <% elsif trap["declenche"] %>
+                Manqué
+              <% else %>
+                Non joué
+              <% end %>
+            </strong>
+          </div>
+        <% end %>
+
       </div>
 
-      <div class="stat-line">
-        <span>⚡ Bonus</span>
-        <strong>1/2</strong>
+      <h3>Tes étapes</h3>
+      <div class="debrief-steps">
+        <% (report["etapes"] || []).each do |step| %>
+          <div class="step-row step-<%= step["statut"].dasherize %>">
+            <span class="step-icon"><%= { "validee" => "✅", "manquee" => "❌", "non_abordee" => "🔒" }[step["statut"]] %></span>
+            <span class="step-name"><%= step["nom"] %></span>
+          </div>
+        <% end %>
       </div>
 
-      <div class="stat-line">
-        <span>⚠️ Pièges</span>
-        <strong>1</strong>
-      </div>
-
-    </div>
+      <% if bonus["liste"].present? %>
+        <h3>Bonus</h3>
+        <div class="debrief-steps">
+          <% bonus["liste"].each do |item| %>
+            <div class="step-row <%= item["obtenu"] ? "step-validee" : "step-non-abordee" %>">
+              <span class="step-icon"><%= item["obtenu"] ? "⚡" : "🔒" %></span>
+              <span class="step-name"><%= item["nom"] %></span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
 
     <h3>
       Ton débrief
     </h3>
 
-    <% if @game.debrief.present? %>
+    <div class="vocal-debrief">
 
-      <div class="vocal-debrief">
+      <% if report %>
+        <% advice = report["conseils"].select { |item| item["conseil"].present? } %>
 
+        <% if advice.any? %>
+          <% advice.each do |item| %>
+            <div class="feedback-tip <%= "feedback-missed" if item["types"].include?("manquee") %>">
+              <strong><%= item["etape"] %></strong>
+              <p><%= item["conseil"] %></p>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="feedback-good">
+            ✅ Aucune erreur à corriger, bravo !
+          </div>
+        <% end %>
+
+      <% elsif @game.debrief.present? %>
         <%= simple_format(@game.debrief) %>
+      <% else %>
+        <p>Pas de débrief pour cette partie.</p>
+      <% end %>
 
-      </div>
-
-    <% else %>
-
-      <div class="vocal-debrief">
-
-        <div class="feedback-good">
-          ✅ Bons points
-        </div>
-
-        <div class="feedback-bad">
-          ❌ Mauvais points
-        </div>
-
-        <div class="feedback-tip">
-          💡 Conseils
-        </div>
-
-      </div>
-
-    <% end %>
+    </div>
 
     <div class="vocal-actions">
 

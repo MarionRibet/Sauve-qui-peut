@@ -3,6 +3,7 @@
   required        = game.required_actions.to_a
   found_positions = game.validated_positions
   found_count     = required.count { |action| found_positions.include?(action.position) }
+  missed_positions = game.missed_positions
   reply           = game.last_reply
   speaker         = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
 %>
@@ -22,7 +23,7 @@
     <div class="quiz-progress" role="progressbar" aria-label="Étapes trouvées"
          aria-valuemin="0" aria-valuemax="<%= required.size %>" aria-valuenow="<%= found_count %>">
       <% required.each do |action| %>
-        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_positions.include?(action.position)) %>
+        <%= tag.span class: class_names("quiz-progress-seg", "is-correct": found_positions.include?(action.position), "is-missed": missed_positions.include?(action.position)) %>
       <% end %>
     </div>
     <!--
