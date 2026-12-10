@@ -189,11 +189,19 @@
           <h3>Bonus</h3>
           <strong><%= bonus["obtenus"].size %>/<%= bonus["total"] %></strong>
         </div>
+        <%# Description de chaque bonus (le debrief enregistré ne garde que le nom) %>
+        <% bonus_descriptions = @scenario.expected_actions.where(kind: "bonus").pluck(:name, :description).to_h %>
+
         <div class="debrief-steps">
           <% bonus["liste"].each do |item| %>
             <div class="step-row <%= item["obtenu"] ? "step-validee" : "step-non-abordee" %>">
               <span class="step-icon"><%= item["obtenu"] ? "⚡" : "🔒" %></span>
-              <span class="step-name"><%= item["nom"] %></span>
+              <div>
+                <span class="step-name"><%= item["nom"] %></span>
+                <% if bonus_descriptions[item["nom"]].present? %>
+                  <p class="step-description"><%= bonus_descriptions[item["nom"]] %></p>
+                <% end %>
+              </div>
             </div>
           <% end %>
         </div>
@@ -210,18 +218,12 @@
       <%# Rejouer = créer une NOUVELLE partie vocale sur le même scénario %>
       <%= button_to scenario_games_path(@scenario), method: :post,
                     params: { mode: "vocal" },
-                    class: "result-btn result-btn-secondary",
+                    class: "result-btn result-btn-primary",
                     form_class: "result-action-form" do %>
         <i class="fa-solid fa-rotate-right"></i>
         Rejouer
       <% end %>
 
-      <%= link_to root_path, class: "result-btn result-btn-primary" do %>
-        Mes scénarios
-        <i class="fa-solid fa-arrow-right"></i>
-      <% end %>
     </div>
   </div>
-
-
 <% end %>
