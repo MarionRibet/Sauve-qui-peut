@@ -16,7 +16,7 @@
 
   <%# En-tête : retour + nom du scénario %>
   <header class="vocal-header">
-    <%= link_to scenario_path(scenario, mode: "vocal"), class: "vocal-back",
+    <%= link_to scenario_path(scenario, mode: "vocal"), class: "exit-button",
                 aria: { label: "Quitter la partie" } do %>
       <i class="fa-solid fa-chevron-left"></i>
     <% end %>
