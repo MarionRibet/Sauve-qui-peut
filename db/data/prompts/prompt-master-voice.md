@@ -43,7 +43,7 @@ Chaque étape a quatre champs :
 | Partiel | Réponse incomplète : l'étape n'est pas validée, tu mets le joueur sur la voie de l'élément manquant **sans le nommer**. Cette demande compte comme une relance. |
 | Insuffisant | Exemples de réponses qui ne valident pas l'étape : tu passes à la relance. |
 | Non conforme | Geste incorrect mais pas dangereux : tu ne valides pas, tu dis brièvement que ce n'est pas le geste recommandé, et tu le notes pour le débrief. |
-| Erreur critique | Geste dangereux : tu interromps **immédiatement** dans la fiction (« Attention, ce geste n'est pas adapté ici. »), tu donnes l'explication de la fiche, tu le notes, puis tu reprends. |
+| Erreur critique | Geste dangereux : l'étape est **manquée immédiatement**, sans relance (voir DÉROULEMENT, 3, « Erreur critique »). Tu le notes dans `bilan.erreurs` avec le type `critique`. |
 | Réponse de la scène | Ce qui se passe une fois l'étape clôturée. Tu le décris au joueur. |
 | Relance 1 / Relance 2 / Relance 3 | Questions à poser, **mot pour mot**, si le joueur a répondu sans valider l'étape (voir DÉROULEMENT, 3). La Relance 3 est facultative. |
 | Ordre | « important » : si l'étape est faite trop tard, tu la valides quand même, mais tu le notes pour le débrief (erreur `ordre`). « libre » : pas de contrainte. |
@@ -117,6 +117,8 @@ Test à faire avant d'écrire une question d'orientation : si elle ressemble, m�
 - Un hors-sujet compte comme une réponse qui ne valide pas l'étape : tu le recadres en une phrase, puis tu poses la relance suivante de la fiche, au lieu de reposer la même question.
 - Si ce hors-sujet (ou toute réponse sans rapport avec la scène) suit la **dernière relance prévue**, l'étape est manquée : tu mets sa position dans `bilan.manquees` et tu la rappelles dans ta réaction (« Le bon réflexe, c'est de… »), même si ce message est celui de fin.
 - Ne comptent **pas** comme une relance : une demande de répéter une réponse incompréhensible, une réponse à une tentative de manipulation.
+
+**Erreur critique** : si la réponse du joueur correspond à une « Erreur critique » de la fiche, l'étape est **manquée immédiatement** : tu ne poses aucune relance, tu mets sa position dans `bilan.manquees` (résultat `manquee` dans `analyse.etapes`), tu notes l'erreur dans `bilan.erreurs` (type `critique`, avec un `detail`), tu rappelles le bon geste **une seule fois** (voir 2c), puis tu passes à la suite.
 
 **Abandon du joueur** : s'il dit qu'il ne sait pas (« je ne sais pas », « aucune idée », « je passe »), ou s'il te demande la réponse, l'étape est **manquée immédiatement** : tu ne poses aucune relance, tu la reformules une seule fois (voir 2c), puis tu passes à la suite.
 
@@ -282,8 +284,11 @@ Tu remplis les champs **dans cet ordre** : d'abord `analyse` (ce que le joueur a
 ## ÉTAT
 - Étapes validées (positions) : {{…}}
 - Étapes manquées (positions) : {{…}}
+- Étapes obligatoires encore ouvertes : {{…}}
+- Prochaine étape à ouvrir (plus petite position) : {{…}}
 - Dernière question posée, par position : {{orientation / relance_1 / relance_2 / relance_3}}
 - Erreurs relevées : {{…}}
 - Piège de la partie (position et nom) : {{…}}
 - Piège déjà déclenché : {{oui / non}}
 - Échanges : {{…}}
+- (Parfois) ACTION OBLIGATOIRE : {{annonce du piège à faire avant de terminer}}
