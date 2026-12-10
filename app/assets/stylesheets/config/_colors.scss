@@ -1,25 +1,53 @@
+// // Define variables for your color scheme
+
+// // For example:
+// $vertsauge: #7FB685;
+// $menthe-clair: #cfe4cb;
+// $rouge-doux: #E76F51;
+// $bleu-petrole: #264653;
+// $creme: #FAF9F6;
+
+
+// // Couleurs de la page résultats (maquette Quête douce)
+// $gris-texte: #5B737B;     // textes secondaires, croix de fermeture
+// $gris-doux: #4F6770;      // sous-titre "X bonnes réponses"
+// $gris-bordure: #E3EAE5;   // bordures et ombres des cartes et boutons blancs
+// $gris-piste: #EEF2EF;     // fond de l'anneau de score
+// $peche: #FCE6DF;          // fond des encarts "point à revoir"
+// $rouge-fonce: #C4553B;    // icône feuille dans l'encart
+// $brun-texte: #5A2A1C;     // texte dans l'encart pêche
+// $rouge-ombre: #B9533A;    // ombre "3D" du bouton principal
+
+// // Couleurs de la page questionnaire (maquette Quête douce)
+// $bleu-ombre: #15303A;     // ombre "3D" du bouton Valider
+// $menthe-pale: #F3F9F4;    // fond d'une réponse sélectionnée
+// $sable: #f6efd9; // box shadow carte question
+
+// // Couleurs des blocs de correction (maquette Quête douce)
+// $vert-fonce: #2F6B36;     // badge et bouton du bloc "Excellent"
+// $vert-nuit: #1F4A2C;      // texte vert et ombre du bouton vert
+// $rouge-nuit: #8A2E17;     // texte rouge et ombre du bouton rouge
+
+
 // Define variables for your color scheme
 
 // For example:
-$vertsauge: #7FB685;
-// $lavender-purple: #a06cd5ff;
-$menthe-clair: #cfe4cb;
-// $deep-space-blue: #102b3fff;
-// $evergreen: #062726ff;
-$rouge-doux: #E76F51;
-$bleu-petrole: #264653;
-$creme: #FAF9F6;
+$vertsauge:    #5E9A3C;  // vert feuille, qui tire vers le jaune (plus chaud que le sauge)
+$menthe-clair: #D6E8A8;  // vert anis, plus soutenu que la menthe pour rester visible
+$rouge-doux:   #ff5500;  // corail orangé, plus vif
+$bleu-petrole: #3B2A22;  // brun expresso à la place du bleu : boutons et titres chauds
+$creme:        #FFF4E2;  // crème plus doré
 
 
 // Couleurs de la page résultats (maquette Quête douce)
-$gris-texte: #5B737B;     // textes secondaires, croix de fermeture
-$gris-doux: #4F6770;      // sous-titre "X bonnes réponses"
-$gris-bordure: #E3EAE5;   // bordures et ombres des cartes et boutons blancs
+$gris-texte:   #6E5646;  // taupe, textes secondaires, croix de fermeture
+$gris-doux:    #5E4738;  // sous-titre "X bonnes réponses"
+$gris-bordure: #EBD9C0;  // bordures beige sable   // bordures et ombres des cartes et boutons blancs
 $gris-piste: #EEF2EF;     // fond de l'anneau de score
-$peche: #FCE6DF;          // fond des encarts "point à revoir"
-$rouge-fonce: #C4553B;    // icône feuille dans l'encart
+$peche: #F9D5C2;          // fond des encarts "point à revoir"
+$rouge-fonce: #B8321A;    // rouge brique profond : bouton "à revoir", ombre du micro
 $brun-texte: #5A2A1C;     // texte dans l'encart pêche
-$rouge-ombre: #B9533A;    // ombre "3D" du bouton principal
+$rouge-ombre: #8A2410;    // ombre "3D" du bouton principal, bien plus sombre que le bouton
 
 // Couleurs de la page questionnaire (maquette Quête douce)
 $bleu-ombre: #15303A;     // ombre "3D" du bouton Valider
@@ -29,4 +57,4 @@ $sable: #f6efd9; // box shadow carte question
 // Couleurs des blocs de correction (maquette Quête douce)
 $vert-fonce: #2F6B36;     // badge et bouton du bloc "Excellent"
 $vert-nuit: #1F4A2C;      // texte vert et ombre du bouton vert
-$rouge-nuit: #8A2E17;     // texte rouge et ombre du bouton rouge
+$rouge-nuit:  #5E1A0C;    // texte rouge et ombre du bouton rouge
