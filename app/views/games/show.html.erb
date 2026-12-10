@@ -333,8 +333,10 @@
                       <%= item["nom"] %>
                     </div>
 
-                    <div class="bonus-state">
-                      Débloqué
+                    <div class="bonus-state">                    
+                  <% if bonus_descriptions[item["nom"]].present? %>
+                  <p class="step-description"><%= bonus_descriptions[item["nom"]] %></p>
+                <% end %>
                     </div>
                   </div>
 
@@ -371,34 +373,26 @@
               </div>
 
             <% end %>
-
-          <% end %>
-
-        </div>
       <% end %>
 
     <% end %>
 
     <div class="vocal-actions">
-
-      <%= link_to vocal_game_path(@game),
-        class: "result-btn result-btn-secondary" do %>
-
-        <i class="fa-solid fa-rotate-left"></i>
-        Rejouer
-
+      <%# Retour au debrief : la page vocale d'une partie terminée affiche toutes les étapes %>
+      <%= link_to vocal_game_path(@game), class: "result-btn result-btn-secondary" do %>
+        <i class="fa-solid fa-list-check"></i>
+        Revoir les étapes
       <% end %>
 
-      <%= link_to root_path,
-        class: "result-btn result-btn-primary" do %>
-
-        Mes scénarios
-
-        <i class="fa-solid fa-arrow-right"></i>
-
+      <%# Rejouer = créer une NOUVELLE partie vocale sur le même scénario %>
+      <%= button_to scenario_games_path(@scenario), method: :post,
+                    params: { mode: "vocal" },
+                    class: "result-btn result-btn-primary",
+                    form_class: "result-action-form" do %>
+        <i class="fa-solid fa-rotate-right"></i>
+        Rejouer
       <% end %>
 
     </div>
   </div>
-
 <% end %>
