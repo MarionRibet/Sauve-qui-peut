@@ -460,106 +460,46 @@
       "name": "Éclat de verre dans le bras",
       "description": "En faisant la vaisselle, ton colocataire d'environ 28 ans serre trop fort un verre qui éclate dans sa main. Un éclat de verre d'environ deux centimètres reste planté dans son avant-bras. La plaie saigne un peu autour de l'éclat, sans couler abondamment. Il est debout devant l'évier et veut retirer le morceau de verre.",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380961/scene5.gif",
-      "advice": "Ne jamais retirer un corps étranger planté. Adapter la position à la plaie, alerter, et poser un garrot si la compression d'un membre est impossible.",
+      "advice": "Ne jamais retirer un corps étranger planté. Allonger la victime, alerter les secours, et poser un garrot si la compression d'un membre est impossible.",
       "questions": [
         {
-          "label": "Comment qualifies-tu cette plaie ?",
-          "explanation": "Une plaie est grave notamment en raison de son mécanisme pénétrant (objet tranchant ou perforant). Un éclat de verre planté en fait partie.",
-          "answers": [
-            { "label": "Une plaie simple, car elle saigne peu", "kind": false },
-            { "label": "Une plaie grave, car un corps étranger est planté dans la peau", "kind": true },
-            { "label": "Une plaie simple, car l'éclat est petit", "kind": false },
-            { "label": "Une plaie grave seulement si elle s'infecte", "kind": false }
-          ]
-        },
-        {
           "label": "Il veut retirer l'éclat lui-même. Que lui dis-tu ?",
-          "explanation": "On ne retire jamais un corps étranger pénétrant (couteau, morceau de verre, etc.), car cela risque d'aggraver la plaie.",
+          "explanation": "Un objet planté dans la peau rend la plaie grave, même si elle saigne peu. On ne retire jamais un corps étranger pénétrant (couteau, morceau de verre, etc.), car cela risque d'aggraver la plaie.",
           "answers": [
-            { "label": "De ne surtout pas le retirer", "kind": true },
-            { "label": "De le retirer doucement en tirant dans l'axe", "kind": false },
+            { "label": "De le retirer doucement, la plaie saigne peu donc elle est simple", "kind": false },
+            { "label": "De ne surtout pas le retirer, c'est une plaie grave", "kind": true },
             { "label": "De le retirer avec une pince désinfectée", "kind": false },
             { "label": "De le retirer sous l'eau pour éviter l'infection", "kind": false }
           ]
         },
         {
           "label": "Dans quelle position l'installes-tu ?",
-          "explanation": "Face à une plaie grave qui ne touche ni le thorax, ni l'abdomen, ni l'œil, on installe la victime allongée. La position allongée permet de prévenir les détresses.",
+          "explanation": "Face à une plaie grave qui ne touche ni le thorax, ni l'abdomen, ni l'œil, on installe la victime allongée confortablement. La position allongée permet de prévenir les détresses.",
           "answers": [
+            { "label": "Debout, le bras levé", "kind": false },
             { "label": "Assis, la plaie laissée à l'air libre", "kind": false },
-            { "label": "Allongé, jambes fléchies", "kind": false },
             { "label": "Allongé, confortablement", "kind": true },
-            { "label": "Debout, le bras levé", "kind": false }
+            { "label": "Allongé, jambes fléchies", "kind": false }
           ]
         },
         {
-          "label": "Si l'éclat s'était planté dans le ventre, quelle position aurais-tu choisie ?",
-          "explanation": "En présence d'une plaie de l'abdomen, la victime est allongée, jambes fléchies. Le relâchement des muscles du ventre diminue la douleur.",
-          "answers": [
-            { "label": "Assis, penché en avant", "kind": false },
-            { "label": "Allongé, jambes tendues", "kind": false },
-            { "label": "En position latérale de sécurité", "kind": false },
-            { "label": "Allongé, jambes fléchies", "kind": true }
-          ]
-        },
-        {
-          "label": "Et s'il s'était planté dans la poitrine ?",
-          "explanation": "En présence d'une plaie au thorax, la victime est installée assise, ce qui facilite la respiration, et la plaie est laissée à l'air libre.",
-          "answers": [
-            { "label": "Assis, en laissant la plaie à l'air libre", "kind": true },
-            { "label": "Allongé à plat dos, la plaie recouverte", "kind": false },
-            { "label": "Allongé, jambes fléchies", "kind": false },
-            { "label": "Debout, appuyé contre un mur", "kind": false }
-          ]
-        },
-        {
-          "label": "Et si un éclat avait touché son œil ?",
-          "explanation": "En présence d'une plaie à l'œil, la victime est allongée, les yeux fermés, et on lui demande de ne pas bouger la tête, si possible en la maintenant à deux mains.",
-          "answers": [
-            { "label": "Assis, en rinçant l'œil à grande eau", "kind": false },
-            { "label": "Allongé, yeux fermés, en lui demandant de ne pas bouger la tête", "kind": true },
-            { "label": "Allongé, en gardant l'œil ouvert pour surveiller", "kind": false },
-            { "label": "Debout, la tête penchée en arrière", "kind": false }
-          ]
-        },
-        {
-          "label": "Que fais-tu ensuite ?",
-          "explanation": "Face à une plaie grave, on fait alerter ou on alerte les secours et on applique leurs consignes.",
+          "label": "Il est allongé. Que fais-tu ensuite ?",
+          "explanation": "Face à une plaie grave, on fait alerter ou on alerte les secours (18, 15 ou 112) et on applique leurs consignes. On protège la victime du froid et on la surveille en lui parlant.",
           "answers": [
             { "label": "Tu le conduis à la pharmacie la plus proche", "kind": false },
             { "label": "Tu lui conseilles de consulter demain s'il a encore mal", "kind": false },
-            { "label": "Tu appelles son médecin traitant pour un rendez-vous", "kind": false },
-            { "label": "Tu fais alerter ou alertes les secours et appliques leurs consignes", "kind": true }
-          ]
-        },
-        {
-          "label": "Le saignement autour de l'éclat devient abondant. Pourquoi ne peux-tu pas comprimer directement ?",
-          "explanation": "La présence d'un corps étranger fait partie des situations où la compression est impossible. Pour une hémorragie d'un membre, le garrot est alors indiqué.",
-          "answers": [
-            { "label": "Parce qu'une compression arrête aussi la circulation du bras", "kind": false },
-            { "label": "Parce que la compression ne marche que sur les jambes", "kind": false },
-            { "label": "Appuyer sur la plaie enfoncerait l'éclat, la compression est donc impossible", "kind": true },
-            { "label": "Parce qu'il faut attendre l'avis des secours avant", "kind": false }
-          ]
-        },
-        {
-          "label": "Dans ce cas, où placerais-tu un garrot ?",
-          "explanation": "Le garrot se place à quelques centimètres de la plaie (idéalement 5 à 7 cm), entre la plaie et la racine du membre, jamais sur une articulation. On note l'heure de pose.",
-          "answers": [
-            { "label": "Sur la plaie, autour de l'éclat", "kind": false },
-            { "label": "Entre la plaie et l'épaule, à quelques centimètres de la plaie, pas sur le coude", "kind": true },
-            { "label": "Entre la plaie et la main, sous la plaie", "kind": false },
-            { "label": "Sur le pli du coude, là où le bras est fin", "kind": false }
-          ]
-        },
-        {
-          "label": "En attendant les secours, que fais-tu ?",
-          "explanation": "On protège la victime de la chaleur, du froid ou des intempéries, on la surveille en permanence et on lui parle régulièrement. En cas d'aggravation, on alerte de nouveau.",
-          "answers": [
             { "label": "Tu nettoies la plaie avec du désinfectant", "kind": false },
-            { "label": "Tu le laisses se reposer seul dans sa chambre", "kind": false },
-            { "label": "Tu lui donnes un antidouleur", "kind": false },
-            { "label": "Tu le protèges du froid, le surveilles en permanence et lui parles", "kind": true }
+            { "label": "Tu alertes les secours, appliques leurs consignes et le surveilles", "kind": true }
+          ]
+        },
+        {
+          "label": "Le saignement autour de l'éclat devient abondant. Appuyer sur la plaie enfoncerait l'éclat. Que fais-tu ?",
+          "explanation": "La présence d'un corps étranger rend la compression impossible. Pour une hémorragie d'un membre, on pose alors un garrot à quelques centimètres de la plaie (idéalement 5 à 7 cm), entre la plaie et la racine du membre, jamais sur une articulation. On note l'heure de pose, on prévient les secours et on surveille la victime en permanence.",
+          "answers": [
+            { "label": "Tu poses un garrot entre la plaie et l'épaule, à quelques centimètres de la plaie, pas sur le coude, et notes l'heure", "kind": true },
+            { "label": "Tu appuies quand même fortement sur l'éclat", "kind": false },
+            { "label": "Tu poses un garrot entre la plaie et la main", "kind": false },
+            { "label": "Tu retires l'éclat pour pouvoir comprimer", "kind": false }
           ]
         }
       ]
