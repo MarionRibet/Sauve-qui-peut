@@ -1,4 +1,8 @@
 class GamesController < ApplicationController
+  # GET /games/:id : page de résultats.
+  # Deux modes de jeu, deux affichages (voir la vue show.html.erb) :
+  #   - cards : le score est calculé ici (2 points par bonne réponse) ;
+  #   - vocal : la vue lit le débrief JSON déjà stocké dans `game.debrief` (voir Game#debrief_report).
   def show
     @game = current_user.games.find(params[:id])
     @scenario = @game.scenario
@@ -14,6 +18,12 @@ class GamesController < ApplicationController
     end
   end
 
+  # POST /scenarios/:scenario_id/games : démarre une partie.
+  # Le paramètre `mode` (envoyé par la page d'accueil) choisit entre « cards » (quiz à cartes) et « vocal ».
+  # En vocal :
+  #   - `draw_trap` tire UN piège au hasard pour toute la partie (stocké dans `trap_position`) ;
+  #   - on crée tout de suite le premier message du formateur avec l'introduction du scénario, sans appeler
+  #     le LLM : c'est ce texte que le joueur entend au démarrage.
   def create
     @scenario = Scenario.find(params[:scenario_id])
     @game = Game.new
@@ -27,7 +37,9 @@ class GamesController < ApplicationController
     if @game.mode == "cards"
       redirect_to play_game_path(@game)
     else
-      # L'intro est lue telle quelle : pas d'appel au LLM au démarrage
+      # L'intro est lue telle quelle : pas d'appel au LLM au démarrage.
+      # `bilan` vaut EMPTY_BILAN (aucune étape validée ni manquée) pour que les cumuls de Game fonctionnent
+      # dès le premier tour, et `analyse` est nil car rien n'a encore été évalué.
     @game.messages.create!(
       role: "assistant",
       status: "done",
@@ -42,6 +54,9 @@ class GamesController < ApplicationController
     end
   end
 
+  # GET /games/:id/play : affiche la prochaine question du mode « cards ».
+  # La progression n'est pas stockée : la prochaine question est la première (plus petit id) qui n'a pas encore
+  # de Useranswer dans cette partie. Quand il n'y en a plus, on redirige vers les résultats.
   def play
     @game = current_user.games.find(params[:id])
     @scenario = @game.scenario
@@ -51,6 +66,9 @@ class GamesController < ApplicationController
     redirect_to game_path(@game) if @nextquestion.nil?
   end
 
+  # POST /games/:id/answer : enregistre les cases cochées du mode « cards ».
+  # Une question à plusieurs bonnes réponses donne plusieurs Useranswer. `compact_blank` retire la valeur
+  # vide que Rails ajoute avec les cases à cocher.
   def answer
     @game = current_user.games.find(params[:id])
     answer_ids = Array(params[:game][:answer_ids]).compact_blank
@@ -61,6 +79,9 @@ class GamesController < ApplicationController
     redirect_to play_game_path(@game)
   end
 
+  # GET /games/:id/vocal : écran du mode vocal (micro, réplique du formateur, étapes trouvées / manquées).
+  # Le contenu vient du partial games/_vocal_state, qui est remplacé en Turbo Stream à chaque tour
+  # (voir MessagesController#create).
   def vocal
     @game = current_user.games.find(params[:id])
   end

@@ -1,16 +1,30 @@
 .vocal-page {
-  flex: 1;
+  height: 100dvh;              // la page fait la hauteur de l'écran, pas plus
   display: flex;
   flex-direction: column;
-  gap: 20px;
   padding: 24px 20px 26px;
 }
 
 .vocal-state {
   flex: 1;
+  min-height: 0;               // sinon le flex:1 ne fonctionne pas dans un flex column
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  // Les blocs fixes ne se font pas écraser par le scroll
+  > .quiz-header,
+  > .vocal-speaker,
+  > .btn,
+  > .vocal-controls {
+    flex-shrink: 0;
+  }
+
+  // Le bouton du composant a flex: 1 (prévu pour des boutons côte à côte en ligne) :
+  // dans cette colonne, il grandirait en hauteur. On lui rend sa taille normale (50px).
+  > .result-btn {
+    flex: none;
+  }
 }
 
 /* --- Chrono --- */
@@ -69,18 +83,39 @@
   font-size: 14px;
 }
 
+/* --- Réplique du narrateur --- */
+.vocal-reply {
+  flex: 1;                     // une longue réplique défile au lieu de pousser le micro
+  min-height: 0;
+  overflow-y: auto;
+}
+
 /* --- Étapes --- */
+.vocal-steps {
+  flex: 1;                     // prend la place entre "qui parle" et le micro
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  // display: flex écrase l'attribut hidden : on le remet à la main
+  &[hidden] { display: none; }
+}
+
 .vocal-steps-title {
   display: flex;
   justify-content: space-between;
   color: $bleu-petrole;
   font-size: 16px;
   font-weight: 700;
+  flex-shrink: 0;              // le titre reste visible, seule la liste défile
 
   span { color: $gris-texte; }
 }
 
 .vocal-steps ul {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;            // ← le scroll est ici
   list-style: none;
   padding: 0;
   margin: 0;
@@ -104,6 +139,15 @@
     font-weight: 700;
 
     i { color: $vertsauge; }
+  }
+
+  &.is-missed {
+    border: 2px solid $rouge-doux;   // étape manquée : rouge
+    background: $peche;
+    color: $rouge-nuit;
+    font-weight: 700;
+
+    i { color: $rouge-doux; }
   }
 }
 

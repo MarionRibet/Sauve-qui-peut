@@ -288,6 +288,28 @@
   box-shadow: 0 2px 10px rgba(38,70,83,.04);
 }
 
+
+
+.debrief-steps { margin-bottom: 24px; }
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: white;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(38,70,83,.04);
+}
+
+.step-validee     { color: $vert-nuit; border-left: 5px solid $vert-fonce; background: $menthe-pale; }
+.step-manquee     { color: $rouge-nuit; border-left: 5px solid $rouge-doux; background: $peche; }
+.step-non-abordee { color: $gris-texte; border-left: 5px solid $gris-bordure; background: $gris-piste; }
+
+.feedback-missed { border-left: 5px solid $rouge-doux; }
+
 .vocal-debrief {
   margin-bottom: 24px;
 }

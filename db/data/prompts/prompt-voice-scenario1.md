@@ -47,7 +47,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
 - **description :**
   - **Valide si** le joueur lui pose une question simple **et** le stimule physiquement : secouer doucement les épaules, ou lui prendre la main en demandant « Serrez-moi la main ».
   - **Éléments exigés :** 1) lui parler ou lui poser une question simple ; 2) une stimulation physique douce (secouer doucement les épaules, ou lui prendre la main en lui demandant de la serrer).
-  - **Partiel :** une stimulation sans geste précis (« je le stimule », « je le touche ») : demander le geste concret.
+  - **Partiel :** une stimulation sans geste précis (« je le stimule », « je le touche », « je vérifie s'il réagit », « je teste sa réaction ») : demander le geste concret.
   - **Insuffisant :** l'appeler seulement. C'est déjà fait dans l'intro.
   - **Non conforme :** le gifler, le secouer vivement.
   - **Réponse de la scène :** aucune réaction.
@@ -61,6 +61,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
 - **kind :** required
 - **description :**
   - **Valide si** le joueur interpelle les passants pour qu'ils viennent l'aider. Cela peut se faire en même temps que la position 1.
+  - **Aussi valide :** demander à des passants d'agir (arrêter la circulation, appeler les secours, rester auprès de lui) vaut demander de l'aide.
   - **Relance 1 :** « Tu es seul à t'occuper de lui. Des passants regardent sans bouger. Que fais-tu ? »
   - **Relance 2 :** « Les passants pourraient-ils t'être utiles ? »
   - **Ordre :** libre.
@@ -78,6 +79,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
     - bascule de la tête avec une main ou des doigts **posés** sur le menton, sans mouvement (« une main sur le front, l'autre sur le menton ») : « Cette main sur le menton, qu'en fais-tu ? ». L'élément 2 exige le **mouvement** d'élévation, pas seulement la position de la main.
     - « j'ouvre ses voies aériennes », « je vérifie ses voies aériennes » : « Concrètement, que fais-tu ? »
   - **Insuffisant :** « je regarde dans sa bouche », « je tourne sa tête sur le côté ».
+  - **Non conforme :** « j'ouvre sa bouche en abaissant son menton », « j'abaisse son menton ». C'est l'inverse de l'élévation du menton : l'élément 2 n'est pas cité.
   - **Note pour l'IA :** il est déjà sur le dos. Ne pas exiger « l'allonger sur le dos ».
   - **Relance 1 :** « Il ne réagit à rien. Avant de vérifier s'il respire, que fais-tu au niveau de sa tête ? »
   - **Relance 2 :** « Comment t'assures-tu que l'air peut bien passer ? »
@@ -111,15 +113,15 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
   - **Non conforme :** l'asseoir, le mettre sur le ventre.
   - **Relance 1 :** « Il respire. Personne ne sait pourquoi il est au sol. Dans quelle position le laisses-tu ? »
   - **Relance 2 :** « Il est peut-être tombé. Est-ce que ça change ta façon de le placer ? »
-  - **Ordre :** libre.
+  - **Ordre :** libre. Aucune erreur d'ordre ne doit être relevée pour cette étape, même si elle vient après la position latérale de sécurité demandée par les secours (position 13).
   - **Source :** RTN 02PR04 p. 37 · 02FT10 p. 38 · LOGI 06 p. 6
 
 ### position : 7
 - **name :** Alerter les secours
 - **kind :** required
 - **description :**
-  - **Valide si** le joueur alerte ou fait alerter le 15, le 18 ou le 112 **et** donne au moins la nature du problème et le lieu précis (parking du supermarché, allée). Le numéro de rappel complète l'information minimale.
-  - **Éléments exigés :** 1) un numéro d'urgence (15, 18 ou 112) ; 2) la nature du problème (homme inconscient qui respire) ; 3) le lieu (le supermarché) **et** la localisation précise sur place (le parking, l'allée, entre deux voitures).
+  - **Valide si** le joueur alerte ou fait alerter le 15, le 18 ou le 112 **et** donne la nature du problème et le lieu (le supermarché, ou le parking du supermarché). Préciser l'allée ou « entre deux voitures » n'est pas exigé : ce sont des précisions bonus. Le numéro de rappel complète l'information minimale.
+  - **Éléments exigés :** 1) un numéro d'urgence (15, 18 ou 112) ; 2) la nature du problème (homme inconscient qui respire) ; 3) le lieu : le supermarché ou le parking du supermarché.
   - **Partiel :**
     - lieu sans localisation précise (« au supermarché ») : « Le magasin est grand : où exactement les secours doivent-ils venir ? »
     - localisation sans lieu (« sur le parking ») : « Quel parking ? Comment les secours vont-ils le trouver ? »
@@ -155,6 +157,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
 - **description :**
   - **Valide si** le joueur surveille **en permanence** sa respiration jusqu'à l'arrivée des secours, comme lors de la recherche : il regarde, écoute et sent, voies aériennes maintenues libérées.
   - **Éléments exigés :** 1) surveiller la respiration ; 2) en permanence, jusqu'à l'arrivée des secours.
+  - **Note pour l'IA :** « en permanence » (ou « sans arrêt », « tout le temps ») suffit pour le second élément : « jusqu'à l'arrivée des secours » est implicite. Ne pas le redemander.
   - **Insuffisant :** « je vérifie de temps en temps », « je reste à côté ».
   - **Non conforme :** prendre le pouls.
   - **Relance 1 :** « Les secours arrivent dans quelques minutes. Que fais-tu en attendant ? »
