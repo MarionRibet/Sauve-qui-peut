@@ -201,24 +201,25 @@
     <% end %>
 
     <div class="vocal-actions">
+      <%# Retour au debrief : la page vocale d'une partie terminée affiche toutes les étapes %>
+      <%= link_to vocal_game_path(@game), class: "result-btn result-btn-secondary" do %>
+        <i class="fa-solid fa-list-check"></i>
+        Revoir les étapes
+      <% end %>
 
-      <%= link_to vocal_game_path(@game),
-        class: "result-btn result-btn-secondary" do %>
-
-        <i class="fa-solid fa-rotate-left"></i>
+      <%# Rejouer = créer une NOUVELLE partie vocale sur le même scénario %>
+      <%= button_to scenario_games_path(@scenario), method: :post,
+                    params: { mode: "vocal" },
+                    class: "result-btn result-btn-secondary",
+                    form_class: "result-action-form" do %>
+        <i class="fa-solid fa-rotate-right"></i>
         Rejouer
-
       <% end %>
 
-      <%= link_to root_path,
-        class: "result-btn result-btn-primary" do %>
-
+      <%= link_to root_path, class: "result-btn result-btn-primary" do %>
         Mes scénarios
-
         <i class="fa-solid fa-arrow-right"></i>
-
       <% end %>
-
     </div>
   </div>
 

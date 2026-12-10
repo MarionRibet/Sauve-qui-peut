@@ -10,7 +10,7 @@ let unlocked = false
 // Lit à voix haute la dernière réplique de l'IA dès que la page s'affiche,
 // et alterne entre le texte (pendant que ça parle) et les étapes (au tour de l'utilisateur)
 export default class extends Controller {
-  static values = { url: String }
+  static values = { url: String, autoplay: { type: Boolean, default: true } }
   static targets = ["reply", "steps", "label", "icon"]
 
   // Appelé automatiquement quand l'élément apparaît dans la page
@@ -26,7 +26,8 @@ export default class extends Controller {
     audio.addEventListener("pause", () => this.showSteps(), options)
     audio.addEventListener("error", () => this.showSteps(), options)
 
-    this.play()
+    // Pas de lecture automatique quand on revient relire le debrief d'une partie terminée
+    if (this.autoplayValue) this.play()
   }
 
   // Appelé quand le bloc est retiré (nouvelle réponse ou on quitte la page)

@@ -1,5 +1,5 @@
 
 <div class="vocal-page">
   <%# Tout ce qui change à chaque tour, micro compris %>
-  <%= render "games/vocal_state", game: @game %>
+  <%= render "games/vocal_state", game: @game, autoplay: !@game.finished? %>
 </div>

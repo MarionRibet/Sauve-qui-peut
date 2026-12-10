@@ -322,7 +322,19 @@
 
 .vocal-actions {
   display: flex;
+  flex-wrap: wrap;               // autorise les boutons à passer à la ligne
   gap: 12px;
-
   margin-top: 32px;
+
+  // Le texte reste sur une seule ligne, avec de l'air sur les côtés
+  .result-btn {
+    white-space: nowrap;
+    padding: 0 16px;
+  }
+
+  // « Revoir les étapes » prend toute la première ligne ;
+  // « Rejouer » et « Mes scénarios » se partagent la seconde
+  > .vocal-review-btn {
+    flex-basis: 100%;
+  }
 }
