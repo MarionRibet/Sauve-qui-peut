@@ -11,7 +11,7 @@
 
 <div class="quiz-page">
   <header class="quiz-header">
-    <%= link_to scenario_path(@scenario), class: "close-button", aria: { label: "Quitter le quiz" } do %>
+      <%= link_to scenario_path(@scenario, mode: @game.mode), class: "close-button", aria: { label: "Quitter le quiz" } do %>
       <i class="fa-solid fa-xmark"></i>
     <% end %>
 
