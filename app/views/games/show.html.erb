@@ -154,6 +154,8 @@
       <% questions = report["questions"] %>
       <% trap      = report["piege"] %>
       <% bonus     = report["bonus"] %>
+      <%# Description de chaque bonus (le debrief enregistré ne garde que le nom) %>
+      <% bonus_descriptions = @scenario.expected_actions.where(kind: "bonus").pluck(:name, :description).to_h %>
 
       <div class="vocal-stats-card">
         <div class="bilan-header">
@@ -317,65 +319,47 @@
         <div class="bonus-grid">
 
           <% bonus["liste"].each do |item| %>
-
             <% if item["obtenu"] %>
 
               <div class="bonus-card unlocked">
-
                 <div class="bonus-card-content">
-
                   <div class="bonus-check">
                     <i class="fa-solid fa-check"></i>
                   </div>
 
                   <div>
-                    <div class="bonus-name">
-                      <%= item["nom"] %>
-                    </div>
-
-                    <div class="bonus-state">                    
-                  <% if bonus_descriptions[item["nom"]].present? %>
-                  <p class="step-description"><%= bonus_descriptions[item["nom"]] %></p>
-                <% end %>
-                    </div>
+                    <div class="bonus-name"><%= item["nom"] %></div>
+                    <% if bonus_descriptions[item["nom"]].present? %>
+                      <p class="bonus-description"><%= bonus_descriptions[item["nom"]] %></p>
+                    <% end %>
                   </div>
-
                 </div>
 
-                <div class="bonus-points">
-                  +1
-                </div>
-
+                <div class="bonus-points">+1</div>
               </div>
 
             <% else %>
 
               <div class="bonus-card locked">
-
                 <div class="bonus-card-content">
-
                   <div class="bonus-lock">
                     <i class="fa-solid fa-lock"></i>
                   </div>
 
                   <div>
-                    <div class="bonus-name">
-                      <%= item["nom"] %>
-                    </div>
-
-                    <div class="bonus-state">
-                      Non débloqué
-                    </div>
+                    <div class="bonus-name"><%= item["nom"] %></div>
+                    <% if bonus_descriptions[item["nom"]].present? %>
+                      <p class="bonus-description"><%= bonus_descriptions[item["nom"]] %></p>
+                    <% end %>
                   </div>
-
                 </div>
+              </div>   <%# fin de bonus-card locked : c'est ce </div> qui manquait %>
 
-              </div>
-
-            <% end %>
-      <% end %>
-
-    <% end %>
+            <% end %>   <%# fin du if item["obtenu"] %>
+          <% end %>     <%# fin du each %>
+        </div>          <%# fin de bonus-grid %>
+      <% end %>         <%# fin du if bonus.present? %>
+    <% end %>           <%# fin du if report %>
 
     <div class="vocal-actions">
       <%# Retour au debrief : la page vocale d'une partie terminée affiche toutes les étapes %>
