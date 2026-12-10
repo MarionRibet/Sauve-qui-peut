@@ -1,15 +1,18 @@
+<%# Commun aux deux modes : le GIF de la mascotte dépend du score en pourcentage %>
+<%
+  score_gif = case @score
+              when 0..25   then "mascotte 0-5.gif"     # à remplacer par l'URL Cloudinary du GIF 0-25 %
+              when 26..50  then "mascotte 5-10.gif"    # à remplacer par l'URL du GIF 26-50 %
+              when 51..75  then "mascotte 10-15.gif"   # à remplacer par l'URL du GIF 51-75 %
+              when 76..100 then "mascotte 15-20.gif"   # à remplacer par l'URL du GIF 76-100 %
+              end
+%>
+
 <% if @game.mode == "cards" %>
   <%
-    good_answers  = @useranswers.joins(:answer).where(answers: { kind: true }).count
+    good_answers  = @good_answers
     wrong_answers = @useranswers.reject { |useranswer| useranswer.answer.kind }.uniq { |useranswer| useranswer.question_id }
-    ring_offset   = (439.82 * (1 - @score / 20.0)).round(1)
-
-    score_gif = case @score
-                when 0..5   then "mascotte 0-5.gif"   # à remplacer par l'URL Cloudinary du GIF 0-5
-                when 6..10  then "mascotte 5-10.gif"   # à remplacer par l'URL du GIF 6-10
-                when 11..15 then "mascotte 10-15.gif"   # à remplacer par l'URL du GIF 11-15
-                when 16..20 then "mascotte 15-20.gif"   # à remplacer par l'URL du GIF 16-20
-                end
+    ring_offset   = (439.82 * (1 - @score / 100.0)).round(1)
   %>
 
   <div class="result-page">
@@ -30,8 +33,7 @@
                   style="--ring-offset: <%= ring_offset %>"></circle>
         </svg>
         <div class="result-ring-label">
-          <span class="result-ring-score"><%= @score %></span>
-          <span class="result-ring-total">/ 20</span>
+          <span class="result-ring-score"><%= @score %>%</span>
         </div>
 
         <% if score_gif.present? %>
@@ -40,20 +42,20 @@
       </div>
 
       <h1 class="result-title">
-        <% if @score >= 15 %>
+        <% if @score >= 75 %>
           Bravo, belle intervention !
-        <% elsif @score >= 10 %>
+        <% elsif @score >= 50 %>
           Bien joué, tu commences à avoir les bons réflexes !
-        <% elsif @score >= 5 %>
+        <% elsif @score >= 25 %>
           Encore un peu d'entraînement !
         <% else %>
           Chaque essai compte, on recommence ?
         <% end %>
       </h1>
       <% if good_answers == 1 %>
-        <p class="result-subtitle"><%= good_answers %> bonne réponse sur 10</p>
+        <p class="result-subtitle"><%= good_answers %> bonne réponse sur <%= @total_questions %></p>
       <% else %>
-        <p class="result-subtitle"><%= good_answers %> bonnes réponses sur 10</p>
+        <p class="result-subtitle"><%= good_answers %> bonnes réponses sur <%= @total_questions %></p>
       <% end %>
     </section>
 
@@ -113,19 +115,31 @@
           <circle class="result-ring-track" cx="80" cy="80" r="70"></circle>
           <circle class="result-ring-progress" cx="80" cy="80" r="70"
                   transform="rotate(-90 80 80)"
-                  style="--ring-offset: <%= (439.82 * (1 - 18/ 20.0)).round(1) %>"></circle>
+                  style="--ring-offset: <%= (439.82 * (1 - @score / 100.0)).round(1) %>"></circle>
         </svg>
         <div class="result-ring-label">
-          <span class="result-ring-score"><%=  @score %></span>
-          <span class="result-ring-total">/ 20</span>
+          <span class="result-ring-score"><%= @score %>%</span>
         </div>
+      <% if score_gif.present? %>
+        <%= image_tag score_gif, class: "result-gif", alt: "animation de la mascotte selon le score" %>
+      <% end %>
 
       </div>
     </section>
 
     <div class="vocal-result-title">
 
-      <h1>Bien joué !</h1>
+      <h1>
+        <% if @score >= 75 %>
+          Bravo, belle intervention !
+        <% elsif @score >= 50 %>
+          Bien joué, tu commences à avoir les bons réflexes !
+        <% elsif @score >= 25 %>
+          Encore un peu d'entraînement !
+        <% else %>
+          Chaque essai compte, on recommence ?
+        <% end %>
+      </h1>
 
       <p>
         Scénario terminé
