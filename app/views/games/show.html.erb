@@ -156,56 +156,225 @@
       <% bonus     = report["bonus"] %>
 
       <div class="vocal-stats-card">
+        <div class="bilan-header">
 
-        <div class="stat-line">
-          <span>✅ Étapes retrouvées</span>
-          <strong><%= questions["validees"] %>/<%= questions["total"] %></strong>
+          <h3>Ton bilan</h3>
+
+          <span>
+            <%= questions["validees"] %> étapes sur <%= questions["total"] %>
+          </span>
+
         </div>
 
-        <div class="stat-line">
-          <span>🎯  Du premier coup</span>
-          <strong><%= questions["validees_sans_relance"]["nombre"] %></strong>
-        </div>
+        <div class="bilan-progress">
 
-        <div class="stat-line">
-          <span>🔁 Après relance</span>
-          <strong><%= questions["validees_avec_relance"]["nombre"] %></strong>
-        </div>
+          <% questions["validees_sans_relance"]["nombre"].times do %>
+            <div class="progress-segment green"></div>
+          <% end %>
 
-        <div class="stat-line">
-          <span>❌ Étapes manquées</span>
-          <strong><%= questions["manquees"]["nombre"] %></strong>
-        </div>
+          <% questions["validees_avec_relance"]["nombre"].times do %>
+            <div class="progress-segment blue"></div>
+          <% end %>
 
-        <div class="stat-line">
-          <span>🚨 Mise en danger de la victime !</span>
-          <strong><%= questions["erreurs_critiques"] %></strong>
-        </div>
+          <% questions["manquees"]["nombre"].times do %>
+            <div class="progress-segment orange"></div>
+          <% end %>
 
-      </div>
-
-      <% if bonus["liste"].present? %>
-        <div class="stat-line">
-          <h3>Bonus</h3>
-          <strong><%= bonus["obtenus"].size %>/<%= bonus["total"] %></strong>
-        </div>
-        <%# Description de chaque bonus (le debrief enregistré ne garde que le nom) %>
-        <% bonus_descriptions = @scenario.expected_actions.where(kind: "bonus").pluck(:name, :description).to_h %>
-
-        <div class="debrief-steps">
-          <% bonus["liste"].each do |item| %>
-            <div class="step-row <%= item["obtenu"] ? "step-validee" : "step-non-abordee" %>">
-              <span class="step-icon"><%= item["obtenu"] ? "⚡" : "🔒" %></span>
-              <div>
-                <span class="step-name"><%= item["nom"] %></span>
-                <% if bonus_descriptions[item["nom"]].present? %>
-                  <p class="step-description"><%= bonus_descriptions[item["nom"]] %></p>
-                <% end %>
-              </div>
-            </div>
+          <%# Étapes jamais abordées (partie arrêtée avant) : en gris, pour que la barre soit complète %>
+          <% questions.dig("non_abordees", "nombre").to_i.times do %>
+            <div class="progress-segment grey"></div>
           <% end %>
         </div>
+
+        <div class="result-stat">
+
+          <div class="stat-info">
+
+            <div class="stat-icon green">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <div>
+
+              <div class="stat-title">
+                Du premier coup
+              </div>
+
+              <div class="stat-subtitle">
+                Trouvées dès ta première réponse
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="stat-badge green">
+            <%= questions["validees_sans_relance"]["nombre"] %>
+          </div>
+
+        </div>
+
+        <div class="result-stat">
+
+          <div class="stat-info">
+
+            <div class="stat-icon blue">
+              <i class="fa-solid fa-rotate-right"></i>
+            </div>
+
+            <div>
+
+              <div class="stat-title">
+                Après relance
+              </div>
+
+              <div class="stat-subtitle">
+                Trouvées grâce à un indice de l'IA
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="stat-badge blue">
+            <%= questions["validees_avec_relance"]["nombre"] %>
+          </div>
+
+        </div>
+
+        <div class="result-stat">
+
+          <div class="stat-info">
+
+            <div class="stat-icon orange">
+              <i class="fa-solid fa-xmark"></i>
+            </div>
+
+            <div>
+
+              <div class="stat-title">
+                Étapes manquées
+              </div>
+
+              <div class="stat-subtitle">
+                À retravailler
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="stat-badge orange">
+            <%= questions["manquees"]["nombre"] %>
+          </div>
+
+        </div>
+
+        <div class="result-stat">
+
+          <div class="stat-info">
+
+            <div class="stat-icon red">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div>
+
+              <div class="stat-title">
+                Mise en danger de la victime
+              </div>
+
+              <div class="stat-subtitle">
+                À éviter absolument
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="stat-badge red">
+            <% erreurs = questions["erreurs_critiques"] %>
+
+            <% if erreurs.positive? %>
+              -<%= erreurs %>
+            <% else %>
+              0
+            <% end %>
+          </div>
+
+        </div>
+      </div>
+
+      <% if bonus.present? && bonus["liste"].present? %>
+        <div class="bonus-header">
+          <h3>Bonus</h3>
+
+          <div class="bonus-counter">
+            <%= bonus["obtenus"].size %> sur <%= bonus["total"] %>
+          </div>
+        </div>
+
+        <div class="bonus-grid">
+
+          <% bonus["liste"].each do |item| %>
+
+            <% if item["obtenu"] %>
+
+              <div class="bonus-card unlocked">
+
+                <div class="bonus-card-content">
+
+                  <div class="bonus-check">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+
+                  <div>
+                    <div class="bonus-name">
+                      <%= item["nom"] %>
+                    </div>
+
+                    <div class="bonus-state">                    
+                  <% if bonus_descriptions[item["nom"]].present? %>
+                  <p class="step-description"><%= bonus_descriptions[item["nom"]] %></p>
+                <% end %>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="bonus-points">
+                  +1
+                </div>
+
+              </div>
+
+            <% else %>
+
+              <div class="bonus-card locked">
+
+                <div class="bonus-card-content">
+
+                  <div class="bonus-lock">
+                    <i class="fa-solid fa-lock"></i>
+                  </div>
+
+                  <div>
+                    <div class="bonus-name">
+                      <%= item["nom"] %>
+                    </div>
+
+                    <div class="bonus-state">
+                      Non débloqué
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            <% end %>
       <% end %>
+
     <% end %>
 
     <div class="vocal-actions">
