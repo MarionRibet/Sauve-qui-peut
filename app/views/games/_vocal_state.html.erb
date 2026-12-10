@@ -47,30 +47,46 @@
 
   <% if reply %>
     <button type="button" class="btn btn-outline-secondary btn-sm"
-            data-action="speaker#play">
-      <i class="fa-solid fa-volume-high"></i> Réécouter
+            data-action="speaker#toggle">
+      <i class="fa-solid fa-volume-high" data-speaker-target="icon"></i>
+      <span data-speaker-target="label">Réécouter</span>
     </button>
   <% end %>
 
-  <%# Réplique de l'IA (affichée en attendant le TTS) %>
-  <p class="vocal-reply"><%= reply&.texte %></p>
+  <%# Réplique de l'IA : visible seulement pendant que le narrateur parle %>
+  <p class="vocal-reply" data-speaker-target="reply" <%= "hidden" unless reply %>>
+   <%= reply&.texte %>
+  </p>
 
+  <%# Fin de partie : on passe au score %>
   <% if game.finished? %>
-    <%= link_to "Voir mon débrief", game_path(game), class: "btn btn-primary" %>
+    <%= link_to "Voir mon score", game_path(game), class: "result-btn result-btn-primary" %>
   <% end %>
 
-  <%# Les étapes %>
-  <section class="vocal-steps">
+  <%# Les étapes : visibles quand c'est au tour de l'utilisateur.
+      En fin de partie, elles servent de débrief : nom + description, vert ou rouge %>
+  <section class="<%= class_names("vocal-steps", "is-debrief": game.finished?) %>"
+           data-speaker-target="steps" <%= "hidden" if reply %>>
     <h2 class="vocal-steps-title">
-      Étapes à retrouver <span><%= found_count %> sur <%= required.size %></span>
+      <%= game.finished? ? "Ce qu'il fallait faire, dans l'ordre" : "Étapes à retrouver" %>
+      <span><%= found_count %> sur <%= required.size %></span>
     </h2>
     <ul>
       <% required.each_with_index do |action, index| %>
         <% found  = found_positions.include?(action.position) %>
-        <% missed = !found && missed_positions.include?(action.position) %>
+        <% missed = game.finished? && !found %>
         <li class="<%= class_names("vocal-step", "is-found": found, "is-missed": missed) %>">
-          <i class="fa-solid <%= found ? "fa-circle-check" : missed ? "fa-circle-xmark" : "fa-circle-question" %>"></i>
-          <%= found || missed ? action.name : "Étape #{index + 1} à trouver" %>
+          <i class="fa-solid <%= found ? "fa-circle-check" : (missed ? "fa-circle-xmark" : "fa-circle-question") %>"></i>
+          <div>
+            <% if found || game.finished? %>
+              <p class="vocal-step-name"><%= action.name %></p>
+              <% if game.finished? && action.description.present? %>
+                <p class="vocal-step-description"><%= action.description %></p>
+              <% end %>
+            <% else %>
+              Étape <%= index + 1 %> à trouver
+            <% end %>
+          </div>
         </li>
       <% end %>
     </ul>
@@ -85,12 +101,11 @@
 
       <button type="button" class="mic-button"
               data-recorder-target="button"
-              data-action="click->recorder#toggle">
+              data-action="click->speaker#stop click->recorder#toggle">
         <i class="fa-solid fa-microphone"></i>
       </button>
 
       <span class="vocal-mic-label" data-recorder-target="label">Appuie pour parler</span>
     <% end %>
   <% end %>
-  </div>
 </div>
