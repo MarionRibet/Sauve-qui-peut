@@ -5,11 +5,13 @@
   found_count     = required.count { |action| found_positions.include?(action.position) }
   reply           = game.last_reply
   speaker         = reply ? reply.speaker : Message::SPEAKERS["narrateur"]
+  autoplay        = local_assigns.fetch(:autoplay, true)   # false quand on revient relire le debrief
 %>
 
 <div id="vocal-state" class="vocal-state"
      data-controller="speaker"
-     data-speaker-url-value="<%= reply && speech_game_message_path(game, reply) %>">
+     data-speaker-url-value="<%= reply && speech_game_message_path(game, reply) %>"
+     data-speaker-autoplay-value="<%= autoplay %>">
 
   <%# En-tête : retour + nom du scénario %>
   <header class="vocal-header">
@@ -53,13 +55,13 @@
   </div>
 
   <%# Réplique de l'IA : visible seulement pendant que le narrateur parle %>
-  <p class="vocal-reply" data-speaker-target="reply" <%= "hidden" unless reply %>>
+  <p class="vocal-reply" data-speaker-target="reply" <%= "hidden" unless reply && autoplay %>>
     <%= reply&.texte %>
   </p>
 
   <%# Les étapes : visibles quand c'est au tour de l'utilisateur.
       En fin de partie, elles servent de débrief : nom + description, vert ou rouge %>
-  <section class="vocal-steps" data-speaker-target="steps" <%= "hidden" if reply %>>
+  <section class="vocal-steps" data-speaker-target="steps" <%= "hidden" if reply && autoplay %>>
     <div class="vocal-steps-title">
       <span><%= game.finished? ? "Ce qu'il fallait faire" : "Étapes à retrouver" %></span>
       <span class="vocal-steps-count"><%= found_count %> sur <%= required.size %></span>
