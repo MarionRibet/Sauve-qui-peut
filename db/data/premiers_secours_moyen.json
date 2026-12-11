@@ -493,7 +493,7 @@
           ]
         },
         {
-          "label": "Le saignement autour de l'éclat devient abondant. Appuyer sur la plaie enfoncerait l'éclat. Que fais-tu ?",
+          "label": "Le saignement autour de l'éclat devient abondant. Que fais-tu ?",
           "explanation": "La présence d'un corps étranger rend la compression impossible. Pour une hémorragie d'un membre, on pose alors un garrot à quelques centimètres de la plaie (idéalement 5 à 7 cm), entre la plaie et la racine du membre, jamais sur une articulation. On note l'heure de pose, on prévient les secours et on surveille la victime en permanence.",
           "answers": [
             { "label": "Tu poses un garrot entre la plaie et l'épaule, à quelques centimètres de la plaie, pas sur le coude, et notes l'heure", "kind": true },
