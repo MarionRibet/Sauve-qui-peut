@@ -10,6 +10,8 @@ Rails.application.routes.draw do
     resources :games, only: [ :create ]
   end
 
+  get "about", to: "scenarios#about"
+
   resources :games, only: [ :show ] do
     member do
       get :play

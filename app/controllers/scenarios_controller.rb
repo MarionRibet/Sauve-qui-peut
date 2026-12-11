@@ -8,4 +8,6 @@ class ScenariosController < ApplicationController
     @scenario = Scenario.find(params[:id])
   end
 
+  def about
+  end
 end
