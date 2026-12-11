@@ -35,17 +35,14 @@
 
   <%# Qui parle %>
   <div class="vocal-speaker">
-    <div class="vocal-speaker-avatar">
-      <% if speaker[:icon] == "fa-book-open" %>
-        <%# Le livre bicolore de la maquette %>
-        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"
-                fill="#D8F3DC" stroke="#264653" stroke-width="1.6" stroke-linejoin="round"></path>
-          <path d="M16 5v5l1.5-1.2L19 10V5" fill="#E76F51"></path>
-        </svg>
-      <% else %>
-        <i class="fa-solid <%= speaker[:icon] %>"></i>
+    <div class="vocal-speaker-avatar" data-speaker-target="avatar" data-state="idle">
+      <%= image_tag "avatar/idle.webp",      class: "face face-idle",      alt: "" %>
+      <%= image_tag "avatar/blink.webp",     class: "face face-blink",     alt: "" %>
+      <%# Bouches du narrateur : l'ordre d'affichage est géré dans le CSS %>
+      <% (1..4).each do |n| %>
+        <%= image_tag "avatar/speak_#{n}.webp", class: "face face-speak face-speak-#{n}", alt: "" %>
       <% end %>
+      <%= image_tag "avatar/listening.webp", class: "face face-listening", alt: "" %>
     </div>
 
     <% if reply %>
