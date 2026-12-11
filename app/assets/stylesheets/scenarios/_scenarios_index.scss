@@ -339,6 +339,21 @@
 
   &:active:not(:disabled) { transform: translateY(3px); }
 }
+
+/* Footer */
+
+.powered-by {
+  color: $gris-texte;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .2s ease;
+
+  &:hover {
+    color: $rouge-doux;    // rappel de l'accent du titre
+  }
+}
+
 // /* NAVBAR */
 
 // .bottom-navbar {
