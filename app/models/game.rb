@@ -55,7 +55,6 @@ class Game < ApplicationRecord
   end
 
   BRAIN_MODEL = ENV.fetch("BRAIN_MODEL", "gpt-5.1")
-  MAX_EXCHANGES = 50   # nombre d'échanges au-delà duquel le formateur doit terminer la partie
   PROMPTS_DIR = Rails.root.join("db", "data", "prompts")
   DATA_MARKER = "# DONNÉES INJECTÉES PAR L'APPLICATION"
 
@@ -198,7 +197,6 @@ class Game < ApplicationRecord
       - Erreurs relevées : #{list_or_none(all_errors, " ; ")}
       - Piège de la partie (position et nom) : #{trap ? "#{trap.position} (#{trap.name})" : "aucun"}
       - Piège déjà déclenché : #{bilans.any? { |bilan| bilan["piege_declenche"] } ? "oui" : "non"}
-      - Échanges : #{messages.from_user.count} (maximum : #{MAX_EXCHANGES})
       #{trap_pending_line}
     TEXT
   end
