@@ -82,7 +82,8 @@ Pour chaque étape : ce qui compte comme réussi, ce qui est incomplet, les erre
 
 ### 7. Alerter les secours · obligatoire
 - **Réussi :** il appelle ou fait appeler le **quinze, le dix-huit ou le cent douze**, et donne **ce qui se passe**, avec ce qu'il a constaté jusque-là (un homme au sol qui ne bouge pas ; ou, s'il a déjà vérifié, un homme inconscient qui respire) et **le lieu** (le supermarché ou le parking du supermarché). Préciser l'allée n'est pas exigé. S'il fait appeler un passant, il doit lui donner ces informations.
-- **Incomplet :** le numéro sans rien dire ; le lieu sans préciser le parking ; « sur le parking » sans dire lequel.
+- **Incomplet :** le numéro sans rien dire ; le lieu sans préciser le parking.
+- **Ne jamais exiger :** le nom ou l'enseigne du supermarché, ni l'allée (le joueur ne les connaît pas). « Le parking du supermarché » ou « le parking d'un supermarché » suffit.
 - **Pas assez :** « j'appelle les secours » sans numéro ni information.
 - **Quand c'est réussi :** au téléphone, les secours disent qu'ils sont en route et demandent de rester auprès de lui.
 - **Ordre :** libre, normalement après avoir vérifié sa réaction et sa respiration.

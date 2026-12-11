@@ -1,26 +1,32 @@
-<h2>Log in</h2>
+<% content_for :title, "Connexion - Sauve qui peut" %>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+<div class="auth-page">
+  <%= render "devise/shared/auth_hero", tagline: "Content de te revoir !" %>
+
+  <div class="auth-card">
+    <h2>Connexion</h2>
+    <p class="auth-subtitle">Connecte-toi pour reprendre ton entraînement.</p>
+
+    <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <%= f.input :email,
+            label: "Email",
+            required: false,
+            autofocus: true,
+            placeholder: "toi@exemple.fr",
+            input_html: { autocomplete: "email", required: true } %>
+
+      <%= f.input :password,
+            label: "Mot de passe",
+            required: false,
+            input_html: { autocomplete: "current-password", required: true } %>
+
+      <% if devise_mapping.rememberable? %>
+        <%= f.input :remember_me, as: :boolean, label: "Se souvenir de moi" %>
+      <% end %>
+
+      <%= f.submit "Se connecter", class: "auth-submit" %>
+    <% end %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
-    </div>
-  <% end %>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+  <%= render "devise/shared/links" %>
+</div>

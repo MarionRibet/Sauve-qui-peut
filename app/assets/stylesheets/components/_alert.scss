@@ -4,3 +4,16 @@
   right: 16px;
   z-index: 1000;
 }
+
+// Notification qui disparaît toute seule après 4 secondes
+// (seulement les éléments qui ont cette classe, pas toutes les .alert)
+.flash-auto-hide {
+  animation: flash-out .4s ease 4s forwards;
+}
+
+@keyframes flash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;   // une fois invisible, elle ne bloque plus les clics
+  }
+}

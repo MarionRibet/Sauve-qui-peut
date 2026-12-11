@@ -24,7 +24,9 @@ export default class extends Controller {
     // Le son s'arrête (fin, pause ou erreur) : c'est au tour de l'utilisateur
     audio.addEventListener("ended", () => this.showSteps(), options)
     audio.addEventListener("pause", () => this.showSteps(), options)
-    audio.addEventListener("error", () => this.showSteps(), options)
+    // La voix n'a pas pu être générée (ex. : texte bloqué par la modération de Mistral) :
+    // on affiche quand même la réplique, comme si le narrateur la lisait
+    audio.addEventListener("error", () => this.showReply(), options)
 
     // Pas de lecture automatique quand on revient relire le debrief d'une partie terminée
     if (this.autoplayValue) this.play()
@@ -79,10 +81,18 @@ export default class extends Controller {
 
     audio.pause()                // évite deux voix en même temps
     audio.src = this.urlValue    // le navigateur va chercher le mp3 sur la route speech
-    audio.play().catch(() => {
-      // Lecture automatique bloquée par le navigateur : on montre les étapes,
-      // le bouton « Réécouter » prend le relais
-      this.showSteps()
+    audio.play().catch((erreur) => {
+      if (erreur.name === "NotAllowedError") {
+        // Lecture automatique bloquée par le navigateur : on montre les étapes,
+        // le bouton « Réécouter » prend le relais
+        this.showSteps()
+      } else if (erreur.name === "NotSupportedError") {
+        // La voix n'a pas pu être chargée (erreur 500, modération…) :
+        // on affiche quand même la réplique
+        this.showReply()
+      }
+      // Autre cas (AbortError) : la lecture a été interrompue exprès
+      // (micro, nouvelle réplique) → on ne touche à rien
     })
   }
 
