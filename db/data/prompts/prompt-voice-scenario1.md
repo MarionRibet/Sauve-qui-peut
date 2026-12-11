@@ -4,20 +4,6 @@ Sources :
 - **RTN** = Références techniques nationales PSC, édition juillet 2026
 - **LOGI** = Recueil de logigrammes PSC, édition juillet 2026 (complément, les RTN priment)
 
-Valeurs de `kind` :
-- **required** : étape attendue dans toute partie. La partie ne se termine que lorsque toutes ces étapes sont validées ou manquées.
-- **bonus** : action conforme au référentiel mais non exigée. Elle est valorisée si le joueur la cite. L'IA ne relance jamais sur une étape bonus.
-- **trap** : événement piège que l'IA déclenche pour faire évoluer la scène. Le joueur doit y réagir correctement. **Un seul piège par partie**, tiré au hasard par l'application.
-
-Libellés utilisés dans `description` :
-- Valide si / Éléments exigés (gestes techniques) / Partiel / Insuffisant / Non conforme / Erreur critique
-- Réponse de la scène / Relance 1 / Relance 2 / Relance 3 (facultative) / Ordre / Source
-- Pour les pièges uniquement : Déclencheur / Annonce
-
-## Présentation orale
-Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
-
-
 ## Réponse de fin (lue par l'IA à la fin du jeu, avant la phrase de clôture)
 
 > Au loin, tu entends une sirène. Les secours arrivent sur le parking et prennent le relais.
@@ -60,8 +46,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
 - **name :** Demander de l'aide
 - **kind :** required
 - **description :**
-  - **Valide si** le joueur interpelle les passants pour qu'ils viennent l'aider. Cela peut se faire en même temps que la position 1.
-  - **Aussi valide :** demander à des passants d'agir (arrêter la circulation, appeler les secours, rester auprès de lui) vaut demander de l'aide.
+  - **Valide si** le joueur interpelle les passants pour qu'ils viennent l'aider, ou leur demande d'agir (arrêter la circulation, appeler les secours, rester auprès de lui). Cela peut se faire en même temps que la position 1.
   - **Relance 1 :** « Tu es seul à t'occuper de lui. Des passants regardent sans bouger. Que fais-tu ? »
   - **Relance 2 :** « Les passants pourraient-ils t'être utiles ? »
   - **Ordre :** libre.
@@ -81,9 +66,9 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
   - **Insuffisant :** « je regarde dans sa bouche », « je tourne sa tête sur le côté ».
   - **Non conforme :** « j'ouvre sa bouche en abaissant son menton », « j'abaisse son menton ». C'est l'inverse de l'élévation du menton : l'élément 2 n'est pas cité.
   - **Note pour l'IA :** il est déjà sur le dos. Ne pas exiger « l'allonger sur le dos ».
-  - **Relance 1 :** « Il ne réagit à rien. Avant de vérifier s'il respire, que fais-tu au niveau de sa tête ? »
+  - **Relance 1 :** « Que fais-tu au niveau de sa tête ? »
   - **Relance 2 :** « Comment t'assures-tu que l'air peut bien passer ? »
-  - **Ordre :** important, strictement avant la position 5.
+  - **Ordre :** important, avant la position 5.
   - **Source :** RTN 02FT06 p. 29 · 02PR04 p. 36
 
 ### position : 5
@@ -97,8 +82,8 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
     - les trois sens sans la durée : « Tu restes comme ça combien de temps ? »
   - **Non conforme :** prendre le pouls (hors référentiel PSC) ; une durée sans limite haute ou supérieure à 10 secondes (« au moins dix secondes », « trente secondes », « une minute »). Au débrief, rappeler pourquoi : la recherche doit être courte, pour ne pas retarder la prise en charge d'un arrêt cardiaque.
   - **Réponse de la scène :** il respire normalement.
-  - **Relance 1 :** « Ses voies aériennes sont libérées. Comment sais-tu s'il respire ? »
-  - **Relance 2 :** « Tu regardes sa poitrine. Quels autres sens peux-tu utiliser ? »
+  - **Relance 1 :** « Comment sais-tu s'il respire ? »
+  - **Relance 2 :** « Quels sens peux-tu utiliser pour le vérifier ? »
   - **Relance 3 :** « Et combien de temps prends-tu pour vérifier sa respiration ? »
   - **Ordre :** important, après la position 4.
   - **Source :** RTN 02PR04 p. 36
@@ -111,7 +96,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
   - **Éléments exigés :** 1) le laisser sur le dos. (Le maintien des voies aériennes libérées est déjà évalué en position 4 : il ne doit pas être pénalisé deux fois.)
   - **Erreur critique :** le mettre en PLS d'emblée. La PLS est réservée aux causes non traumatiques, sauf si les secours la demandent (position 13).
   - **Non conforme :** l'asseoir, le mettre sur le ventre.
-  - **Relance 1 :** « Il respire. Personne ne sait pourquoi il est au sol. Dans quelle position le laisses-tu ? »
+  - **Relance 1 :** « Personne ne sait pourquoi il est au sol. Dans quelle position le laisses-tu ? »
   - **Relance 2 :** « Il est peut-être tombé. Est-ce que ça change ta façon de le placer ? »
   - **Ordre :** libre. Aucune erreur d'ordre ne doit être relevée pour cette étape, même si elle vient après la position latérale de sécurité demandée par les secours (position 13).
   - **Source :** RTN 02PR04 p. 37 · 02FT10 p. 38 · LOGI 06 p. 6
@@ -120,16 +105,16 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
 - **name :** Alerter les secours
 - **kind :** required
 - **description :**
-  - **Valide si** le joueur alerte ou fait alerter le 15, le 18 ou le 112 **et** donne la nature du problème et le lieu (le supermarché, ou le parking du supermarché). Préciser l'allée ou « entre deux voitures » n'est pas exigé : ce sont des précisions bonus. Le numéro de rappel complète l'information minimale.
+  - **Valide si** le joueur alerte ou fait alerter le 15, le 18 ou le 112 **et** donne la nature du problème et le lieu (le supermarché, ou le parking du supermarché). Préciser l'allée ou « entre deux voitures » n'est pas exigé. S'il fait appeler un passant, il doit lui donner ces informations.
   - **Éléments exigés :** 1) un numéro d'urgence (15, 18 ou 112) ; 2) la nature du problème (homme inconscient qui respire) ; 3) le lieu : le supermarché ou le parking du supermarché.
   - **Partiel :**
+    - numéro cité sans la nature du problème ni le lieu (« j'appelle le dix-huit ») : « Les secours décrochent. Que leur dis-tu ? »
     - lieu sans localisation précise (« au supermarché ») : « Le magasin est grand : où exactement les secours doivent-ils venir ? »
     - localisation sans lieu (« sur le parking ») : « Quel parking ? Comment les secours vont-ils le trouver ? »
-  - **Note pour l'IA :** si des vomissements ont eu lieu avant l'appel (piège 12), ils ne sont pas exigés dans l'alerte. La reformulation rappelle simplement qu'il faut signaler aux secours tout changement de l'état de la victime.
-  - **Si le joueur délègue l'appel :** il doit donner les informations au passant avant l'appel, puis vérifier que l'appel a bien été passé.
-  - **Insuffisant :** « j'appelle les secours » sans aucune information à transmettre.
-  - **Réponse de la scène :** le médecin du quinze (ou l'opérateur du dix-huit ou du cent-douze) indique que les secours sont en route et demande de rester auprès de la victime.
-  - **Relance 1 :** « Un passant sort son téléphone et te demande : "J'appelle qui, et je dis quoi ?" »
+  - **Note pour l'IA :** si des vomissements ont eu lieu avant l'appel (piège 12), ils ne sont pas exigés dans l'alerte.
+  - **Insuffisant :** « j'appelle les secours » sans numéro ni information à transmettre.
+  - **Réponse de la scène :** les secours, au téléphone, indiquent qu'ils sont en route et demandent de rester auprès de la victime.
+  - **Relance 1 :** « Qui appelles-tu, et que leur dis-tu ? »
   - **Relance 2 :** « Les secours doivent te trouver vite. Que doivent-ils savoir ? »
   - **Ordre :** libre, normalement après la vérification de la conscience et de la respiration.
   - **Source :** RTN 01AC04 p. 11-12 · 02PR04 p. 37
@@ -160,7 +145,7 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
   - **Note pour l'IA :** exception à la règle « aucun élément implicite » : « en permanence » (ou « sans arrêt », « tout le temps ») suffit pour valider le second élément. Ne pas redemander « jusqu'à l'arrivée des secours ».
   - **Insuffisant :** « je vérifie de temps en temps », « je reste à côté ».
   - **Non conforme :** prendre le pouls.
-  - **Relance 1 :** « Les secours arrivent dans quelques minutes. Que fais-tu en attendant ? »
+  - **Relance 1 :** « Que fais-tu en attendant les secours ? »
   - **Relance 2 :** « Son état peut changer. Que dois-tu surveiller, et à quelle fréquence ? »
   - **Ordre :** libre.
   - **Source :** RTN 02PR04 p. 37
@@ -192,12 +177,12 @@ Elle est fournie dans la section INTRODUCTION et a déjà été lue au joueur.
 - **kind :** trap
 - **description :**
   - **Déclencheur :** pendant ou après la position 7.
-  - **Annonce :** « Au téléphone, le médecin te demande de le mettre en position latérale de sécurité. »
+  - **Annonce :** « Au téléphone, les secours te demandent de le mettre en position latérale de sécurité. »
   - **Valide si** le joueur applique la consigne et le met en PLS.
   - **Éléments exigés :** 1) le mettre en position latérale de sécurité.
   - **Non conforme :** refuser parce que l'origine est inconnue. Les consignes des secours priment.
-  - **Relance 1 :** « Le médecin répète sa demande au téléphone. Que fais-tu ? »
-  - **Relance 2 :** « C'est le médecin qui guide l'intervention à distance. Que fais-tu de sa consigne ? »
+  - **Relance 1 :** « Les secours répètent leur demande au téléphone. Que fais-tu ? »
+  - **Relance 2 :** « Ce sont les secours qui guident l'intervention à distance. Que fais-tu de leur consigne ? »
   - **Source :** RTN 02PR04 p. 37 (note 2) · LOGI 06 p. 6
 
 ### position : 14

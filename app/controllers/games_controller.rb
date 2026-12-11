@@ -1,16 +1,23 @@
 class GamesController < ApplicationController
   # GET /games/:id : page de résultats.
-  # Deux modes de jeu, deux affichages (voir la vue show.html.erb) :
-  #   - cards : la note est ramenée sur 20, quel que soit le nombre de questions du scénario ;
-  #   - vocal : la vue lit le débrief JSON déjà stocké dans `game.debrief` (voir Game#debrief_report).
+  # Deux modes de jeu, une note sur 20 dans les deux cas :
+  #   - cards : bonnes réponses ramenées sur 20 selon le nombre de questions ;
+  #   - vocal : note calculée à partir du débrief JSON stocké dans `game.debrief` (voir #vocal_score).
+  # GET /games/:id : page de résultats.
+  # Deux modes de jeu, un score en pourcentage dans les deux cas :
+  #   - cards : pourcentage de bonnes réponses ;
+  #   - vocal : pourcentage calculé à partir du débrief JSON stocké dans `game.debrief` (voir #vocal_score).
   def show
     @game = current_user.games.find(params[:id])
     @scenario = @game.scenario
-    @useranswers = @game.useranswers
-    @total_questions = @scenario.questions.count
-    @good_answers = @useranswers.joins(:answer).where(answers: { kind: true }).count
-    # Règle de trois : bonnes réponses / nombre de questions, ramené sur 20
-    @score = @total_questions.zero? ? 0 : (@good_answers * 20.0 / @total_questions).round
+    if @game.mode == "cards"
+      @useranswers = @game.useranswers
+      @total_questions = @scenario.questions.count
+      @good_answers = @useranswers.joins(:answer).where(answers: { kind: true }).count
+      @score = @total_questions.zero? ? 0 : (@good_answers * 100.0 / @total_questions).round
+    else
+      @score = vocal_score
+    end
   end
 
   # POST /scenarios/:scenario_id/games : démarre une partie.
@@ -79,5 +86,36 @@ class GamesController < ApplicationController
   # (voir MessagesController#create).
   def vocal
     @game = current_user.games.find(params[:id])
+  end
+
+  private
+  # Note du mode vocal sur 20, calculée à partir des stats du débrief (voir Game#debrief_stats) :
+  #   - étape obligatoire trouvée du premier coup : 1 point ;
+  #   - étape obligatoire trouvée après relance : 0,5 point ;
+  #   → total ramené sur 20 selon le nombre d'étapes obligatoires ;
+  #   - chaque bonus obtenu : +1 ;
+  #   - chaque erreur critique : -2.
+  # La note reste entre 0 et 20. Les anciennes parties (débrief en texte) ont 0.
+  private
+
+  # Score du mode vocal en pourcentage, calculé à partir des stats du débrief (voir Game#debrief_stats) :
+  #   - étape obligatoire trouvée du premier coup : 1 point ;
+  #   - étape obligatoire trouvée après relance : 0,5 point ;
+  #   → total ramené en pourcentage selon le nombre d'étapes obligatoires ;
+  #   - chaque bonus obtenu : +5 % ;
+  #   - chaque erreur critique : -10 %.
+  # Le score reste entre 0 et 100. Les anciennes parties (débrief en texte) ont 0.
+  def vocal_score
+    report = @game.debrief
+    return 0 unless report.is_a?(Hash)
+
+    questions = report["questions"]
+    return 0 if questions["total"].zero?
+
+    points = questions["validees_sans_relance"]["nombre"] + 0.5 * questions["validees_avec_relance"]["nombre"]
+    score = points * 100.0 / questions["total"]
+    score += 5 * report["bonus"]["obtenus"].size
+    score -= 10 * questions["erreurs_critiques"]
+    score.round.clamp(0, 100)
   end
 end

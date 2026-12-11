@@ -14,7 +14,7 @@ class Message < ApplicationRecord
   }
 
   # Synthèse vocale (text to speech)
-  TTS_MODEL = "voxtral-mini-tts-latest"
+  TTS_MODEL = "voxtral-mini-tts-3-0"
 
   validates :role, inclusion: { in: ROLES }
 
