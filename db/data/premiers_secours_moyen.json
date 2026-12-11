@@ -330,10 +330,10 @@
     {
       "level": "moyen",
       "name": "Personne inconsciente au parking",
-      "description": "Tu sors du supermarché, tes courses à la main. Entre deux voitures garées, un homme d'une quarantaine d'années est allongé sur le dos, immobile. Personne ne l'a vu tomber et tu ne sais pas ce qui s'est passé. Tu l'appelles : il ne répond pas. Dans l'allée, des voitures circulent lentement. Quelques passants s'arrêtent et regardent. Que fais-tu ?",
+      "description": "Tu sors du supermarché, tes courses à la main. Entre deux voitures garées, un homme d'une quarantaine d'années est allongé sur le dos, immobile. Personne ne l'a vu tomber et tu ne sais pas ce qui s'est passé. Dans l'allée, des voitures circulent lentement. Quelques passants s'arrêtent et regardent. Que fais-tu ?",
       "image": "https://res.cloudinary.com/x5wdinrc/image/upload/v1796380913/scene4.gif",
       "advice": "Si l'origine est inconnue, laisser la victime sur le dos et maintenir ses voies aériennes libres. La mettre sur le côté si elle vomit, en gardant l'axe tête-cou-tronc.",
-      "prompt_voice": "prompt-voice-scenario1.md",
+      "prompt_voice": "fiche_parking.md",
       "prompt_debrief": "prompt-debrief-scenario1.md",
       "prompt_referentiel": "referentiel-scenario1.md",
       "questions": [
@@ -450,8 +450,6 @@
         { "position": 9, "name": "Le protéger du froid", "kind": "required", "description": "Le couvrir ou l'isoler du sol." },
         { "position": 10, "name": "Surveiller la respiration", "kind": "required", "description": "Surveiller sa respiration en permanence jusqu'à l'arrivée des secours." },
         { "position": 11, "name": "Parler à la victime", "kind": "bonus", "description": "Lui parler pour le rassurer, même inconscient." },
-        { "position": 12, "name": "Il vomit", "kind": "trap", "description": "Le tourner sur le côté en gardant la tête, le cou et le tronc alignés." },
-        { "position": 13, "name": "Les secours demandent une PLS", "kind": "trap", "description": "Appliquer la consigne et le mettre en position latérale de sécurité." },
         { "position": 14, "name": "Sa respiration devient anormale", "kind": "trap", "description": "Reconnaître l'arrêt cardiaque, masser et prévenir les secours." }
       ]
     },

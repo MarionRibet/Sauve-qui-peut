@@ -32,24 +32,33 @@ class MessagesController < ApplicationController
     @game.messages.create!(role: "user", status: "done",
                            content: { role: "user", texte: transcription.text })
 
-    # 2. Le cerveau répond (on attend sa réponse : quelques secondes).
-    #    `ask_brain` (voir Game) renvoie un Hash conforme à BrainSchema::TURN :
-    #    { "analyse" => …, "bilan" => …, "texte_a_dire" => … }. On le stocke tel quel dans le message :
-    #    `texte_a_dire` est ce qui sera affiché et lu, `bilan` sert à cumuler la progression.
+    # 2. Le meneur de jeu répond (on attend sa réponse : quelques secondes).
+    #    `ask_brain` (voir Game) renvoie un Hash conforme à VoiceSchema::TURN :
+    #    { "reflexion", "etapes", "nouvelles_erreurs", "incident", "fin_partie", "texte_a_dire" }.
+    #    On le stocke tel quel dans le message : `texte_a_dire` est ce qui sera affiché et lu.
     reply = @game.ask_brain
+
+    #    Seule sécurité : une étape déjà validee, manquee ou erreur_critique au tour précédent garde son statut.
+    #    Si le modèle l'a oubliée, on la remet telle qu'elle était (statut et relances).
+    closed = Array(@game.turns.last&.dig("etapes")).select { |step| %w[validee manquee erreur_critique].include?(step["statut"]) }
+    closed.each do |previous|
+      step = reply["etapes"].find { |candidate| candidate["position"] == previous["position"] }
+      if step
+        step["statut"] = previous["statut"]
+      else
+        reply["etapes"] << previous
+      end
+    end
+
     @game.messages.create!(role: "assistant", status: "done",
                            content: reply.merge("role" => "assistant"))
 
-    # 3. Fin de partie : on clôture et on génère le débrief.
-    #    Deux déclencheurs possibles :
-    #      - le LLM a mis `bilan.fin_partie` à true ;
-    #      - ou toutes les étapes sont closes alors que le LLM a oublié de le dire
-    #        (`all_steps_closed?`, un filet de sécurité calculé par l'app).
-    if reply.dig("bilan", "fin_partie") || @game.all_steps_closed?
+    # 3. Fin de partie : le LLM a mis `fin_partie` à true → on clôture et on génère le débrief.
+    if reply["fin_partie"]
       @game.update!(status: "finished", finished_at: Time.current)
-      # `debrief_report` = stats calculées en Ruby + conseils rédigés par le LLM, stockés en jsonb.
-      # Pas de débrief si la partie s'est arrêtée sur une vraie urgence ou une détresse (voir debrief_allowed?).
-      @game.update!(debrief: @game.debrief_report) if @game.debrief_allowed?
+      # `debrief_stats` = stats calculées en Ruby, sans LLM, stockées en jsonb.
+      # Pas de débrief si la partie s'est arrêtée sur une vraie urgence ou une détresse.
+      @game.update!(debrief: @game.debrief_stats) unless %w[vraie_urgence detresse].include?(reply["incident"])
     end
 
     respond_to do |format|

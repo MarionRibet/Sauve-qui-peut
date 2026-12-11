@@ -22,10 +22,8 @@ class GamesController < ApplicationController
 
   # POST /scenarios/:scenario_id/games : démarre une partie.
   # Le paramètre `mode` (envoyé par la page d'accueil) choisit entre « cards » (quiz à cartes) et « vocal ».
-  # En vocal :
-  #   - `draw_trap` tire UN piège au hasard pour toute la partie (stocké dans `trap_position`) ;
-  #   - on crée tout de suite le premier message du formateur avec l'introduction du scénario, sans appeler
-  #     le LLM : c'est ce texte que le joueur entend au démarrage.
+  # En vocal, on crée tout de suite le premier message du narrateur avec l'introduction du scénario, sans
+  # appeler le LLM : c'est ce texte que le joueur entend au démarrage.
   def create
     @scenario = Scenario.find(params[:scenario_id])
     @game = Game.new
@@ -34,24 +32,16 @@ class GamesController < ApplicationController
     @game.mode = params[:mode] == "vocal" ? "vocal" : "cards"  # choisi mode de jeu en fonction du mode choisi à l'index
     @game.status = "playing"
     @game.started_at = Time.current   # ⏱ le chrono démarre ici
-    @game.draw_trap if @game.mode == "vocal"   # 🎲 un seul piège par partie
     @game.save!
     if @game.mode == "cards"
       redirect_to play_game_path(@game)
     else
-      # L'intro est lue telle quelle : pas d'appel au LLM au démarrage.
-      # `bilan` vaut EMPTY_BILAN (aucune étape validée ni manquée) pour que les cumuls de Game fonctionnent
-      # dès le premier tour, et `analyse` est nil car rien n'a encore été évalué.
-    @game.messages.create!(
-      role: "assistant",
-      status: "done",
-      content: {
+      # L'intro est lue telle quelle : pas d'appel au LLM au démarrage (donc pas encore d'« etapes »).
+      @game.messages.create!(
         role: "assistant",
-        texte_a_dire: @scenario.description,
-        analyse: nil,
-        bilan: Message::EMPTY_BILAN
-      }
-    )
+        status: "done",
+        content: { role: "assistant", texte_a_dire: @scenario.description }
+      )
       redirect_to vocal_game_path(@game)
     end
   end

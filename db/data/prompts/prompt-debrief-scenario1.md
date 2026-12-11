@@ -73,5 +73,6 @@ Tu réponds **uniquement** avec un objet JSON, sans aucun texte autour :
 - Fin de partie : {{normale / arret_demande}}
 - Étapes validées : {{…}}
 - Étapes manquées : {{…}}
-- Erreurs relevées (avec détail) : {{…}}
-- Positions à conseiller : {{ex. 4, 7 : étapes manquées ou avec erreur}}
+- Étapes en erreur critique : {{…}}
+- Erreurs relevées (type et détail) : {{position, type (critique, non_conforme ou ordre), détail}}
+- Positions à conseiller : {{ex. 4, 7}}
