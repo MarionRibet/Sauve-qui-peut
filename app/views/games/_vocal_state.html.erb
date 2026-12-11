@@ -35,6 +35,21 @@
 
   <%# Qui parle %>
   <div class="vocal-speaker">
+    <div class="vocal-speaker-avatar" data-speaker-target="avatar" data-state="idle">
+      <%= image_tag "avatar/idle.webp",      class: "face face-idle",      alt: "" %>
+      <%= image_tag "avatar/blink.webp",     class: "face face-blink",     alt: "" %>
+      <%# Bouches du narrateur : l'ordre d'affichage est géré dans le CSS %>
+      <% (1..4).each do |n| %>
+        <%= image_tag "avatar/speak_#{n}.webp", class: "face face-speak face-speak-#{n}", alt: "" %>
+      <% end %>
+      <%= image_tag "avatar/listening.webp", class: "face face-listening", alt: "" %>
+    </div>
+    <div>
+      <p class="vocal-speaker-name"><%= speaker[:name] %></p>
+      <p class="vocal-speaker-subtitle"><%= speaker[:subtitle] %></p>
+      
+      
+      
     <div class="vocal-speaker-avatar">
       <% if speaker[:icon] == "fa-book-open" %>
         <%# Le livre bicolore de la maquette %>
@@ -48,6 +63,10 @@
       <% end %>
     </div>
 
+      
+      
+      
+      
     <% if reply %>
       <button type="button" class="vocal-replay" data-action="speaker#toggle">
         <i class="fa-solid fa-volume-high" data-speaker-target="icon"></i>

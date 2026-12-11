@@ -197,7 +197,6 @@ class Game < ApplicationRecord
       - Erreurs relevées : #{list_or_none(all_errors, " ; ")}
       - Piège de la partie (position et nom) : #{trap ? "#{trap.position} (#{trap.name})" : "aucun"}
       - Piège déjà déclenché : #{bilans.any? { |bilan| bilan["piege_declenche"] } ? "oui" : "non"}
-      - Échanges : #{messages.from_user.count}
       #{trap_pending_line}
     TEXT
   end

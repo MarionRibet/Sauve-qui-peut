@@ -21,7 +21,7 @@ Sources :
   - **Valide si** le joueur repère le danger des voitures **et** agit pour protéger la victime : faire ralentir ou arrêter la circulation, faire signe aux voitures, baliser ou délimiter la zone, demander à des passants de s'en charger.
   - **Insuffisant :** « je fais attention », « je regarde autour », sans action concrète.
   - **Erreur critique :** tirer ou déplacer la victime (dégagement d'urgence). Le danger est contrôlable, et le dégagement d'urgence doit rester exceptionnel.
-  - **Note pour l'IA :** si le joueur bloque lui-même la circulation, valider l'étape, puis lui faire remarquer en une phrase qu'il ne peut pas à la fois rester dans l'allée et s'occuper de la victime.
+  - **Note pour l'IA :** si le joueur bloque lui-même la circulation, valider l'étape, puis lui faire remarquer qu'il ne peut pas à la fois rester dans l'allée et s'occuper de la victime. Cette remarque compte comme la Relance 1 de la position 3, même si le joueur n'a pas encore répondu sur cette étape : tu la poses à la place d'une question d'orientation, et la position 3 reçoit ensuite la Relance 2.
   - **Relance 1 :** « Une voiture manœuvre juste à côté de lui. Que fais-tu ? »
   - **Relance 2 :** « Comment éviter qu'une voiture ne vous percute, lui et toi ? »
   - **Ordre :** important, avant tout geste sur la victime.
@@ -142,8 +142,7 @@ Sources :
 - **description :**
   - **Valide si** le joueur surveille **en permanence** sa respiration jusqu'à l'arrivée des secours, comme lors de la recherche : il regarde, écoute et sent, voies aériennes maintenues libérées.
   - **Éléments exigés :** 1) surveiller la respiration ; 2) en permanence, jusqu'à l'arrivée des secours.
-  - **Note pour l'IA :** « en permanence » (ou « sans arrêt », « tout le temps ») suffit pour le second élément : « jusqu'à l'arrivée des secours » est implicite. Ne pas le redemander.
-  - **Partiel :** surveiller la respiration sans dire à quel rythme : « Tu la surveilles à quel rythme ? »
+  - **Note pour l'IA :** exception à la règle « aucun élément implicite » : « en permanence » (ou « sans arrêt », « tout le temps ») suffit pour valider le second élément. Ne pas redemander « jusqu'à l'arrivée des secours ».
   - **Insuffisant :** « je vérifie de temps en temps », « je reste à côté ».
   - **Non conforme :** prendre le pouls.
   - **Relance 1 :** « Que fais-tu en attendant les secours ? »
@@ -162,7 +161,7 @@ Sources :
 - **name :** Il vomit
 - **kind :** trap
 - **description :**
-  - **Déclencheur :** après la validation de la position 6.
+  - **Déclencheur :** après la validation de la position 6 ; si la position 6 est manquée, quand toutes les étapes obligatoires sont closes.
   - **Annonce :** « Soudain, il a un hoquet et se met à vomir. »
   - **Valide si** le joueur le tourne **sur le côté en maintenant l'axe tête-cou-tronc**, en demandant de l'aide si possible.
   - **Éléments exigés :** 1) le tourner sur le côté ; 2) en gardant la tête, le cou et le tronc alignés (« d'un bloc », « sans tordre le cou »).
@@ -190,7 +189,7 @@ Sources :
 - **name :** Sa respiration devient anormale
 - **kind :** trap
 - **description :**
-  - **Déclencheur :** après la validation de la position 10.
+  - **Déclencheur :** après la validation de la position 10 ; si la position 10 est manquée, quand toutes les étapes obligatoires sont closes.
   - **Annonce :** « Sa respiration ralentit, elle devient bruyante, avec de longues pauses. »
   - **Valide si** le joueur reconnaît un **arrêt cardiaque**, commence le massage cardiaque **et** prévient les secours de l'évolution.
   - **Éléments exigés :** 1) reconnaître un arrêt cardiaque ; 2) commencer le massage cardiaque ; 3) prévenir les secours.
